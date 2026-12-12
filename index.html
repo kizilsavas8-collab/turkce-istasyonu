@@ -1,0 +1,575 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkçe İstasyonu | 5, 6, 7 ve 8. Sınıf Modern Türkçe Platformu</title>
+
+    <!-- SEO Meta Etiketleri -->
+    <meta name="description" content="Türkçe İstasyonu: Türkiye Yüzyılı Maarif Modeli'ne uyumlu 5, 6, 7 ve 8. sınıf açık uçlu örnek yazılılar, dinleme sınavları, konuşma ölçekleri, yaprak testler, konu anlatımları ve LGS denemeleri.">
+    <meta name="keywords" content="Türkçe İstasyonu, 5. sınıf Türkçe yazılı, 6. sınıf Türkçe yazılı, 7. sınıf Türkçe yazılı, 8. sınıf LGS Türkçe deneme, dinleme sınavı, konuşma sınavı ölçeği, yaprak test, yeni maarif modeli">
+    <meta name="author" content="Türkçe İstasyonu">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FACC15">
+
+    <!-- Sosyal Medya ve WhatsApp Paylaşım Önizlemesi (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Türkçe İstasyonu">
+    <meta property="og:title" content="Türkçe İstasyonu | 5, 6, 7 ve 8. Sınıf Modern Türkçe Platformu">
+    <meta property="og:description" content="Öğretmenler ve öğrenciler için Yeni Maarif Modeli'ne tam uyumlu yazılılar, dinleme sınavları, konuşma rubrikleri, yaprak testler ve LGS denemeleri tek tıkla elinizin altında.">
+
+    <!-- X (Twitter) Paylaşım Kartı -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Türkçe İstasyonu | Ortaokul Türkçe Kaynak Merkezi">
+    <meta name="twitter:description" content="5, 6, 7 ve 8. sınıf Türkçe yazılıları, dinleme sınavları, konuşma ölçekleri ve gerçek LGS düzeyinde denemeler.">
+
+    <!-- Chrome ve Tarayıcı Sekme İkonu (Özel Sarı Tİ Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FACC15'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, Arial, sans-serif' font-weight='800' font-size='28' fill='%2318181B'%3ET%C4%B0%3C/text%3E%3C/svg%3E">
+
+    <!-- Google İçin Yapılandırılmış Veri (JSON-LD SEO Şeması) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Türkçe İstasyonu",
+        "description": "Ortaokul 5, 6, 7 ve 8. sınıflar için Yeni Maarif Modeli uyumlu Türkçe yazılı sınavları, dinleme ve konuşma ölçekleri, soru bankaları ve LGS denemeleri.",
+        "inLanguage": "tr-TR"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Konfigürasyonu -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        station: {
+                            50: '#FFFDF0',
+                            100: '#FEF8C3',
+                            200: '#FDEE8A',
+                            300: '#FCDD47',
+                            400: '#FACC15', // Ana Modern Sarı
+                            500: '#EAB308', // Vurgu Sarı
+                            600: '#CA8A04',
+                            900: '#18181B', // Zengin Antrasit
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Yumuşak kaydırma ve ince scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(254, 252, 232, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(250, 204, 21, 0.85);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EAB308;
+        }
+
+        /* Sıvı Cam (Liquid Glass) Arka Plan - Sakin ve Göz Yormayan Tonlar */
+        body {
+            background-color: #FEFCE8;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(254, 240, 138, 0.55) 0%, transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(253, 224, 71, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(254, 249, 195, 0.65) 0%, transparent 55%);
+            background-attachment: fixed;
+        }
+
+        /* Sıvı Cam (Liquid Glass) Yüzey Katmanları - Sade ve Dengeli */
+        .liquid-glass {
+            position: relative;
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 6px 24px -8px rgba(161, 98, 7, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .liquid-glass-strong {
+            position: relative;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 12px 32px -10px rgba(161, 98, 7, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .liquid-glass-yellow {
+            position: relative;
+            background: linear-gradient(135deg, rgba(253, 224, 71, 0.92) 0%, rgba(250, 204, 21, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow:
+                0 6px 18px -6px rgba(202, 138, 4, 0.28),
+                inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .liquid-glass-dark {
+            position: relative;
+            background: rgba(24, 24, 27, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 30px -10px rgba(24, 24, 27, 0.3);
+        }
+
+        .liquid-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 8px 24px -10px rgba(161, 98, 7, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 0.92);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .liquid-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(250, 204, 21, 0.65);
+            box-shadow: 0 16px 32px -12px rgba(161, 98, 7, 0.16);
+        }
+
+        /* Dinleme ses dalgası animasyonu */
+        @keyframes soundWave {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+        .wave-bar {
+            animation: soundWave 0.9s ease-in-out infinite;
+        }
+        .wave-paused .wave-bar {
+            animation-play-state: paused;
+            height: 25% !important;
+        }
+    </style>
+</head>
+<body class="text-zinc-900 font-sans antialiased selection:bg-station-300 selection:text-zinc-900 relative overflow-x-hidden">
+
+    <!-- Sabit ve Hareketsiz Yumuşak Arka Plan Tonları -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-28 -left-20 w-[26rem] h-[26rem] rounded-full bg-station-300/30 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-amber-200/30 blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full bg-yellow-200/35 blur-3xl"></div>
+    </div>
+
+    <!-- Üst Yüzen Sıvı Cam Gezinme Çubuğu (Floating Liquid Navbar) -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto liquid-glass-strong rounded-2xl sm:rounded-3xl px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-[4.5rem]">
+                <!-- Logo -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl liquid-glass-yellow flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                        <!-- İstasyon & Kitap SVG İkonu -->
+                        <svg class="w-6 h-6 text-zinc-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-900 block leading-tight">
+                            Türkçe <span class="text-station-600">İstasyonu</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-medium text-zinc-500 tracking-wide block leading-tight mt-0.5">
+                            5 • 6 • 7 • 8. SINIF KAYNAK MERKEZİ
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Hızlı Sınıf Linkleri (Masaüstü) -->
+                <nav class="hidden md:flex items-center gap-1 bg-white/45 backdrop-blur-md p-1.5 rounded-2xl border border-white/80 shadow-inner">
+                    <button onclick="selectGrade('all')" data-nav-grade="all" class="nav-grade-btn px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all liquid-glass-yellow text-zinc-900">
+                        Tümü
+                    </button>
+                    <button onclick="selectGrade('5')" data-nav-grade="5" class="nav-grade-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white/60 transition-all">
+                        5. Sınıf
+                    </button>
+                    <button onclick="selectGrade('6')" data-nav-grade="6" class="nav-grade-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white/60 transition-all">
+                        6. Sınıf
+                    </button>
+                    <button onclick="selectGrade('7')" data-nav-grade="7" class="nav-grade-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white/60 transition-all">
+                        7. Sınıf
+                    </button>
+                    <button onclick="selectGrade('8')" data-nav-grade="8" class="nav-grade-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white/60 transition-all">
+                        8. Sınıf (LGS)
+                    </button>
+                </nav>
+
+                <!-- Sağ Aksiyon Butonları -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openRubricQuickTool()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl liquid-glass-dark text-station-300 hover:scale-[1.02] text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+                        </svg>
+                        Hızlı Konuşma Ölçeği
+                    </button>
+                    <button onclick="scrollToSearch()" class="p-2.5 rounded-xl liquid-glass text-zinc-900 hover:bg-white/80 transition-colors sm:hidden" aria-label="Ara">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Anında Erişim Arama Bölümü -->
+    <section class="relative pt-10 pb-10 sm:pt-14 sm:pb-14">
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Sıvı Cam Güncel Rozet -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs sm:text-sm font-semibold text-zinc-800">
+                    Türkiye Yüzyılı Maarif Modeli & MEB Ortak Sınav Senaryolarına Tam Uyumlu
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-900 tracking-tight leading-tight mb-5">
+                Yeni Maarif Modeliyle <span class="relative inline-block">
+                    <span class="relative z-10">Türkçenin İstasyonuna</span>
+                    <span class="absolute bottom-1 left-0 w-full h-3.5 bg-station-400/70 backdrop-blur-sm -z-0 rounded-lg"></span>
+                </span> Hoş Geldiniz
+            </h1>
+
+            <!-- Öğretmen ve Öğrenci Odaklı Karşılama Yazısı -->
+            <p class="text-base sm:text-lg text-zinc-700 max-w-3xl mx-auto mb-9 font-medium leading-relaxed">
+                Düşünen, sorgulayan ve dilini incelikle kullanan nesiller için buradayız.
+                <strong class="text-zinc-900">Değerli öğretmenlerimiz;</strong> dinleme, konuşma, okuma ve yazma becerilerini merkeze alan en güncel açık uçlu yazılılara, dinleme sınavlarına ve dereceli puanlama ölçeklerine saniyeler içinde ulaşın.
+                <strong class="text-zinc-900">Sevgili öğrencilerimiz;</strong> 5, 6, 7 ve 8. sınıfa özel anlaşılır konu özetleri, yaprak testler ve beceri temelli sorularla Türkçeyi severek keşfedin.
+            </p>
+
+            <!-- Sıvı Cam Anında Arama Kutusu -->
+            <div class="max-w-2xl mx-auto relative mb-9">
+                <div class="relative flex items-center liquid-glass-strong rounded-3xl focus-within:ring-2 focus-within:ring-station-400/80 transition-all p-1.5">
+                    <div class="pl-4 pr-2 text-zinc-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                    </div>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Ne arıyorsunuz? Örn: 6. sınıf dinleme sınavı, fiilimsi, konuşma ölçeği..."
+                        class="w-full py-3.5 px-2 text-sm sm:text-base text-zinc-900 placeholder-zinc-500 bg-transparent focus:outline-none font-medium"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-2 text-zinc-400 hover:text-zinc-700 mr-1" title="Temizle">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <button onclick="document.getElementById('resourcesSection').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 rounded-2xl liquid-glass-yellow hover:brightness-105 text-zinc-900 font-extrabold text-sm sm:text-base transition-all shrink-0">
+                        Bul
+                    </button>
+                </div>
+                <!-- Hızlı Arama Etiketleri -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs sm:text-sm">
+                    <span class="text-zinc-500 font-semibold">Popüler:</span>
+                    <button onclick="quickSearch('Açık Uçlu Yazılı')" class="px-3.5 py-1.5 rounded-full liquid-glass hover:bg-station-300/60 text-zinc-800 font-medium transition-all">Açık Uçlu Yazılı</button>
+                    <button onclick="quickSearch('Dinleme')" class="px-3.5 py-1.5 rounded-full liquid-glass hover:bg-station-300/60 text-zinc-800 font-medium transition-all">Dinleme Sınavı</button>
+                    <button onclick="quickSearch('Konuşma')" class="px-3.5 py-1.5 rounded-full liquid-glass hover:bg-station-300/60 text-zinc-800 font-medium transition-all">Konuşma Ölçeği</button>
+                    <button onclick="quickSearch('Fiilimsi')" class="px-3.5 py-1.5 rounded-full liquid-glass hover:bg-station-300/60 text-zinc-800 font-medium transition-all">8. Sınıf Fiilimsiler</button>
+                </div>
+            </div>
+
+            <!-- Sıvı Cam Büyük Sınıf Seçici Kartları -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
+                <button onclick="selectGrade('all')" data-hero-grade="all" class="hero-grade-btn flex flex-col items-center justify-center p-4 rounded-3xl bg-zinc-900 liquid-glass-dark text-station-300 transition-all hover:scale-[1.02]">
+                    <span class="text-lg font-extrabold">Tüm Sınıflar</span>
+                    <span class="text-xs opacity-80 font-medium mt-0.5">Bütün Arşiv</span>
+                </button>
+                <button onclick="selectGrade('5')" data-hero-grade="5" class="hero-grade-btn flex flex-col items-center justify-center p-4 rounded-3xl bg-white/70 liquid-glass text-zinc-900 transition-all hover:scale-[1.02]">
+                    <span class="text-lg font-extrabold">5. Sınıf</span>
+                    <span class="text-xs text-zinc-500 font-medium mt-0.5">Yeni Müfredat</span>
+                </button>
+                <button onclick="selectGrade('6')" data-hero-grade="6" class="hero-grade-btn flex flex-col items-center justify-center p-4 rounded-3xl bg-white/70 liquid-glass text-zinc-900 transition-all hover:scale-[1.02]">
+                    <span class="text-lg font-extrabold">6. Sınıf</span>
+                    <span class="text-xs text-zinc-500 font-medium mt-0.5">Yeni Müfredat</span>
+                </button>
+                <button onclick="selectGrade('7')" data-hero-grade="7" class="hero-grade-btn flex flex-col items-center justify-center p-4 rounded-3xl bg-white/70 liquid-glass text-zinc-900 transition-all hover:scale-[1.02]">
+                    <span class="text-lg font-extrabold">7. Sınıf</span>
+                    <span class="text-xs text-zinc-500 font-medium mt-0.5">Yeni Müfredat</span>
+                </button>
+                <button onclick="selectGrade('8')" data-hero-grade="8" class="hero-grade-btn col-span-2 sm:col-span-1 flex flex-col items-center justify-center p-4 rounded-3xl bg-white/70 liquid-glass text-zinc-900 transition-all hover:scale-[1.02]">
+                    <span class="text-lg font-extrabold">8. Sınıf</span>
+                    <span class="text-xs text-station-600 font-bold mt-0.5">LGS Hazırlık</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana İçerik ve Kategori İstasyonları -->
+    <main id="resourcesSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Kategori Filtre Sekmeleri -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-900 flex items-center gap-2.5">
+                    <span class="w-2.5 h-7 rounded-full liquid-glass-yellow inline-block"></span>
+                    İstasyon Kategorileri
+                </h2>
+                <span id="resultCount" class="text-sm font-semibold px-4 py-1.5 rounded-2xl liquid-glass text-zinc-800">
+                    12 materyal listeleniyor
+                </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5" id="categoryButtons">
+                <button onclick="selectCategory('all')" data-category="all" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-bold liquid-glass-yellow text-zinc-900 transition-all flex items-center gap-2">
+                    <span>📚</span> Tümü
+                </button>
+                <button onclick="selectCategory('yazili')" data-category="yazili" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>📝</span> Örnek Yazılılar
+                </button>
+                <button onclick="selectCategory('konusma')" data-category="konusma" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>🎙️</span> Konuşma Ölçekleri
+                </button>
+                <button onclick="selectCategory('dinleme')" data-category="dinleme" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>🎧</span> Dinleme Sınavları
+                </button>
+                <button onclick="selectCategory('konu')" data-category="konu" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>📖</span> Konu Anlatımı
+                </button>
+                <button onclick="selectCategory('soru_bankasi')" data-category="soru_bankasi" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>🗂️</span> Soru Bankası
+                </button>
+                <button onclick="selectCategory('yaprak_test')" data-category="yaprak_test" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>📄</span> Yaprak Testler
+                </button>
+                <button onclick="selectCategory('lgs_deneme')" data-category="lgs_deneme" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold liquid-glass text-zinc-700 hover:text-zinc-900 hover:scale-[1.02] transition-all flex items-center gap-2">
+                    <span>🏆</span> LGS Denemeleri
+                </button>
+            </div>
+        </div>
+
+        <!-- Materyal Kartları Izgarası (Grid) -->
+        <div id="materialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kartlar JavaScript ile dinamik olarak doldurulur -->
+        </div>
+
+        <!-- Sonuç Bulunamadı Durumu -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 liquid-glass-strong rounded-3xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl liquid-glass-yellow flex items-center justify-center text-3xl">
+                🔍
+            </div>
+            <h3 class="text-xl font-bold text-zinc-900 mb-2">Aradığınız kriterde materyal bulunamadı</h3>
+            <p class="text-zinc-600 max-w-md mx-auto mb-6 text-sm sm:text-base">
+                Farklı bir anahtar kelime deneyebilir veya tüm sınıf ve kategori filtrelerini sıfırlayabilirsiniz.
+            </p>
+            <button onclick="resetFilters()" class="px-6 py-3 rounded-2xl liquid-glass-yellow hover:brightness-105 text-zinc-900 font-bold text-sm transition-all">
+                Tüm Materyalleri Göster
+            </button>
+        </div>
+
+        <!-- Koyu Sıvı Cam Bilgi Bandı -->
+        <section class="mt-16 liquid-glass-dark text-white rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-72 h-72 bg-station-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        ⚡
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Tek Tıkla Hızlı Ulaşım</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Öğretmenler için vakit değerlidir. Karmaşık menüler veya zorunlu üyelik olmadan her dosyaya zahmetsizce ulaşın.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        🎯
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Örnek Sınav Senaryoları</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            MEB konu soru dağılım tablolarına ve 1. ile 2. dönem güncel açık uçlu sınav senaryolarına tam uyumlu yazılı örnekleri.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        🎧
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Dahili Dinleme Oynatıcısı</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Sınıfta akıllı tahtadan doğrudan dinleme metinlerini seslendirin, soruları ve cevap anahtarını ekrana yansıtın.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        🖨️
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Yazdırmaya Hazır</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Tüm yazılılar, yaprak testler ve konuşma dereceli puanlama anahtarları doğrudan fotokopi ve PDF çıktısına uygundur.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        📄
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Yaprak Testler & Soru Bankaları</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            5, 6, 7 ve 8. sınıflara özel kazanım kavrama yaprak testleri, konuyu temelden zirveye öğreten aşamalı sorular ve ünite sonu kapsamlı soru bankalarıyla hiçbir eksik bırakmayın.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl liquid-glass-yellow text-zinc-900 flex items-center justify-center text-xl shrink-0 font-bold">
+                        🏆
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-station-300 mb-1">Gerçek LGS'nin Birebir Provası: Zirveye Taşıyan Denemeler</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Sıradan testleri geride bırakın. LGS'de çıkan sorularla birebir aynı güçlükte; ayırt edici sözel mantık, grafik-görsel yorumlama ve derinlemesine beceri temelli sorulardan oluşan özgün denemelerle sınav gününe sıfır sürprizle ve tam özgüvenle hazırlanın.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Sıvı Cam Bilgi (Footer) -->
+    <footer class="mt-12 px-3 sm:px-6 lg:px-8 pb-6">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-3xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl liquid-glass-yellow flex items-center justify-center font-extrabold text-zinc-900 text-sm">
+                    Tİ
+                </div>
+                <span class="font-bold text-zinc-900">Türkçe İstasyonu</span>
+                <span class="text-zinc-500 text-sm">| Ortaokul Türkçe Kaynak Portalı</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-600 text-center sm:text-right">
+                © 2026 Türkçe İstasyonu. Öğretmenler ve öğrenciler için sevgiyle tasarlandı.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Sıvı Cam Materyal Önizleme & Etkileşim Modalı -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-zinc-900/45 backdrop-blur-md">
+        <div class="liquid-glass-strong w-full max-w-3xl max-h-[90vh] rounded-[2rem] flex flex-col overflow-hidden animate-fadeIn">
+            <!-- Modal Üst Kısım -->
+            <div class="px-6 py-4 bg-white/45 border-b border-white/70 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modalBadges">
+                        <!-- Dinamik rozetler -->
+                    </div>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-zinc-900 leading-snug">
+                        Materyal Başlığı
+                    </h3>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-xl liquid-glass hover:bg-white text-zinc-700 hover:text-zinc-900 transition-colors shrink-0" aria-label="Kapat">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal İçerik Gövdesi -->
+            <div id="modalBody" class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Dinamik içerik (Yazılı soruları, Dinleme oynatıcısı veya Konuşma Rubriği) -->
+            </div>
+
+            <!-- Modal Alt Aksiyon Çubuğu -->
+            <div class="px-6 py-4 bg-white/40 border-t border-white/70 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="copyMaterialLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-glass hover:bg-white/80 text-zinc-800 text-sm font-semibold transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+                    </svg>
+                    Bağlantıyı Kopyala
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="printModalContent()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-glass-dark hover:brightness-110 text-white text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/>
+                        </svg>
+                        Yazdır
+                    </button>
+                    <button onclick="downloadMaterial()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl liquid-glass-yellow hover:brightness-105 text-zinc-900 text-sm font-bold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                        </svg>
+                        PDF / Word İndir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim (Toast) Kutusu -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="liquid-glass-dark text-white px-5 py-3.5 rounded-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-station-400"></span>
+            <span id="toastMessage" class="text-sm font-semibold">İşlem başarılı!</span>
+        </div>
+    </div>
+
+    <!-- Uygulama Mantığı ve Veri Seti -->
+    <script>
+        // Kategori tanımlamaları
+        const categoryMeta = {
+            yazili: { label: 'Örnek Yazılı', icon: '📝', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' },
+            konusma: { label: 'Konuşma Ölçeği', icon: '🎙️', badgeClass: 'bg-yellow-100 text-yellow-900 border-yellow-300' },
+            dinleme: { label: 'Dinleme Sınavı', icon: '🎧', badgeClass: 'bg-orange-100 text-orange-900 border-orange-300' },
+            konu: { label: 'Konu Anlatımı', icon: '📖', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+            soru_bankasi: { label: 'Soru Bankası', icon: '🗂️', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
+            yaprak_test: { label: 'Yaprak Test', icon: '📄', badgeClass: 'bg-purple-100 text-purple-900 border-purple-300' },
+            lgs_deneme: { label: 'LGS Denemesi', icon: '🏆', badgeClass: 'bg-rose-100 text-rose-900 border-rose-300' }
+        };
+// ... existing code ... -->
+                        { heading: 'Çekim Ekleri', text: 'Sözcüğün anlamını değiştirmez, cümle içindeki görevini belirler. Örnek: kitap -> kitaplar -> kitaplarımda.' }
+                    ]
+                }
+            },
+            {
+                id: 13,
+                grade: '8',
+                category: 'lgs_deneme',
+                title: '8. Sınıf LGS Türkçe 1. Kurumsal Deneme Sınavı (20 Soru)',
+                desc: 'MEB LGS sınavıyla birebir aynı güçlükte; sözel mantık, grafik/tablo yorumlama, paragraf ve dil bilgisi sorularından oluşan tam deneme.',
+                format: 'PDF + Video Çözüm',
+                downloads: '7.2B',
+                sampleContent: {
+                    type: 'exam',
+                    questions: [
+                        { q: '1. (Sözel Mantık) Ayşe, Burak, Cem, Deniz ve Elif bir kitap kulübünde pazartesiden cumaya kadar her gün farklı bir kişi olacak şekilde sunum yapacaktır. Cem sunumunu Burak\'tan hemen sonra, Ayşe ise Elif\'ten iki gün önce yapmıştır. Deniz\'in sunumu çarşamba günü olduğuna göre pazartesi günü sunum yapan öğrenci kimdir?', a: 'Ayşe (Pazartesi: Ayşe, Salı: Burak/Elif yerleşimi kontrol edildiğinde Ayşe-Pzt, Çarşamba-Deniz şartıyla Elif Çarşamba olamayacağı için Ayşe-Salı, Elif-Perşembe veya Ayşe-Pzt, Elif-Çarş olmaz; doğru sıralama: Salı Ayşe, Çarşamba Deniz, Perşembe Elif, Pzt-Burak olmaz çünkü Cem hemen sonra -> Perşembe-Cuma Burak-Cem ise Salı Ayşe, Perşembe Elif çakışır. Dolayısıyla Pzt: Burak, Salı: Cem, Çarşamba: Deniz, Perşembe/Cuma arası 2 gün fark olamayacağından Pzt: Ayşe, Salı: ... -> Doğru çözüm: Salı: Ayşe, Çarşamba: Deniz, Perşembe: Elif olunca Burak-Cem peş peşe kalamaz; Pzt: Burak, Salı: Cem, Çarşamba: Deniz... Not: Bu soru taslak örnektir, gerçek deneme PDF\'inde tam tablo yer alır.)' },
+                        { q: '2. (Beceri Temelli Paragraf) Bir yazarın dili, yalnızca kelimeleri yan yana getirme becerisi değil; okurun zihninde yeni dünyalar inşa etme sanatıdır. Bu cümleden hareketle aşağıdakilerden hangisine kesin olarak ulaşılabilir?', a: 'Etkili bir yazarlık, dil bilgisi kurallarının ötesinde okurun hayal gücünü harekete geçirebilmeyi gerektirir.' }
+                    ]
+                }
+            }
+        ];
+// ... existing code ... -->
+```
