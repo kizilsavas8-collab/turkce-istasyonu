@@ -5,15 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Türkçe İstasyonu | 5, 6, 7 ve 8. Sınıf Modern Türkçe Platformu</title>
-    <meta name="description" content="5, 6, 7 ve 8. sınıf MEB müfredatına uyumlu açık uçlu Türkçe yazılıları, cevap anahtarları, dinleme metinleri ve ders materyalleri.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="tr_TR">
-    <meta property="og:title" content="Türkçe İstasyonu | Ortaokul Türkçe Kaynak Merkezi">
-    <meta property="og:description" content="Türkiye Yüzyılı Maarif Modeli ve MEB Ortak Sınav Senaryolarına tam uyumlu açık uçlu yazılılar ve cevap anahtarları.">
+    <meta name="description" content="5, 6, 7 ve 8. sınıf Türkçe açık uçlu ortak yazılı senaryoları, cevap anahtarları, dinleme sınavları, konuşma ölçekleri ve testler.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Doğrudan PDF İndirme Kütüphanesi (html2pdf.js) -->
+    <!-- HTML2PDF (Türkçe karakter tam destekli doğrudan PDF indirme) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,835 +22,963 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        station: {
-                            50: '#fefce8',
-                            100: '#fef9c3',
-                            200: '#fef08a',
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                            700: '#a16207',
-                        }
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* ==========================================================================
-           APPLE LIQUID GLASS (iOS / visionOS) TASARIM SİSTEMİ
-           ========================================================================== */
+        /* =====================================================
+           APPLE LIQUID GLASS BEYAZI (iOS SIVI CAM) - ALTIN VURGU
+           ===================================================== */
         :root {
-            --bg-base: #f5f5f7;
-            --text-primary: #1d1d1f;
-            --text-secondary: #515154;
-            --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 52%, rgba(255, 255, 255, 0.62) 100%);
-            --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.54) 100%);
-            --glass-border: rgba(255, 255, 255, 0.82);
-            --glass-border-subtle: rgba(255, 255, 255, 0.58);
-            --glass-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-            --glass-inset: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1.5px rgba(255, 255, 255, 0.42), inset 1px 0 1px rgba(255, 255, 255, 0.55);
-            --specular-spot: rgba(255, 255, 255, 0.68);
+            --bg-base: #f6f7fb;
+            --text-main: #151412;
+            --text-muted: #57534e;
+            --lg-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.58) 52%, rgba(255, 252, 245, 0.72) 100%);
+            --lg-surface-strong: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 251, 248, 0.84) 100%);
+            --lg-rim-top: rgba(255, 255, 255, 1);
+            --lg-rim-bottom: rgba(180, 140, 60, 0.14);
+            --lg-border: rgba(255, 255, 255, 0.95);
+            --lg-outer-border: rgba(20, 20, 22, 0.08);
+            --lg-shadow:
+                0 18px 42px -12px rgba(30, 28, 22, 0.09),
+                0 4px 14px -2px rgba(30, 28, 22, 0.04),
+                inset 0 1.5px 1px var(--lg-rim-top),
+                inset 0 -1.5px 2px var(--lg-rim-bottom),
+                inset 1px 0 1px rgba(255, 255, 255, 0.82);
+            --lg-specular: rgba(255, 255, 255, 0.88);
+            --lg-glow: rgba(245, 158, 11, 0.22);
+            --spring: cubic-bezier(0.32, 1.35, 0.48, 1);
         }
 
         html.dark {
-            --bg-base: #07080c;
-            --text-primary: #f5f5f7;
-            --text-secondary: #a1a1aa;
-            --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.09) 100%);
-            --glass-bg-strong: linear-gradient(135deg, rgba(30, 32, 40, 0.72) 0%, rgba(18, 20, 26, 0.56) 100%);
-            --glass-border: rgba(255, 255, 255, 0.22);
-            --glass-border-subtle: rgba(255, 255, 255, 0.14);
-            --glass-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.7), 0 6px 16px -4px rgba(0, 0, 0, 0.45);
-            --glass-inset: inset 0 1.5px 1px rgba(255, 255, 255, 0.26), inset 0 -1px 1.5px rgba(255, 255, 255, 0.07), inset 1px 0 1px rgba(255, 255, 255, 0.14);
-            --specular-spot: rgba(255, 255, 255, 0.16);
+            --bg-base: #090703;
+            --text-main: #fffdf5;
+            --text-muted: #d8c7a0;
+            --lg-surface: linear-gradient(155deg, rgba(255, 244, 214, 0.14) 0%, rgba(42, 31, 13, 0.44) 46%, rgba(24, 18, 8, 0.56) 100%);
+            --lg-surface-strong: linear-gradient(160deg, rgba(255, 244, 214, 0.16) 0%, rgba(24, 18, 8, 0.82) 100%);
+            --lg-rim-top: rgba(255, 251, 235, 0.36);
+            --lg-rim-bottom: rgba(0, 0, 0, 0.55);
+            --lg-border: rgba(254, 243, 199, 0.22);
+            --lg-outer-border: rgba(251, 191, 36, 0.24);
+            --lg-shadow:
+                0 22px 54px -12px rgba(0, 0, 0, 0.68),
+                0 6px 18px -4px rgba(0, 0, 0, 0.42),
+                inset 0 1.5px 1px var(--lg-rim-top),
+                inset 0 -1.5px 2px var(--lg-rim-bottom),
+                inset 1px 0 1px rgba(254, 243, 199, 0.14);
+            --lg-specular: rgba(254, 243, 199, 0.24);
+            --lg-glow: rgba(251, 191, 36, 0.20);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-base);
-            color: var(--text-primary);
+            color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
-        /* Sıvı camın arkasında kırılan canlı Apple tarzı ışık küreleri */
-        .ambient-canvas {
+        /* Sıvı Cam Beyazı Arka Plan Işık Sahnesi */
+        .ambient-bg {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
             pointer-events: none;
+            background:
+                radial-gradient(115% 80% at 10% 5%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
+                radial-gradient(95% 70% at 88% 12%, rgba(254, 240, 138, 0.34) 0%, transparent 52%),
+                radial-gradient(90% 75% at 18% 88%, rgba(253, 230, 138, 0.26) 0%, transparent 56%),
+                radial-gradient(85% 75% at 82% 85%, rgba(226, 232, 240, 0.55) 0%, transparent 58%);
         }
-        .ambient-orb {
+
+        html.dark .ambient-bg {
+            background:
+                radial-gradient(110% 75% at 12% 8%, rgba(245, 158, 11, 0.22) 0%, transparent 52%),
+                radial-gradient(95% 70% at 88% 20%, rgba(251, 191, 36, 0.16) 0%, transparent 50%),
+                radial-gradient(90% 75% at 45% 96%, rgba(180, 83, 9, 0.22) 0%, transparent 55%);
+        }
+
+        .orb {
             position: absolute;
             border-radius: 9999px;
-            filter: blur(85px);
-            opacity: 0.65;
+            filter: blur(82px);
+            opacity: 0.48;
             will-change: transform;
-            animation: floatOrb 18s ease-in-out infinite alternate;
+            animation: floatLiquid 16s ease-in-out infinite alternate;
         }
-        html.dark .ambient-orb {
-            opacity: 0.34;
-            filter: blur(110px);
+
+        html.dark .orb {
+            opacity: 0.36;
         }
+
         .orb-1 {
-            width: 44vw;
-            height: 44vw;
-            min-width: 320px;
-            min-height: 320px;
-            top: -12%;
-            left: -8%;
-            background: radial-gradient(circle, #fde047 0%, #fbbf24 45%, transparent 72%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fef3c7 42%, #fde68a 72%, transparent 86%);
+            top: -150px;
+            left: -120px;
         }
+
         .orb-2 {
-            width: 40vw;
-            height: 40vw;
-            min-width: 280px;
-            min-height: 280px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle at 60% 40%, #fffbeb 0%, #fde047 38%, #f59e0b 68%, transparent 84%);
             top: 18%;
-            right: -10%;
-            background: radial-gradient(circle, #38bdf8 0%, #818cf8 48%, transparent 74%);
-            animation-delay: -6s;
-            animation-duration: 22s;
+            right: -140px;
+            animation-delay: -5.5s;
+            animation-duration: 20s;
         }
+
         .orb-3 {
-            width: 42vw;
-            height: 42vw;
-            min-width: 300px;
-            min-height: 300px;
-            bottom: -14%;
-            left: 24%;
-            background: radial-gradient(circle, #fb7185 0%, #f59e0b 45%, transparent 74%);
-            animation-delay: -11s;
-            animation-duration: 25s;
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle at 50% 50%, #f1f5f9 0%, #fef3c7 46%, #fbbf24 72%, transparent 86%);
+            bottom: -150px;
+            left: 20%;
+            animation-delay: -10s;
+            animation-duration: 18s;
         }
 
-        @keyframes floatOrb {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(3%, 4%, 0) scale(1.06); }
-            100% { transform: translate3d(-3%, -2%, 0) scale(0.96); }
+        html.dark .orb-1 {
+            background: radial-gradient(circle at 35% 35%, #fef08a 0%, #fbbf24 38%, #d97706 70%, transparent 82%);
         }
 
-        /* Ana Sıvı Cam Yüzeyi (Kırılma + Speküler Kenar Parlaması) */
+        html.dark .orb-2 {
+            background: radial-gradient(circle at 60% 40%, #fde047 0%, #f59e0b 45%, #b45309 72%, transparent 84%);
+        }
+
+        html.dark .orb-3 {
+            background: radial-gradient(circle at 50% 50%, #fbbf24 0%, #d97706 48%, #78350f 76%, transparent 86%);
+        }
+
+        @keyframes floatLiquid {
+            0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate3d(34px, -22px, 0) scale(1.09) rotate(8deg); }
+            100% { transform: translate3d(-18px, 28px, 0) scale(0.96) rotate(-6deg); }
+        }
+
+        /* =====================================================
+           SIVI CAM YÜZEYİ (SPEKÜLER MERCEK + PRİZMATİK KENAR)
+           ===================================================== */
         .liquid-glass {
             position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: blur(28px) saturate(190%) brightness(1.04);
-            -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.04);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-inset);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background 0.32s ease;
+            background: var(--lg-surface);
+            backdrop-filter: blur(32px) saturate(210%) contrast(106%);
+            -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(106%);
+            border: 1px solid var(--lg-outer-border);
+            box-shadow: var(--lg-shadow);
+            isolation: isolate;
         }
 
-        .liquid-glass-strong {
-            position: relative;
-            background: var(--glass-bg-strong);
-            backdrop-filter: blur(36px) saturate(210%);
-            -webkit-backdrop-filter: blur(36px) saturate(210%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-inset);
-        }
-
-        /* Sıvı Altın / Kehribar Aksiyon Kapsülü (PDF İndir) */
-        .liquid-glass-yellow {
-            position: relative;
-            background: linear-gradient(135deg, rgba(254, 240, 138, 0.96) 0%, rgba(250, 204, 21, 0.94) 55%, rgba(234, 179, 8, 0.96) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.72);
-            box-shadow: 0 10px 24px -8px rgba(234, 179, 8, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 2px rgba(161, 98, 7, 0.25);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
-        }
-        .liquid-glass-yellow:hover {
-            filter: brightness(1.04);
-            box-shadow: 0 14px 28px -8px rgba(234, 179, 8, 0.68), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
-        }
-
-        /* Aktif Sıvı Cam Seçili Durum (Apple Segmented Control) */
-        .liquid-active {
-            background: linear-gradient(135deg, rgba(24, 24, 27, 0.92) 0%, rgba(39, 39, 42, 0.88) 100%);
-            color: #fde047 !important;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
-        }
-        html.dark .liquid-active {
-            background: linear-gradient(135deg, rgba(253, 224, 71, 0.95) 0%, rgba(234, 179, 8, 0.92) 100%);
-            color: #18181b !important;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 12px 28px -8px rgba(250, 204, 21, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
-        }
-
-        /* Etkileşimli Sıvı Cam Kartları (İmleci Takip Eden Işık Kırılması) */
-        .liquid-card {
-            position: relative;
-            overflow: hidden;
-            background: var(--glass-bg);
-            backdrop-filter: blur(28px) saturate(195%);
-            -webkit-backdrop-filter: blur(28px) saturate(195%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-inset);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-        }
-        .liquid-card::before {
+        .liquid-glass::before {
             content: '';
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--specular-spot), transparent 62%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
+            background: linear-gradient(180deg, var(--lg-specular) 0%, rgba(255, 255, 255, 0.04) 26%, transparent 52%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .liquid-glass::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(145deg, var(--lg-border) 0%, rgba(251, 191, 36, 0.32) 38%, rgba(255, 255, 255, 0.06) 70%, rgba(251, 191, 36, 0.24) 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .liquid-glass > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .liquid-glass-strong {
+            position: relative;
+            background: var(--lg-surface-strong);
+            backdrop-filter: blur(42px) saturate(225%) contrast(108%);
+            -webkit-backdrop-filter: blur(42px) saturate(225%) contrast(108%);
+            border: 1px solid var(--lg-outer-border);
+            box-shadow: var(--lg-shadow);
+        }
+
+        /* =====================================================
+           APPLE DİNAMİK SIVI CAM KAPSÜL BUTONLAR
+           ===================================================== */
+        .glass-pill {
+            position: relative;
+            overflow: hidden;
+            background: var(--lg-surface);
+            backdrop-filter: blur(24px) saturate(205%);
+            -webkit-backdrop-filter: blur(24px) saturate(205%);
+            border: 1px solid var(--lg-outer-border);
+            box-shadow:
+                0 8px 22px -6px rgba(30, 28, 22, 0.08),
+                inset 0 1.5px 1px var(--lg-rim-top),
+                inset 0 -1px 1.5px var(--lg-rim-bottom);
+            color: var(--text-main);
+            transition: transform 0.34s var(--spring), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+        }
+
+        .glass-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, var(--lg-specular) 0%, transparent 48%);
+            opacity: 0.7;
             pointer-events: none;
         }
-        .liquid-card::after {
+
+        .glass-pill:hover {
+            border-color: rgba(251, 191, 36, 0.65);
+            transform: translateY(-1.5px) scale(1.02);
+            box-shadow:
+                0 12px 28px -6px var(--lg-glow),
+                inset 0 1.5px 1.5px var(--lg-rim-top),
+                inset 0 -1px 1.5px var(--lg-rim-bottom);
+        }
+
+        .glass-pill:active {
+            transform: scale(0.94);
+        }
+
+        .glass-pill.active {
+            background: linear-gradient(145deg, #fde68a 0%, #fbbf24 38%, #f59e0b 75%, #d97706 100%);
+            color: #1c1202;
+            border-color: rgba(255, 251, 235, 0.85);
+            box-shadow:
+                0 12px 30px -4px rgba(245, 158, 11, 0.50),
+                0 2px 8px rgba(251, 191, 36, 0.32),
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.85),
+                inset 0 -2px 3px rgba(146, 64, 14, 0.32);
+        }
+
+        /* =====================================================
+           SIVI CAM SQUIRCLE MATERYAL KARTI
+           ===================================================== */
+        .exam-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--lg-surface);
+            backdrop-filter: blur(34px) saturate(215%) contrast(106%);
+            -webkit-backdrop-filter: blur(34px) saturate(215%) contrast(106%);
+            border: 1px solid var(--lg-outer-border);
+            box-shadow: var(--lg-shadow);
+            transition: transform 0.38s var(--spring), border-color 0.3s ease, box-shadow 0.32s ease;
+            cursor: pointer;
+            isolation: isolate;
+        }
+
+        .exam-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background:
+                radial-gradient(280px circle at var(--mx, 50%) var(--my, 12%), rgba(255, 251, 235, 0.28) 0%, rgba(251, 191, 36, 0.12) 32%, transparent 70%),
+                linear-gradient(180deg, var(--lg-specular) 0%, transparent 32%);
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .exam-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.2px;
+            background: linear-gradient(140deg, var(--lg-border) 0%, rgba(251, 191, 36, 0.42) 35%, rgba(255, 255, 255, 0.05) 68%, rgba(254, 243, 199, 0.35) 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .exam-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-6px) scale(1.012);
+            border-color: rgba(245, 158, 11, 0.58);
+            box-shadow:
+                0 24px 52px -12px rgba(245, 158, 11, 0.20),
+                0 10px 24px -6px rgba(30, 28, 22, 0.09),
+                inset 0 2px 1.5px var(--lg-rim-top),
+                inset 0 -1.5px 2px var(--lg-rim-bottom);
+        }
+
+        .exam-card:active {
+            transform: scale(0.975);
+        }
+
+        /* Sıvı Altın Aksiyon Butonu */
+        .liquid-cta {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #fde68a 0%, #fbbf24 35%, #f59e0b 75%, #d97706 100%);
+            box-shadow:
+                0 10px 24px -6px rgba(245, 158, 11, 0.48),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 3px rgba(146, 64, 14, 0.28);
+            transition: transform 0.32s var(--spring), filter 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .liquid-cta::before {
             content: '';
             position: absolute;
             top: 0;
-            left: 12%;
-            right: 12%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
-            opacity: 0.85;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+            transition: left 0.65s ease;
             pointer-events: none;
         }
-        html.dark .liquid-card::after {
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-        }
-        .liquid-card:hover {
-            transform: translateY(-5px) scale(1.01);
-            border-color: rgba(250, 204, 21, 0.72);
-            box-shadow: 0 26px 52px -18px rgba(15, 23, 42, 0.22), var(--glass-inset);
-        }
-        html.dark .liquid-card:hover {
-            box-shadow: 0 28px 58px -18px rgba(0, 0, 0, 0.85), inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
-        }
-        .liquid-card:hover::before {
-            opacity: 1;
-        }
-        .liquid-card:active {
-            transform: translateY(-1px) scale(0.985);
+
+        .exam-card:hover .liquid-cta::before,
+        .liquid-cta:hover::before {
+            left: 145%;
         }
 
-        /* Dokunmatik ve tıklama yaylanma hissi */
-        .spring-press {
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
+        /* Yatay Kaydırma Çubuğunu Gizle */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-        .spring-press:active {
-            transform: scale(0.95);
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Sol Çekmece (Drawer) & Akordeon */
+        #drawerOverlay {
+            transition: opacity 0.32s ease;
+        }
+
+        #sideDrawer {
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-content > div {
+            overflow: hidden;
+        }
+
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* PDF Çıktı Şablonu (Ekran Dışında Render Edilir) */
+        #pdfRenderHost {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 794px;
+            background: #ffffff;
+            color: #111827;
+            z-index: -10;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-station-300 selection:text-zinc-900">
+<body class="antialiased selection:bg-amber-400/40">
 
-    <!-- Arkada Kırılan Canlı Işık Katmanı -->
-    <div class="ambient-canvas" aria-hidden="true">
-        <div class="ambient-orb orb-1"></div>
-        <div class="ambient-orb orb-2"></div>
-        <div class="ambient-orb orb-3"></div>
+    <!-- Arka Plan Işık Küreleri -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
 
-    <!-- Yüzen Apple Liquid Glass Üst Çubuk (Dynamic Capsule) -->
-    <header class="sticky top-0 z-40 px-3 sm:px-5 pt-3.5 pb-2">
-        <div class="max-w-6xl mx-auto liquid-glass-strong rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3">
-            <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group pl-1">
-                <div class="w-10 h-10 rounded-full bg-zinc-900 dark:bg-station-400 text-station-300 dark:text-zinc-950 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+    <!-- Sol Açılır Menü Arka Plan Karartma -->
+    <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm opacity-0 pointer-events-none"></div>
+
+    <!-- Sol Açılır Menü (5, 6, 7 ve 8. Sınıf Akordeon) -->
+    <aside id="sideDrawer" aria-label="Sınıf ve Kategori Menüsü" class="fixed top-0 left-0 bottom-0 z-50 w-[86vw] max-w-[340px] -translate-x-full liquid-glass-strong border-r border-amber-400/25 flex flex-col shadow-2xl">
+        <div class="px-5 py-4 flex items-center justify-between border-b border-amber-400/20">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 text-amber-950 flex items-center justify-center shadow-lg">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="text-sm sm:text-base font-black tracking-tight text-zinc-900 dark:text-white leading-none">
-                        Türkçe <span class="text-station-600 dark:text-station-400">İstasyonu</span>
-                    </div>
-                    <div class="text-[10px] font-bold tracking-[0.12em] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        5 • 6 • 7 • 8. SINIF
-                    </div>
+                    <p class="font-extrabold text-sm leading-tight">Türkçe İstasyonu</p>
+                    <p class="text-[11px] opacity-70">Sınıf &amp; Kaynak Menüsü</p>
                 </div>
-            </a>
+            </div>
+            <button type="button" onclick="closeDrawer()" aria-label="Menüyü Kapat" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
 
-            <!-- Masaüstü Yüzen Sınıf Kapsülleri -->
-            <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-white/50 dark:border-white/10">
-                <button onclick="selectGrade('5')" class="spring-press px-4 py-1.5 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-white/75 dark:hover:bg-white/15 transition">5. Sınıf</button>
-                <button onclick="selectGrade('6')" class="spring-press px-4 py-1.5 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-white/75 dark:hover:bg-white/15 transition">6. Sınıf</button>
-                <button onclick="selectGrade('7')" class="spring-press px-4 py-1.5 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-white/75 dark:hover:bg-white/15 transition">7. Sınıf</button>
-                <button onclick="selectGrade('8')" class="spring-press px-4 py-1.5 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-200 hover:bg-white/75 dark:hover:bg-white/15 transition">8. Sınıf</button>
-            </nav>
+        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-3" id="drawerAccordionList"></div>
 
-            <!-- Sağ Aksiyonlar: Tema (Açık/Koyu Cam) + Arama -->
-            <div class="flex items-center gap-2">
-                <button id="themeToggle" onclick="toggleTheme()" aria-label="Cam temasını değiştir" title="Açık / Koyu Sıvı Cam" class="spring-press w-10 h-10 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15 flex items-center justify-center text-zinc-800 dark:text-station-300 shadow-sm hover:scale-105 transition">
-                    <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
-                    </svg>
-                    <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+        <div class="px-4 py-3 border-t border-amber-400/20">
+            <button type="button" onclick="resetAllFilters()" class="w-full glass-pill rounded-2xl py-2.5 text-xs font-bold flex items-center justify-center gap-2">
+                <span>✨</span>
+                <span>Tüm Sınıfları ve Dosyaları Göster</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Üst Gezinme Çubuğu (Yüzen Sıvı Cam Kapsül) -->
+    <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3">
+        <div class="max-w-6xl mx-auto liquid-glass rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <button type="button" id="openDrawerBtn" onclick="openDrawer()" aria-label="Sınıf Menüsünü Aç" title="Sınıf ve Kategori Menüsü" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center shrink-0 border-amber-400/40">
+                    <svg class="w-5 h-5 text-amber-500 dark:text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="5.5" r="2"/>
+                        <circle cx="12" cy="12" r="2"/>
+                        <circle cx="12" cy="18.5" r="2"/>
                     </svg>
                 </button>
-                <button onclick="document.getElementById('searchInput').focus()" aria-label="Arama yap" class="spring-press w-10 h-10 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15 flex items-center justify-center text-zinc-800 dark:text-zinc-100 shadow-sm hover:scale-105 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z"/>
+
+                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 text-amber-950 flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <span class="block font-black text-sm sm:text-base tracking-tight leading-none">
+                            Türkçe <span class="text-amber-500 dark:text-amber-400">İstasyonu</span>
+                        </span>
+                        <span class="block text-[10px] font-semibold tracking-wider uppercase opacity-70 mt-0.5">
+                            5 • 6 • 7 • 8. Sınıf Kaynak Merkezi
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Tema Değiştir" title="Açık / Koyu Sıvı Cam" class="glass-pill w-10 h-10 rounded-full flex items-center justify-center">
+                    <svg id="sunIcon" class="w-5 h-5 text-amber-300 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 text-amber-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
                     </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Karşılama (Hero) Bölümü -->
-    <section class="px-4 pt-8 pb-10 sm:pt-14 sm:pb-14">
-        <div class="max-w-5xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass text-[11px] sm:text-xs font-bold text-zinc-700 dark:text-zinc-200 mb-6">
-                <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+    <!-- Ana İçerik -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-11 pb-20">
+        <!-- Hero Bölümü -->
+        <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 liquid-glass rounded-full px-4 py-1.5 mb-5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="text-[11px] sm:text-xs font-semibold tracking-wide">
+                    Türkiye Yüzyılı Maarif Modeli &amp; MEB Ortak Sınav Senaryolarına Tam Uyumlu
                 </span>
-                Türkiye Yüzyılı Maarif Modeli & MEB Ortak Sınav Senaryolarına Tam Uyumlu
             </div>
 
-            <h1 class="text-[clamp(1.7rem,6.8vw,3.75rem)] font-black tracking-tight text-zinc-900 dark:text-white leading-[1.18] sm:leading-[1.14] mb-5">
-                <span class="block">Yeni Maarif Modeliyle</span>
-                <span class="block whitespace-nowrap bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-500 dark:from-yellow-200 dark:via-yellow-400 dark:to-amber-400 bg-clip-text text-transparent py-1">Türkçenin İstasyonuna</span>
-                <span class="block">Hoş Geldiniz!</span>
+            <h1 class="font-black tracking-tight text-center mb-4">
+                <span class="block text-2xl sm:text-4xl md:text-5xl leading-tight mb-1">Yeni Maarif Modeliyle</span>
+                <span class="block whitespace-nowrap text-[clamp(1.45rem,6.3vw,3.15rem)] leading-tight bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 dark:from-amber-300 dark:via-yellow-200 dark:to-amber-400 bg-clip-text text-transparent pb-1">Türkçenin İstasyonuna</span>
+                <span class="block text-2xl sm:text-4xl md:text-5xl leading-tight mt-0.5">Hoş Geldiniz!</span>
             </h1>
 
-            <p class="max-w-2xl mx-auto text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed mb-8">
-                Değerli öğretmenlerimiz ve sevgili öğrencilerimiz; 5, 6, 7 ve 8. sınıfa özel en güncel açık uçlu yazılı senaryolarına, cevap anahtarlarına ve ders materyallerine tek tıkla <strong class="text-zinc-900 dark:text-white font-bold">PDF</strong> olarak ulaşın.
+            <p class="text-sm sm:text-base leading-relaxed opacity-85 max-w-2xl mx-auto mb-7">
+                5, 6, 7 ve 8. sınıf açık uçlu ortak yazılı senaryolarına, 100 puanlık cevap anahtarlarına ve Türkçe kaynaklarına tek dokunuşla ulaşın. Dilediğiniz dosyanın üzerine tıklayın, <strong>PDF olarak anında cihazınıza insin.</strong>
             </p>
 
-            <!-- Sıvı Cam Arama Kapsülü -->
-            <div class="max-w-xl mx-auto liquid-glass-strong rounded-full p-1.5 flex items-center gap-2 mb-9 focus-within:ring-2 focus-within:ring-station-400/70 transition">
-                <div class="pl-4 text-zinc-400 dark:text-zinc-400">
+            <!-- Arama Kapsülü -->
+            <div class="liquid-glass rounded-full p-1.5 flex items-center gap-2 max-w-xl mx-auto">
+                <div class="pl-3.5 text-amber-500 dark:text-amber-300 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
                     </svg>
                 </div>
-                <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Örn: 5. sınıf senaryo 1, 8. sınıf ögeler, söz sanatları..." class="w-full bg-transparent text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none py-2.5">
-                <button onclick="document.getElementById('materialsSection').scrollIntoView({behavior:'smooth'})" class="spring-press px-6 py-2.5 rounded-full bg-zinc-900 dark:bg-station-400 hover:bg-zinc-800 dark:hover:bg-station-300 text-station-300 dark:text-zinc-950 text-xs sm:text-sm font-extrabold shadow-md transition">
+                <input id="searchInput" type="text" placeholder="Örn: 5. sınıf senaryo 1, söz sanatları, fiilimsi..." class="w-full bg-transparent outline-none text-sm py-2 placeholder:opacity-60">
+                <button type="button" onclick="clearSearch()" id="clearSearchBtn" class="hidden text-xs font-bold px-2.5 py-1.5 rounded-full hover:bg-amber-400/20 transition">
+                    Temizle
+                </button>
+                <button type="button" onclick="renderMaterials()" class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-amber-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:brightness-105 active:scale-95 transition shrink-0">
                     Bul
                 </button>
             </div>
+        </section>
 
-            <!-- Hızlı Sınıf Seçim Sıvı Cam Kartları (Squircle Dock) -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-3.5 max-w-4xl mx-auto">
-                <button onclick="selectGrade('all')" data-hero-grade="all" class="hero-grade-btn spring-press liquid-active flex flex-col items-center justify-center p-4 rounded-[26px]">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">Tümü</span>
-                    <span class="text-[11px] opacity-80 font-semibold mt-0.5">Tüm Materyaller</span>
-                </button>
-                <button onclick="selectGrade('5')" data-hero-grade="5" class="hero-grade-btn spring-press liquid-glass flex flex-col items-center justify-center p-4 rounded-[26px] text-zinc-900 dark:text-white">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">5. Sınıf</span>
-                    <span class="text-[11px] text-station-700 dark:text-station-300 font-bold mt-0.5">Senaryo 1–7</span>
-                </button>
-                <button onclick="selectGrade('6')" data-hero-grade="6" class="hero-grade-btn spring-press liquid-glass flex flex-col items-center justify-center p-4 rounded-[26px] text-zinc-900 dark:text-white">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">6. Sınıf</span>
-                    <span class="text-[11px] text-station-700 dark:text-station-300 font-bold mt-0.5">Senaryo 1–7</span>
-                </button>
-                <button onclick="selectGrade('7')" data-hero-grade="7" class="hero-grade-btn spring-press liquid-glass flex flex-col items-center justify-center p-4 rounded-[26px] text-zinc-900 dark:text-white">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">7. Sınıf</span>
-                    <span class="text-[11px] text-station-700 dark:text-station-300 font-bold mt-0.5">Yazılı & Kaynak</span>
-                </button>
-                <button onclick="selectGrade('8')" data-hero-grade="8" class="hero-grade-btn spring-press liquid-glass col-span-2 sm:col-span-1 flex flex-col items-center justify-center p-4 rounded-[26px] text-zinc-900 dark:text-white">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight">8. Sınıf</span>
-                    <span class="text-[11px] text-station-700 dark:text-station-300 font-bold mt-0.5">Senaryo 1–7 & LGS</span>
-                </button>
+        <!-- Sınıf Seçim Çubuğu -->
+        <section class="mb-4">
+            <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-2.5" id="gradeFilters" role="tablist" aria-label="Sınıf Filtresi">
+                <button type="button" data-grade="all" onclick="setGrade('all')" class="grade-btn glass-pill active rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold">Tümü</button>
+                <button type="button" data-grade="5" onclick="setGrade('5')" class="grade-btn glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold">5. Sınıf</button>
+                <button type="button" data-grade="6" onclick="setGrade('6')" class="grade-btn glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold">6. Sınıf</button>
+                <button type="button" data-grade="7" onclick="setGrade('7')" class="grade-btn glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold">7. Sınıf</button>
+                <button type="button" data-grade="8" onclick="setGrade('8')" class="grade-btn glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold">8. Sınıf</button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Materyal Listesi ve Filtreler -->
-    <main id="materialsSection" class="px-4 pb-24">
-        <div class="max-w-6xl mx-auto">
-            <!-- Yüzen Kategori Segmented Bar -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7">
-                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[26px] liquid-glass">
-                    <button onclick="selectCategory('all')" data-cat="all" class="cat-btn spring-press liquid-active px-4 py-2 rounded-full text-xs font-extrabold">Tümü</button>
-                    <button onclick="selectCategory('yazili')" data-cat="yazili" class="cat-btn spring-press px-4 py-2 rounded-full text-zinc-700 dark:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/10 text-xs font-bold">📝 Örnek Yazılılar</button>
-                    <button onclick="selectCategory('dinleme')" data-cat="dinleme" class="cat-btn spring-press px-4 py-2 rounded-full text-zinc-700 dark:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/10 text-xs font-bold">🎧 Dinleme Sınavları</button>
-                    <button onclick="selectCategory('konusma')" data-cat="konusma" class="cat-btn spring-press px-4 py-2 rounded-full text-zinc-700 dark:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/10 text-xs font-bold">🎤 Konuşma Ölçekleri</button>
-                    <button onclick="selectCategory('not')" data-cat="not" class="cat-btn spring-press px-4 py-2 rounded-full text-zinc-700 dark:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/10 text-xs font-bold">📚 Konu Özetleri</button>
-                </div>
+        <!-- Kategori Başlıkları Çubuğu -->
+        <section class="mb-7">
+            <div id="categoryFilters" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1 px-1" role="tablist" aria-label="Kategori Başlıkları"></div>
+        </section>
 
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full liquid-glass text-xs font-semibold text-zinc-600 dark:text-zinc-300 self-start lg:self-auto">
-                    <span class="w-2 h-2 rounded-full bg-station-500"></span>
-                    <span><strong id="resultCount" class="text-zinc-900 dark:text-white font-extrabold">0</strong> materyal • Üzerine tıklayın, PDF insin</span>
-                </div>
-            </div>
+        <!-- Sonuç Başlığı ve Sayaç -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Tüm Türkçe Ortak Yazılı Senaryoları</h2>
+            <span id="resultCount" class="inline-flex items-center self-start sm:self-auto liquid-glass rounded-full px-3.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-300">0 PDF Dosyası</span>
+        </section>
 
-            <!-- Kartlar Izgarası -->
-            <div id="materialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+        <!-- Materyal Kartları Izgarası -->
+        <section id="materialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
-            <!-- Boş Sonuç Durumu -->
-            <div id="emptyState" class="hidden liquid-glass rounded-[32px] p-12 text-center mt-6">
-                <div class="text-4xl mb-3">🔍</div>
-                <h3 class="text-lg font-extrabold text-zinc-900 dark:text-white mb-1.5">Aramanızla eşleşen materyal bulunamadı</h3>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5">Filtreleri temizleyerek tüm yazılı ve kaynakları görebilirsiniz.</p>
-                <button onclick="resetFilters()" class="spring-press px-6 py-2.5 rounded-full liquid-glass-yellow text-zinc-950 text-xs font-extrabold">Tümünü Göster</button>
-            </div>
-        </div>
+        <!-- Boş Durum Mesajı -->
+        <section id="emptyState" class="hidden liquid-glass rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto mt-6">
+            <div class="text-4xl mb-3">📂</div>
+            <h3 class="font-extrabold text-base sm:text-lg mb-1.5" id="emptyStateTitle">Bu başlıkta henüz PDF yüklenmedi</h3>
+            <p class="text-xs sm:text-sm opacity-75 mb-5" id="emptyStateDesc">
+                Yeni kaynaklar eklendikçe burada otomatik olarak görünecektir. Şimdilik yüklü olan ortak yazılı senaryolarını inceleyebilirsiniz.
+            </p>
+            <button type="button" onclick="resetAllFilters()" class="bg-gradient-to-r from-amber-400 to-amber-500 text-amber-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:brightness-105 active:scale-95 transition">
+                Tüm Yüklü PDF'leri Göster
+            </button>
+        </section>
     </main>
 
-    <!-- Alt Bilgi (Footer) -->
-    <footer class="px-4 pb-8">
-        <div class="max-w-6xl mx-auto liquid-glass rounded-[28px] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-            <div class="font-bold text-zinc-900 dark:text-zinc-100">Türkçe İstasyonu © 2026–2027 • 5, 6, 7 ve 8. Sınıf Türkçe Platformu</div>
-            <div>Tüm materyaller tek tıkla ücretsiz PDF olarak indirilebilir.</div>
-        </div>
+    <!-- Alt Bilgi -->
+    <footer class="border-t border-amber-400/15 py-7 px-4 text-center text-xs opacity-75">
+        <p class="font-bold">Türkçe İstasyonu • 2026-2027 Eğitim Öğretim Yılı</p>
+        <p class="mt-1">5, 6, 7 ve 8. Sınıf Türkiye Yüzyılı Maarif Modeli &amp; MEB Ortak Yazılı Platformu</p>
     </footer>
 
-    <!-- Yüzen Dinamik Ada Bildirimi (Dynamic Island Toast) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-400">
-        <div class="px-5 py-3 rounded-full bg-zinc-950/90 dark:bg-white/95 backdrop-blur-2xl text-station-300 dark:text-zinc-950 border border-white/15 dark:border-white/60 text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 dark:bg-emerald-600 animate-pulse"></span>
-            <span id="toastMessage">PDF hazırlanıyor...</span>
+    <!-- Sıvı Cam Bildirim (Toast) -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="liquid-glass-strong rounded-full px-5 py-3 flex items-center gap-2.5 shadow-2xl border-amber-400/50">
+            <span id="toastIcon" class="text-base">📄</span>
+            <span id="toastMsg" class="text-xs sm:text-sm font-bold whitespace-nowrap">PDF hazırlanıyor...</span>
         </div>
     </div>
 
+    <!-- Görünmez PDF Üretim Alanı -->
+    <div id="pdfRenderHost" aria-hidden="true"></div>
+
     <script>
-        // Kategori etiket ve renk tanımları
-        const categoryMeta = {
-            yazili: { label: 'Örnek Yazılı', icon: '📝', badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-400/40' },
-            dinleme: { label: 'Dinleme Sınavı', icon: '🎧', badgeClass: 'bg-sky-500/15 text-sky-800 dark:text-sky-200 border-sky-400/40' },
-            konusma: { label: 'Konuşma Ölçeği', icon: '🎤', badgeClass: 'bg-purple-500/15 text-purple-800 dark:text-purple-200 border-purple-400/40' },
-            not: { label: 'Konu Özeti', icon: '📚', badgeClass: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border-emerald-400/40' }
-        };
-
-        // Tüm Materyaller Veritabanı
-        const materials = [
-            // ================= 5. SINIF 1. DÖNEM 2. ORTAK YAZILI (SENARYO 1 - 7) =================
+        /* =====================================================
+           1. YÜKLÜ PDF YAZILI VERİTABANI (5, 6, 7 VE 8. SINIF)
+           ===================================================== */
+        const EXAMS = [
+            // ---------------- 5. SINIF (SENARYO 1 - 7) ----------------
             {
-                id: 1,
-                grade: '5',
+                id: '5-s1',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 1 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 6 açık uçlu soru ve 100 puanlık cevap anahtarı (Yüzey anlam, hikâye unsurları, anahtar kelimeler, söz sanatları, deyimler, yaratıcı yazı).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.5.6): "Kuşların Göç Yolculuğu" — Sonbahar gelip havalar soğumaya başladığında leylekler ve kırlangıçlar gibi pek çok göçmen kuş, besin bulabilmek için daha sıcak ülkelere doğru uzun bir yolculuğa çıkar. Bu yolculuk sırasında kuşlar genellikle sürüler hâlinde ve V harfi biçiminde uçar. Bu diziliş, arkadaki kuşların rüzgâr direncinden daha az etkilenmesini sağlar ve enerji tasarrufu yapmalarına yardımcı olur. Metne göre göçmen kuşlar neden sürüler hâlinde ve V harfi biçiminde uçar?', a: 'Arkadaki kuşların rüzgâr direncinden daha az etkilenmesi ve enerji tasarrufu yapabilmeleri için V harfi biçiminde uçarlar. (Her iki gerekçe: 15 p; tek gerekçe: 8 p.)' },
-                        { q: 'Soru 2 (20 Puan - T.O.5.13): "Unutulan Şemsiye" — Ekim ayının yağmurlu bir sabahında Zeynep, okul servisini kaçırmamak için evden aceleyle çıktı. Durağa vardığında yağmur şiddetlenmişti ama çantasını kontrol edince şemsiyesini evde unuttuğunu fark etti. Tam ıslanmaya başlamıştı ki komşusu Selim amca yanına gelip kendi şemsiyesini onunla paylaştı. Zeynep, bu incelik karşısında çok mutlu oldu ve Selim amcaya teşekkür etti. Metnin hikâye unsurlarını (olay, yer, zaman, kişiler) yazınız.', a: 'Olay: Zeynep\'in şemsiyesini unutması ve Selim amcanın şemsiyesini paylaşması (5 p). Yer: Servis durağı / evin önü (5 p). Zaman: Ekim ayının yağmurlu bir sabahı (5 p). Kişiler: Zeynep ve Selim amca (5 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.5.15): Arılar, çiçeklerden topladıkları nektarı kovanlarına taşıyarak bal üretir. Ancak arıların doğaya katkısı yalnızca balla sınırlı değildir. Çiçekten çiçeğe konarken polenleri taşıyarak bitkilerin çoğalmasını sağlarlar. Bu nedenle arılar, ekosistemin devamlılığı için vazgeçilmez canlılardır. Metnin konusunu en iyi yansıtan 3 anahtar kelime yazınız.', a: 'Örnek anahtar kelimeler: arılar, polen, ekosistem, bal, bitkilerin çoğalması, doğa. (Her doğru anahtar kelime 5 p, toplam 15 p.)' },
-                        { q: 'Soru 4 (15 Puan - T.O.5.19): (I) Rüzgâr, sonbahar yapraklarına usulca bir ninni fısıldıyordu. (II) Kar taneleri, gökyüzünden süzülen pamuk parçaları gibi toprağı örtüyordu. Numaralanmış cümlelerdeki söz sanatlarını gerekçeleriyle yazınız.', a: 'I. cümle: Kişileştirme (rüzgâra insana özgü "ninni fısıldamak" özelliği verilmiştir) — 8 p. II. cümle: Benzetme (kar taneleri pamuk parçalarına benzetilmiştir) — 7 p.' },
-                        { q: 'Soru 5 (15 Puan - T.O.5.20): Yeni sınıfına ilk kez giren Kerem başta biraz çekindi. Ancak arkadaşları ona sıcak davrandı ve kısa sürede "göz açıp kapayıncaya kadar" ortama alıştı. Öğretmeni de Kerem\'in derslerde "kulak kesilip" dinlemesinden çok memnun kaldı. Tırnak içindeki deyimlerin anlamlarını yazınız.', a: 'Göz açıp kapayıncaya kadar: Çok kısa bir sürede, çabucak (8 p). Kulak kesilmek: Büyük bir dikkatle dinlemek (7 p).' },
-                        { q: 'Soru 6 (20 Puan - T.Y.5.5): Bir sabah uyandığınızda evinizdeki tüm kitapların konuşabildiğini fark ettiğinizi hayal ediniz. Bu sıra dışı sabahı anlatan, başlığı olan kısa ve yaratıcı bir öykü (en az 6 cümle) yazınız.', a: 'Değerlendirme: Başlık (3 p), yaratıcı kurgu ve konuya uygunluk (7 p), olay akışı ve anlam bütünlüğü (5 p), yazım ve noktalama kuralları (5 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 1',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
+                subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Yüzey Anlam', 'Hikâye Unsurları', 'Anahtar Kelime', 'Söz Sanatları', 'Deyimler', 'Yaratıcı Yazı'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_1.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.6.', pts: 15, text: 'Kuşların Göç Yolculuğu: Sonbahar gelip havalar soğumaya başladığında leylekler ve kırlangıçlar gibi pek çok göçmen kuş, besin bulabilmek için daha sıcak ülkelere doğru uzun bir yolculuğa çıkar. Bu yolculuk sırasında kuşlar genellikle sürüler hâlinde ve V harfi biçiminde uçar. Bu diziliş, arkadaki kuşların rüzgâr direncinden daha az etkilenmesini sağlar ve enerji tasarrufu yapmalarına yardımcı olur.\nSoru: Metne göre göçmen kuşlar neden sürüler hâlinde ve V harfi biçiminde uçar? Açıklayınız.', answer: 'Arkadaki kuşların rüzgâr direncinden daha az etkilenmesi ve enerji tasarrufu yapabilmeleri için V harfi biçiminde uçarlar. (İki gerekçe: 15 p, tek gerekçe: 8 p.)' },
+                    { no: 2, code: 'T.O.5.13.', pts: 20, text: 'Unutulan Şemsiye: Ekim ayının yağmurlu bir sabahında Zeynep, okul servisini kaçırmamak için evden aceleyle çıktı. Durağa vardığında yağmur şiddetlenmişti ama çantasını kontrol edince şemsiyesini evde unuttuğunu fark etti. Tam ıslanmaya başlamıştı ki komşusu Selim amca yanına gelip kendi şemsiyesini onunla paylaştı. Zeynep, bu incelik karşısında çok mutlu oldu ve Selim amcaya teşekkür etti.\nSoru: Yukarıdaki metnin hikâye unsurlarını (olay, yer, zaman, kişiler) yazınız.', answer: 'Olay: Zeynep\'in şemsiyesini unutması ve Selim amcanın şemsiyesini paylaşması (5 p). Yer: Servis durağı / evin önü (5 p). Zaman: Ekim ayının yağmurlu bir sabahı (5 p). Kişiler: Zeynep ve Selim amca (5 p).' },
+                    { no: 3, code: 'T.O.5.15.', pts: 15, text: 'Arılar, çiçeklerden topladıkları nektarı kovanlarına taşıyarak bal üretir. Ancak arıların doğaya katkısı yalnızca balla sınırlı değildir. Çiçekten çiçeğe konarken polenleri taşıyarak bitkilerin çoğalmasını sağlarlar. Bu nedenle arılar, ekosistemin devamlılığı için vazgeçilmez canlılardır.\nSoru: Bu metnin konusunu en iyi yansıtan 3 anahtar kelime yazınız.', answer: 'Örnek anahtar kelimeler: arılar, polen, ekosistem, bal, bitkilerin çoğalması, doğa. (Her doğru anahtar kelime 5 p, toplam 15 p.)' },
+                    { no: 4, code: 'T.O.5.19.', pts: 15, text: '(I) Rüzgâr, sonbahar yapraklarına usulca bir ninni fısıldıyordu.\n(II) Kar taneleri, gökyüzünden süzülen pamuk parçaları gibi toprağı örtüyordu.\nSoru: Numaralanmış cümlelerde kullanılan söz sanatlarını adlarıyla yazıp gerekçelerini belirtiniz.', answer: 'I. cümle: Kişileştirme (rüzgâra insana özgü ninni fısıldamak özelliği verilmiştir) - 8 p. II. cümle: Benzetme (kar taneleri pamuk parçalarına benzetilmiştir) - 7 p.' },
+                    { no: 5, code: 'T.O.5.20.', pts: 15, text: 'Yeni sınıfına ilk kez giren Kerem başta biraz çekindi. Ancak arkadaşları ona sıcak davrandı ve kısa sürede "göz açıp kapayıncaya kadar" ortama alıştı. Öğretmeni de Kerem\'in derslerde "kulak kesilip" dinlemesinden çok memnun kaldı.\nSoru: Tırnak içindeki deyimlerin cümleye kattığı anlamları kendi sözcüklerinizle yazınız.', answer: 'Göz açıp kapayıncaya kadar: Çok kısa bir sürede, çabucak (8 p). Kulak kesilmek: Büyük bir dikkatle dinlemek (7 p).' },
+                    { no: 6, code: 'T.Y.5.5.', pts: 20, text: 'Bir sabah uyandığınızda evinizdeki tüm kitapların konuşabildiğini fark ettiğinizi hayal ediniz. Bu sıra dışı sabahı anlatan, başlığı olan kısa ve yaratıcı bir öykü (en az 6 cümle) yazınız.', answer: 'Başlık (3 p), yaratıcı kurgu ve konuya uygunluk (7 p), olay akışı ve anlam bütünlüğü (5 p), yazım ve noktalama kuralları (5 p).' }
+                ]
             },
             {
-                id: 2,
-                grade: '5',
+                id: '5-s2',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 2 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, kilim motifleri, hikâye unsurları, anahtar kelimeler, söz sanatları, bağlantı ifadeleri, yazım-noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.5.5): Dağcılar, dik ve kayalık yamacı tırmanırken beklenmedik bir sisle karşılaştı. Görüş mesafesi iyice azalınca ekip lideri herkesin "temkinli" adımlar atmasını istedi. Kısa bir mola verip pusulalarına baktıktan sonra güvenli "güzergâh" üzerinden kampa ulaştılar. "Temkinli" ve "güzergâh" sözcüklerinin anlamlarını tahmin ediniz.', a: 'Temkinli: Dikkatli, ölçülü, tedbirli davranan (8 p). Güzergâh: İzlenen yol, rota (7 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.5.6): "Anadolu\'nun Köklü Mirası: Kilimler" — Anadolu\'da dokunan kilimler yalnızca evleri süsleyen birer eşya değildir. Dokuyucular; sevinçlerini, özlemlerini ve dileklerini ipliklerin renklerine ve motiflere yansıtmıştır. Örneğin koçboynuzu motifi gücü ve cesareti, su yolu motifi ise yaşamın sürekliliğini simgeler. Koçboynuzu ve su yolu motifleri neleri simgelemektedir?', a: 'Koçboynuzu motifi gücü ve cesareti (8 p); su yolu motifi yaşamın sürekliliğini simgeler (7 p).' },
-                        { q: 'Soru 3 (20 Puan - T.O.5.13): "Kütüphanedeki Not" — Cumartesi öğleden sonra ilçe kütüphanesinde araştırma yapan Mert, seçtiği eski bir atlasın sayfaları arasında sararmış bir kâğıt buldu. Kâğıtta "Bu kitabı okuyan sevgili dostum, haritalar insanı uzak diyarlara götürür." yazıyordu. Mert gülümsedi ve kütüphane görevlisi Ayşe Hanım\'a notu gösterip kitabı ödünç aldı. Hikâye unsurlarını yazınız.', a: 'Olay: Mert\'in atlasta eski bir not bulup görevliye göstermesi (5 p). Yer: İlçe kütüphanesi (5 p). Zaman: Cumartesi öğleden sonra (5 p). Kişiler: Mert ve Ayşe Hanım (5 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.5.15): Düzenli uyku, çocukların hem bedensel büyümesi hem de zihinsel gelişimi için çok önemlidir. Yeterince uyuyan öğrenciler derslerde dikkatini daha kolay toplar, öğrendiklerini daha uzun süre hatırlar ve güne enerjik başlar. 3 anahtar kelime yazınız.', a: 'Düzenli uyku, zihinsel gelişim, dikkat, büyüme, öğrenme (Her doğru anahtar kelime ~3-4 p, toplam 10 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.5.19): Bahçedeki yaşlı çınar, yanına gelen serçeye "Hoş geldin küçük dostum, dallarımda dinlenebilirsin." dedi. Serçe o kadar sevindi ki dünyalar kadar mutlu oldu. İki farklı söz sanatını belirleyip yazınız.', a: 'Konuşturma (ve Kişileştirme): Yaşlı çınarın serçeyle konuşması (8 p). Abartma: "Dünyalar kadar mutlu oldu" ifadesi (7 p).' },
-                        { q: 'Soru 6 (10 Puan - T.Y.5.15): Boşlukları uygun bağlantı ifadeleriyle (çünkü, ancak, bu nedenle, ayrıca) tamamlayınız: 1) Kitap okumayı çok seviyorum; ______ her akşam yatmadan önce en az yirmi sayfa okurum. 2) Parka gitmek istedik ______ aniden başlayan fırtına yüzünden evde kaldık.', a: '1. bu nedenle (5 p). 2. ancak (5 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.5.16): "yarın ankaradan teyzem gelecek( ) Onunla birlikte anıtkabiri ziyaret edeceğiz( ) Sen de bizimle gelmek ister misin( )" Yazım yanlışlarını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', a: 'Yarın Ankara\'dan teyzem gelecek. Onunla birlikte Anıtkabir\'i ziyaret edeceğiz. Sen de bizimle gelmek ister misin? (3 yazım düzeltmesi x 3 p = 9 p; 3 noktalama x 2 p = 6 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 2',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Yüzey Anlam', 'Hikâye Unsurları', 'Söz Sanatları', 'Bağlantı İfadeleri', 'Yazım-Noktalama'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_2.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.5.', pts: 15, text: 'Dağcılar, dik ve kayalık yamacı tırmanırken beklenmedik bir sisle karşılaştı. Görüş mesafesi iyice azalınca ekip lideri herkesin "temkinli" adımlar atmasını istedi. Kısa bir mola verip pusulalarına baktıktan sonra güvenli "güzergâh" üzerinden kampa ulaştılar.\nSoru: Metnin bağlamından yararlanarak "temkinli" ve "güzergâh" sözcüklerinin anlamlarını tahmin edip yazınız.', answer: 'Temkinli: Dikkatli, ölçülü, tedbirli davranan (8 p). Güzergâh: İzlenen yol, rota (7 p).' },
+                    { no: 2, code: 'T.O.5.6.', pts: 15, text: 'Anadolu\'nun Köklü Mirası: Kilimler — Anadolu\'da dokunan kilimler yalnızca evleri süsleyen birer eşya değildir. Dokuyucular; sevinçlerini, özlemlerini ve dileklerini ipliklerin renklerine ve motiflere yansıtmıştır. Örneğin koçboynuzu motifi gücü ve cesareti, su yolu motifi ise yaşamın sürekliliğini simgeler.\nSoru: Metne göre koçboynuzu ve su yolu motifleri neleri simgelemektedir?', answer: 'Koçboynuzu motifi gücü ve cesareti (8 p); su yolu motifi yaşamın sürekliliğini simgeler (7 p).' },
+                    { no: 3, code: 'T.O.5.13.', pts: 20, text: 'Kütüphanedeki Not: Cumartesi öğleden sonra ilçe kütüphanesinde araştırma yapan Mert, seçtiği eski bir atlasın sayfaları arasında sararmış bir kâğıt buldu. Kâğıtta "Bu kitabı okuyan sevgili dostum, haritalar insanı uzak diyarlara götürür." yazıyordu. Mert gülümsedi ve kütüphane görevlisi Ayşe Hanım\'a bu güzel notu gösterip kitabı ödünç aldı.\nSoru: Metindeki hikâye unsurlarını (olay, yer, zaman, kişiler) yazınız.', answer: 'Olay: Mert\'in atlasın içinde eski bir not bulup görevliye göstermesi (5 p). Yer: İlçe kütüphanesi (5 p). Zaman: Cumartesi öğleden sonra (5 p). Kişiler: Mert ve Ayşe Hanım (5 p).' },
+                    { no: 4, code: 'T.O.5.15.', pts: 10, text: 'Düzenli uyku, çocukların hem bedensel büyümesi hem de zihinsel gelişimi için çok önemlidir. Yeterince uyuyan öğrenciler derslerde dikkatini daha kolay toplar, öğrendiklerini daha uzun süre hatırlar ve güne enerjik başlar.\nSoru: Metnin konusunu özetleyen 3 anahtar kelime yazınız.', answer: 'Düzenli uyku, zihinsel gelişim, dikkat, büyüme, öğrenme. (Toplam 10 p.)' },
+                    { no: 5, code: 'T.O.5.19.', pts: 15, text: 'Bahçedeki yaşlı çınar, yanına gelen serçeye "Hoş geldin küçük dostum, dallarımda dinlenebilirsin." dedi. Serçe o kadar sevindi ki dünyalar kadar mutlu oldu.\nSoru: Metinde yer alan iki farklı söz sanatını belirleyip hangi ifadelerde kullanıldığını yazınız.', answer: 'Konuşturma (ve Kişileştirme): Yaşlı çınarın serçeyle konuşması (8 p). Abartma: "Dünyalar kadar mutlu oldu" ifadesi (7 p).' },
+                    { no: 6, code: 'T.Y.5.15.', pts: 10, text: 'Aşağıdaki boşlukları uygun bağlantı ifadeleriyle (çünkü, ancak, bu nedenle, ayrıca) tamamlayınız:\n1. Kitap okumayı çok seviyorum; ........... her akşam yatmadan önce en az yirmi sayfa okurum.\n2. Parka gitmek istedik ........... aniden başlayan fırtına yüzünden evde kaldık.', answer: '1. bu nedenle (5 p). 2. ancak (5 p).' },
+                    { no: 7, code: 'T.Y.5.16.', pts: 15, text: 'yarın ankaradan teyzem gelecek( ) Onunla birlikte anıtkabiri ziyaret edeceğiz( ) Sen de bizimle gelmek ister misin( )\nSoru: Yazım yanlışlarını düzelterek ve yay ayraçlara uygun noktalama işaretlerini koyarak metni yeniden yazınız.', answer: 'Yarın Ankara\'dan teyzem gelecek. Onunla birlikte Anıtkabir\'i ziyaret edeceğiz. Sen de bizimle gelmek ister misin? (Yazım: 9 p, Noktalama: 6 p.)' }
+                ]
             },
             {
-                id: 3,
-                grade: '5',
+                id: '5-s3',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 3 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, güneş enerjisi, hikâye unsurları, şiirin biçim özellikleri, düşünceyi geliştirme yolları, kişileştirme, yaratıcı yazı).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.5.5): Bilim insanları, okyanusun derinliklerinde daha önce hiç görülmemiş "nadide" bir deniz canlısı keşfetti. Bu keşif, su altı yaşamını "tetkik" eden araştırmacılar arasında büyük heyecan yarattı. "Nadide" ve "tetkik" sözcüklerinin anlamlarını tahmin ediniz.', a: 'Nadide: Az bulunan, eşsiz, değerli (5 p). Tetkik: İnceleme, araştırma (5 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.5.6): "Güneş Enerjisinin Önemi" — Güneş enerjisi, doğayı kirletmeyen ve tükenmeyen temiz bir enerji kaynağıdır. Çatılara yerleştirilen güneş panelleri sayesinde güneş ışığı doğrudan elektriğe dönüştürülür. Böylece hem elektrik faturaları azalır hem de hava kirliliğinin önlenmesine katkı sağlanır. Güneş panellerinin sağladığı iki yararı yazınız.', a: '1. Elektrik faturalarını azaltması / temiz elektrik üretmesi (8 p). 2. Hava kirliliğinin önlenmesine katkı sağlaması (7 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.5.13): "Kayıp Kedi" — Pazar sabahı mahalle parkında yürüyüş yapan Elif, bir bankın altında titreyen beyaz bir yavru kedi gördü. Tasmasındaki telefon numarasını babası Hasan Bey\'e okuttu. On dakika sonra kedinin sahibi Defne Hanım parka gelerek kedisi Pamuk\'a kavuştu. Yer, zaman ve kişi unsurlarını yazınız.', a: 'Yer: Mahalle parkı (5 p). Zaman: Pazar sabahı (5 p). Kişiler: Elif, babası Hasan Bey, Defne Hanım ve kedi Pamuk (5 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.5.17): "Memleketim" — Dağlarında kekik kokar, / Dereleri berrak akar, / Güneş başka türlü bakar, / Canım güzel memleketim. Şiirin nazım birimini, dize sayısını ve her dizedeki hece sayısını yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p). Hece sayısı: Her dize 8 hecelidir (8\'li hece ölçüsü) (5 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.5.18): Geri dönüşüm, kullanılmış maddelerin çeşitli işlemlerden geçirilerek yeniden ham maddeye dönüştürülmesidir. Kâğıt, cam, plastik ve metal atıklar geri dönüştürülebilen başlıca maddelerdir. Kullanılan iki düşünceyi geliştirme yolunu yazınız.', a: 'Tanımlama: "Geri dönüşüm, ... dönüştürülmesidir." cümlesi (8 p). Örneklendirme: Kâğıt, cam, plastik ve metal atıkların sayılması (7 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.5.19): "Güneş, bulutların arkasından gülümseyerek çocuklara el salladı." Cümlede hangi söz sanatı vardır? Nedenini açıklayınız.', a: 'Kişileştirme vardır (5 p). İnsana özgü "gülümsemek" ve "el sallamak" özellikleri güneşe verilmiştir (5 p).' },
-                        { q: 'Soru 7 (20 Puan - T.Y.5.5): Okul bahçesinde gizli bir kapı bulduğunuzu ve bu kapının sizi doğanın korunduğu bambaşka bir dünyaya götürdüğünü düşününüz. Başlıklı kısa bir öykü (en az 5 cümle) yazınız.', a: 'Değerlendirme: Uygun başlık (3 p), yaratıcı hayal gücü (7 p), anlam bütünlüğü (5 p), yazım ve noktalama (5 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 3',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Şiir Biçim Özellikleri', 'Düşünceyi Geliştirme', 'Söz Sanatları', 'Yaratıcı Yazı'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_3.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.5.', pts: 10, text: 'Bilim insanları, okyanusun derinliklerinde daha önce hiç görülmemiş "nadide" bir deniz canlısı keşfetti. Bu keşif, su altı yaşamını "tetkik" eden araştırmacılar arasında büyük heyecan yarattı.\nSoru: "Nadide" ve "tetkik" sözcüklerinin metne göre anlamlarını tahmin ediniz.', answer: 'Nadide: Az bulunan, eşsiz, değerli (5 p). Tetkik: İnceleme, araştırma (5 p).' },
+                    { no: 2, code: 'T.O.5.6.', pts: 15, text: 'Güneş Enerjisinin Önemi: Güneş enerjisi, doğayı kirletmeyen ve tükenmeyen temiz bir enerji kaynağıdır. Çatılara yerleştirilen güneş panelleri sayesinde güneş ışığı doğrudan elektriğe dönüştürülür. Böylece hem elektrik faturaları azalır hem de hava kirliliğinin önlenmesine katkı sağlanır.\nSoru: Metne göre güneş panellerinin kullanılmasının sağladığı iki yararı yazınız.', answer: '1. Elektrik faturalarını azaltması / temiz elektrik üretmesi (8 p). 2. Hava kirliliğinin önlenmesine katkı sağlaması (7 p).' },
+                    { no: 3, code: 'T.O.5.13.', pts: 15, text: 'Kayıp Kedi: Pazar sabahı mahalle parkında yürüyüş yapan Elif, bir bankın altında titreyen beyaz bir yavru kedi gördü. Tasmasındaki telefon numarasını babası Hasan Bey\'e okuttu. On dakika sonra kedinin sahibi Defne Hanım parka gelerek kedisi Pamuk\'a kavuştu.\nSoru: Metnin yer, zaman ve kişi unsurlarını yazınız.', answer: 'Yer: Mahalle parkı (5 p). Zaman: Pazar sabahı (5 p). Kişiler: Elif, babası Hasan Bey, Defne Hanım ve kedi Pamuk (5 p).' },
+                    { no: 4, code: 'T.O.5.17.', pts: 15, text: 'Memleketim:\nDağlarında kekik kokar,\nDereleri berrak akar,\nGüneş başka türlü bakar,\nCanım güzel memleketim.\nSoru: Şiirin nazım birimini, dize sayısını ve her dizedeki hece sayısını yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p). Hece sayısı: Her dize 8 hecelidir (8\'li hece ölçüsü) (5 p).' },
+                    { no: 5, code: 'T.O.5.18.', pts: 15, text: 'Geri dönüşüm, kullanılmış maddelerin çeşitli işlemlerden geçirilerek yeniden ham maddeye dönüştürülmesidir. Kâğıt, cam, plastik ve metal atıklar geri dönüştürülebilen başlıca maddelerdir.\nSoru: Bu metinde kullanılan iki düşünceyi geliştirme yolunu adlarıyla yazınız.', answer: 'Tanımlama (8 p) ve Örneklendirme (7 p).' },
+                    { no: 6, code: 'T.O.5.19.', pts: 10, text: 'Güneş, bulutların arkasından gülümseyerek çocuklara el salladı.\nSoru: Bu cümlede hangi söz sanatı vardır? Nedenini açıklayınız.', answer: 'Kişileştirme vardır (5 p). İnsana özgü gülümsemek ve el sallamak özellikleri güneşe verilmiştir (5 p).' },
+                    { no: 7, code: 'T.Y.5.5.', pts: 20, text: 'Okul bahçesinde gizli bir kapı bulduğunuzu ve bu kapının sizi doğanın korunduğu bambaşka bir dünyaya götürdüğünü düşününüz. Bu macerayı anlatan, başlıklı kısa bir öykü (en az 5 cümle) yazınız.', answer: 'Uygun başlık (3 p), yaratıcı hayal gücü ve konuya bağlılık (7 p), anlam bütünlüğü (5 p), yazım ve noktalama doğruluğu (5 p).' }
+                ]
             },
             {
-                id: 4,
-                grade: '5',
+                id: '5-s4',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 4 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Afiş okuma, hikâye unsurları, şiir biçimi, karşılaştırma/sayısal veri, atasözleri, bağlantı ifadeleri, noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.5.7): Afiş: "HER DAMLA GELECEKTİR - SUYUNU KORU! Damlayan musluk: Yılda 12 ton su kaybı. Diş fırçalarken musluğu kapat: Günde 24 litre tasarruf. Su varsa yaşam vardır." Afişin ana mesajı nedir ve önerilen tasarruf davranışlarından biri nedir?', a: 'Ana mesaj: Su yaşam için vazgeçilmezdir, suyu israf etmeden korumalıyız (8 p). Önerilen davranış: Damlayan muslukları onarmak veya diş fırçalarken musluğu kapatmak (7 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.5.13): Yaz tatilinde dedesinin köyüne giden Arda, sabah erkenden bahçeye çıkıp domates fidelerini suladı. Dedesi Kemal Bey, Arda\'nın bu özenli çalışmasını görünce ona kendi eliyle yaptığı küçük bir tahta kuş evi armağan etti. Olay, yer, zaman ve kişileri yazınız.', a: 'Olay: Arda\'nın fideleri sulaması ve dedesinin ona kuş evi hediye etmesi (4 p). Yer: Köydeki bahçe (4 p). Zaman: Yaz tatilinde bir sabah (3 p). Kişiler: Arda ve dedesi Kemal Bey (4 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.5.17): "Bahar Geldi" — Çiçek açtı bütün dallar, / Kırlar oldu yemyeşil halı. / Cıvıldaşır şen bülbüller, / Unutulur kışın masalı. Şiirin dize sayısını, nazım birimini ve dize sonlarındaki ses benzerliklerini belirtiniz.', a: 'Dize sayısı: 4 dize (5 p). Nazım birimi: Dörtlük (5 p). Ses benzerliği: 1-3. dizelerde "-lar/-ler" ve "l", 2-4. dizelerde "-alı" ses benzerliği vardır (5 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.5.18): Çitalar, karada yaşayan en hızlı hayvanlardır ve saatte yaklaşık 110 kilometre hıza ulaşabilirler. Aslanlar ise çitalardan daha güçlü olmalarına karşın onlar kadar hızlı koşamazlar. Kullanılan iki düşünceyi geliştirme yolunu yazınız.', a: 'Karşılaştırma: Çita ile aslanın hız ve güç bakımından karşılaştırılması (8 p). Sayısal verilerden yararlanma: "Saatte yaklaşık 110 kilometre" ifadesi (7 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.5.20): Büyüklerimiz hep "Damlaya damlaya göl olur." der. Küçük birikimler zamanla büyük sonuçlar doğurur. Bu yüzden harçlığımızı harcarken "ayağımızı yorganımıza göre uzatmalıyız". Atasözlerinin anlamlarını açıklayınız.', a: 'Damlaya damlaya göl olur: Azar azar biriken şeyler zamanla çoğalıp büyük bir varlık olur (8 p). Ayağını yorganına göre uzatmak: Harcamalarını gelirine/imkânlarına göre ayarlamak (7 p).' },
-                        { q: 'Soru 6 (10 Puan - T.Y.5.15): "Ödevlerimi vaktinde bitirdim. Akşam ailemle kutu oyunu oynayabildim." Bu iki cümleyi uygun bir bağlantı ifadesi (oysa, çünkü, bu yüzden, üstelik) ile tek cümle hâlinde yazınız.', a: 'Örnek: "Ödevlerimi vaktinde bitirdim, bu yüzden akşam ailemle kutu oyunu oynayabildim." (10 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.5.16): "Pazardan elma( ) armut( ) portakal aldık( ) Annem bana( ) \'Hangi meyveyi daha çok seversin( )\' diye sordu." Yay ayraçlara sırasıyla hangi noktalama işaretleri gelmelidir?', a: 'Sırasıyla: (,) (,) (.) (:) (?) — Her doğru noktalama işareti 3 puan, toplam 15 puan.' }
-                    ]
-                }
+                scenario: 'Senaryo 4',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Görsel Okuma', 'Şiir Çözümleme', 'Karşılaştırma', 'Atasözleri', 'Bağlantı İfadeleri', 'Noktalama'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_4.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.7.', pts: 15, text: 'Afiş Bilgisi — HER DAMLA GELECEKTİR, SUYUNU KORU! • Damlayan musluk: Yılda 12 ton su kaybı • Diş fırçalarken musluğu kapat: Günde 24 litre tasarruf • Su varsa yaşam vardır.\nSoru: Afişin vermek istediği ana mesaj nedir? Afişte önerilen tasarruf davranışlarından birini yazınız.', answer: 'Ana mesaj: Su yaşam için vazgeçilmezdir, suyu israf etmeden korumalıyız (8 p). Önerilen davranış: Damlayan muslukları onarmak veya diş fırçalarken musluğu kapatmak (7 p).' },
+                    { no: 2, code: 'T.O.5.13.', pts: 15, text: 'Yaz tatilinde dedesinin köyüne giden Arda, sabah erkenden bahçeye çıkıp domates fidelerini suladı. Dedesi Kemal Bey, Arda\'nın bu özenli çalışmasını görünce ona kendi eliyle yaptığı küçük bir tahta kuş evi armağan etti.\nSoru: Metnin olayını, yerini, zamanını ve kişilerini kısaca yazınız.', answer: 'Olay: Arda\'nın fideleri sulaması ve dedesinin ona kuş evi hediye etmesi (4 p). Yer: Köydeki bahçe (4 p). Zaman: Yaz tatilinde bir sabah (3 p). Kişiler: Arda ve dedesi Kemal Bey (4 p).' },
+                    { no: 3, code: 'T.O.5.17.', pts: 15, text: 'Bahar Geldi:\nÇiçek açtı bütün dallar,\nKırlar oldu yemyeşil halı.\nCıvıldaşır şen bülbüller,\nUnutulur kışın masalı.\nSoru: Şiirin kaç dizeden oluştuğunu, nazım birimini ve dize sonlarındaki ses benzerliklerini belirtiniz.', answer: 'Dize sayısı: 4 dize (5 p). Nazım birimi: Dörtlük (5 p). Ses benzerliği: 1-3. dizelerde -lar/-ler, 2-4. dizelerde -alı ses benzerliği vardır (5 p).' },
+                    { no: 4, code: 'T.O.5.18.', pts: 15, text: 'Çitalar, karada yaşayan en hızlı hayvanlardır ve saatte yaklaşık 110 kilometre hıza ulaşabilirler. Aslanlar ise çitalardan daha güçlü olmalarına karşın onlar kadar hızlı koşamazlar.\nSoru: Bu parçada kullanılan iki düşünceyi geliştirme yolunu belirleyip yazınız.', answer: 'Karşılaştırma (8 p) ve Sayısal verilerden yararlanma (7 p).' },
+                    { no: 5, code: 'T.O.5.20.', pts: 15, text: 'Büyüklerimiz hep "Damlaya damlaya göl olur." der. Küçük birikimler zamanla büyük sonuçlar doğurur. Bu yüzden harçlığımızı harcarken "ayağımızı yorganımıza göre uzatmalıyız."\nSoru: Tırnak içindeki atasözlerinin anlamlarını kısaca açıklayınız.', answer: 'Damlaya damlaya göl olur: Azar azar biriken şeyler zamanla çoğalıp büyük bir varlık olur (8 p). Ayağını yorganına göre uzatmak: Harcamalarını gelirine göre ayarlamak (7 p).' },
+                    { no: 6, code: 'T.Y.5.15.', pts: 10, text: 'Aşağıdaki iki cümleyi uygun bir bağlantı ifadesi (oysa, çünkü, bu yüzden, üstelik) kullanarak anlamlı tek bir cümle hâlinde yeniden yazınız:\nÖdevlerimi vaktinde bitirdim. Akşam ailemle kutu oyunu oynayabildim.', answer: 'Örnek: "Ödevlerimi vaktinde bitirdim, bu yüzden akşam ailemle kutu oyunu oynayabildim." (10 p).' },
+                    { no: 7, code: 'T.Y.5.16.', pts: 15, text: 'Pazardan elma( ) armut( ) portakal aldık( ) Annem bana( ) "Hangi meyveyi daha çok seversin( )" diye sordu.\nSoru: Yay ayraçla belirtilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?', answer: 'Sırasıyla: (,) (,) (.) (:) (?) — Her doğru işaret 3 p, toplam 15 p.' }
+                ]
             },
             {
-                id: 5,
-                grade: '5',
+                id: '5-s5',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 5 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Penguenler, sınıflandırma, hikâye unsurları, şiir biçimi, düşünceyi geliştirme, benzetme, yaratıcı yazı, yazıda sınıflandırma).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.5.6): Penguenler, kuş türü olmalarına rağmen uçamazlar. Ancak güçlü kanatlarını su altında yüzgeç gibi kullanarak çok hızlı yüzerler. Kalın yağ tabakaları ise onları Antarktika\'nın dondurucu soğuğundan korur. Penguenlerin soğuktan korunmasını ve hızlı yüzmesini sağlayan özellikler nelerdir?', a: 'Kalın yağ tabakaları soğuktan korur (5 p); güçlü kanatlarını yüzgeç gibi kullanmaları hızlı yüzmelerini sağlar (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.O.5.11): Okul kermesinde masa örtüsü, ahşap kalemlik ve örgü atkı el sanatları bölümünde; elmalı kurabiye, poğaça ve limonata ise yiyecek-içecek standında yer aldı. Ürünleri iki başlık altında sınıflandırınız.', a: 'El Sanatları: Masa örtüsü, ahşap kalemlik, örgü atkı (5 p). Yiyecek-İçecek: Elmalı kurabiye, poğaça, limonata (5 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.5.13): Kış tatilinde Uludağ\'a giden Ece ile ağabeyi Emir, otelin bahçesinde dev bir kardan adam yaptı. Öğleye doğru güneş açıp karlar erimeye başlayınca kardan adamın şapkasını ve atkısını toplayıp içeri geçtiler. Hikâye unsurlarını yazınız.', a: 'Olay: Kardan adam yapmaları ve güneş açınca eşyalarını toplamaları (4 p). Yer: Uludağ / otelin bahçesi (4 p). Zaman: Kış tatilinde öğleye doğru (3 p). Kişiler: Ece ve ağabeyi Emir (4 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.5.17): "Okul bizim yuvamız, / Bilgi dolu dünyamız. / Sevgiyle büyür burada, / Yarınlara rüyamız." Şiirin nazım birimini, dize sayısını ve her dizedeki hece sayısını yazınız.', a: 'Nazım birimi: Dörtlük (3 p). Dize sayısı: 4 (3 p). Hece sayısı: Her dize 7 hecelidir (7\'li hece ölçüsü) (4 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.5.18): Deprem, yer kabuğundaki kırılmalar sonucu oluşan ani sarsıntılardır. Ülkemizde 1999 ve 2023 yıllarında yaşanan büyük depremler, binaların sağlam yapılmasının ne kadar önemli olduğunu göstermiştir. İki düşünceyi geliştirme yolunu yazınız.', a: 'Tanımlama: Depremin ne olduğunun açıklanması (8 p). Örneklendirme / Sayısal verilerden yararlanma: 1999 ve 2023 depremlerinin verilmesi (7 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.5.19): "Çocuk o kadar hızlı koştu ki rüzgâr gibi sokağın sonuna ulaştı." Kullanılan söz sanatını, benzeyen ve kendisine benzetilen unsurları yazınız.', a: 'Söz sanatı: Benzetme (4 p). Benzeyen: Çocuk (3 p). Kendisine benzetilen: Rüzgâr (3 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.5.5): Zaman makinesine binip 100 yıl sonraki okulunuza gittiğinizi hayal ediniz. Orada gördüklerinizi anlatan, başlıklı kısa bir paragraf (en az 5 cümle) yazınız.', a: 'Değerlendirme: Başlık (2 p), yaratıcı anlatım ve konuya uygunluk (6 p), anlam bütünlüğü (4 p), yazım ve noktalama (3 p).' },
-                        { q: 'Soru 8 (15 Puan - T.Y.5.8): Kış mevsiminde giyilen giysiler ile yaz mevsiminde giyilen giysileri kendi cümlelerinizle sınıflandırarak en az 3 cümlelik kısa bir bilgilendirici paragraf yazınız.', a: 'Değerlendirme: Kış ve yaz giysilerini doğru iki gruba ayırma (9 p), anlaşılır cümle kurma ve yazım-noktalama (6 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 5',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Sınıflandırma', 'Hikâye Unsurları', 'Şiir Çözümleme', 'Benzetme', 'Yaratıcı Yazı'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_5.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.6.', pts: 10, text: 'Penguenler, kuş türü olmalarına rağmen uçamazlar. Ancak güçlü kanatlarını su altında yüzgeç gibi kullanarak çok hızlı yüzerler. Kalın yağ tabakaları ise onları Antarktika\'nın dondurucu soğuğundan korur.\nSoru: Penguenlerin soğuktan korunmasını ve hızlı yüzmesini sağlayan özellikler nelerdir?', answer: 'Kalın yağ tabakaları soğuktan korur (5 p); güçlü kanatlarını yüzgeç gibi kullanmaları hızlı yüzmelerini sağlar (5 p).' },
+                    { no: 2, code: 'T.O.5.11.', pts: 10, text: 'Okul kermesinde masa örtüsü, ahşap kalemlik ve örgü atkı el sanatları bölümünde; elmalı kurabiye, poğaça ve limonata ise yiyecek-içecek standında yer aldı.\nSoru: Ürünleri "El Sanatları" ve "Yiyecek-İçecek" başlıkları altında sınıflandırınız.', answer: 'El Sanatları: Masa örtüsü, ahşap kalemlik, örgü atkı (5 p). Yiyecek-İçecek: Elmalı kurabiye, poğaça, limonata (5 p).' },
+                    { no: 3, code: 'T.O.5.13.', pts: 15, text: 'Kış tatilinde Uludağ\'a giden Ece ile ağabeyi Emir, otelin bahçesinde dev bir kardan adam yaptı. Öğleye doğru güneş açıp karlar erimeye başlayınca kardan adamın şapkasını ve atkısını toplayıp içeri geçtiler.\nSoru: Metnin hikâye unsurlarını yazınız.', answer: 'Olay: Kardan adam yapmaları ve güneş açınca eşyalarını toplamaları (4 p). Yer: Uludağ / otel bahçesi (4 p). Zaman: Kış tatilinde öğleye doğru (3 p). Kişiler: Ece ve Emir (4 p).' },
+                    { no: 4, code: 'T.O.5.17.', pts: 10, text: 'Okul bizim yuvamız, / Bilgi dolu dünyamız. / Sevgiyle büyür burada, / Yarınlara rüyamız.\nSoru: Şiirin nazım birimini, dize sayısını ve her dizedeki hece sayısını yazınız.', answer: 'Nazım birimi: Dörtlük (3 p). Dize sayısı: 4 (3 p). Hece sayısı: Her dize 7 hecelidir (4 p).' },
+                    { no: 5, code: 'T.O.5.18.', pts: 15, text: 'Deprem, yer kabuğundaki kırılmalar sonucu oluşan ani sarsıntılardır. Ülkemizde 1999 ve 2023 yıllarında yaşanan büyük depremler, binaların sağlam yapılmasının ne kadar önemli olduğunu göstermiştir.\nSoru: Parçada kullanılan iki düşünceyi geliştirme yolunu adlarıyla yazınız.', answer: 'Tanımlama (8 p) ve Örneklendirme / Sayısal verilerden yararlanma (7 p).' },
+                    { no: 6, code: 'T.O.5.19.', pts: 10, text: 'Çocuk o kadar hızlı koştu ki rüzgâr gibi sokağın sonuna ulaştı.\nSoru: Söz sanatını, benzeyen ve kendisine benzetilen unsurları yazınız.', answer: 'Söz sanatı: Benzetme (4 p). Benzeyen: Çocuk (3 p). Kendisine benzetilen: Rüzgâr (3 p).' },
+                    { no: 7, code: 'T.Y.5.5.', pts: 15, text: 'Zaman makinesine binip 100 yıl sonraki okulunuza gittiğinizi hayal ediniz. Orada gördüklerinizi anlatan, başlıklı kısa bir paragraf (en az 5 cümle) yazınız.', answer: 'Başlık (2 p), yaratıcı anlatım ve konuya uygunluk (6 p), anlam bütünlüğü (4 p), yazım ve noktalama (3 p).' },
+                    { no: 8, code: 'T.Y.5.8.', pts: 15, text: 'Kış mevsiminde giyilen giysiler ile yaz mevsiminde giyilen giysileri kendi cümlelerinizle sınıflandırarak kısa bir bilgilendirici paragraf (en az 3 cümle) yazınız.', answer: 'Kış ve yaz giysilerini doğru biçimde iki gruba ayırma (9 p), anlaşılır cümle kurma ve yazım-noktalama (6 p).' }
+                ]
             },
             {
-                id: 6,
-                grade: '5',
+                id: '5-s6',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 6 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Görsel okuma, çalgı sınıflandırma, hikâye unsurları, düşünceyi geliştirme, söz sanatları, deyimler, yazıda sınıflandırma ve söz varlığı).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.5.7): Görsel: "OKUDUKÇA BÜYÜYEN DÜNYA" (Kitaptan kök salan Bilgi-Hayal-Dil ağacı). Günde 20 dakika kitap okuyan bir öğrenci yılda yaklaşık 1.800.000 kelimeyle karşılaşır, empati gücü artar, zihnini besler. Kitabın ağacın kökleri olarak çizilmesi neyi anlatmaktadır? Görseldeki bilgilerden birini yazınız.', a: 'Görselin anlamı: Kitap okumak bilgi, hayal gücü ve dil gelişiminin temelidir/köküdür (8 p). Bilgi örneği: Günde 20 dk okuyan öğrenci yılda ~1.800.000 kelimeyle karşılaşır veya empati gücü artar (7 p).' },
-                        { q: 'Soru 2 (10 Puan - T.O.5.11): Müzik sınıfında keman, bağlama ve gitar telli çalgılar arasında; flüt, ney ve kaval üflemeli çalgılar grubunda gösterildi. Çalgıları türlerine göre iki gruba ayırınız.', a: 'Telli çalgılar: Keman, bağlama, gitar (5 p). Üflemeli çalgılar: Flüt, ney, kaval (5 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.5.13): Cuma günü beden eğitimi dersinde okul spor salonunda koşu yarışması düzenlendi. Yarış sırasında ayağı burkulan Burak\'ın yanına hemen rakibi Kaan koştu ve onun kalkmasına yardım etti. Öğretmenleri Meltem Hanım, Kaan\'ı alkışladı. Hikâye unsurlarını yazınız.', a: 'Olay: Kaan\'ın yarışta ayağı burkulan Burak\'a yardım etmesi (4 p). Yer: Okul spor salonu (4 p). Zaman: Cuma günü beden eğitimi dersi (3 p). Kişiler: Burak, Kaan ve Meltem Hanım (4 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.5.18): Spor yapmak yalnızca bedeni değil zihni de güçlendirir. Örneğin yüzme, basketbol ve yürüyüş gibi düzenli yapılan sporlar, televizyon karşısında hareketsiz kalmaya göre insanı çok daha dinç tutar. Kullanılan iki düşünceyi geliştirme yolunu yazınız.', a: 'Örneklendirme: Yüzme, basketbol, yürüyüş örneklerinin verilmesi (8 p). Karşılaştırma: Spor yapmakla hareketsiz kalmanın karşılaştırılması (7 p).' },
-                        { q: 'Soru 5 (10 Puan - T.O.5.19): "Dağlar kadar biriken ödevlerini görünce derin bir nefes aldı; masadaki lambası bile ona üzülerek bakıyordu." Kullanılan iki söz sanatını yazınız.', a: 'Abartma: "Dağlar kadar biriken ödevler" (5 p). Kişileştirme: Lambanın üzülerek bakması (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.5.20): "Sınavdan yüksek not aldığını öğrenince etekleri zil çaldı." Altı çizili deyimin anlamını yazınız ve farklı bir cümlede kullanınız.', a: 'Anlamı: Çok sevinmek (5 p). Örnek cümle: Anlamına uygun doğru cümle (5 p).' },
-                        { q: 'Soru 7 (10 Puan - T.Y.5.8): Okul çantanızda bulunan eşyaları "Yazı Gereçleri" ve "Kitap/Defterler" şeklinde sınıflandırarak kısa bir paragraf yazınız.', a: 'Değerlendirme: Eşyaları iki grup altında doğru sınıflandırma (6 p), düzgün cümle ve yazım-noktalama (4 p).' },
-                        { q: 'Soru 8 (15 Puan - T.Y.5.13): İçinde "el ele vermek" deyimi ile "Birlikten kuvvet doğar." atasözünün geçtiği, dayanışmayı anlatan en az 4 cümlelik kısa bir metin yazınız.', a: 'Değerlendirme: Her iki söz varlığı unsurunu anlamına uygun kullanma (8 p), dayanışma temasına uygunluk (4 p), yazım-noktalama (3 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 6',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 6)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Görsel Okuma', 'Sınıflandırma', 'Örneklendirme', 'Abartma', 'Deyim ve Atasözü'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_6.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.7.', pts: 15, text: 'Görsel — OKUDUKÇA BÜYÜYEN DÜNYA (Kitap kökünden büyüyen Bilgi, Hayal, Dil ağacı): Günde 20 dakika kitap okuyan bir öğrenci yılda yaklaşık 1.800.000 kelimeyle karşılaşır, empati kurma ve kendini ifade etme gücü artar.\nSoru: Görselde kitabın ağacın kökleri olarak çizilmesi neyi anlatmaktadır? Görseldeki bilgilerden birini yazınız.', answer: 'Kitap okumak bilgi, hayal gücü ve dil gelişiminin temelidir/köküdür (8 p). Bilgi örneği: Yılda ~1.800.000 kelimeyle karşılaşır veya empati gücü artar (7 p).' },
+                    { no: 2, code: 'T.O.5.11.', pts: 10, text: 'Müzik sınıfında keman, bağlama ve gitar telli çalgılar arasında sayılırken; flüt, ney ve kaval üflemeli çalgılar grubunda gösterildi.\nSoru: Çalgıları türlerine göre iki gruba ayırınız.', answer: 'Telli çalgılar: Keman, bağlama, gitar (5 p). Üflemeli çalgılar: Flüt, ney, kaval (5 p).' },
+                    { no: 3, code: 'T.O.5.13.', pts: 15, text: 'Cuma günü beden eğitimi dersinde okul spor salonunda koşu yarışması düzenlendi. Yarış sırasında ayağı burkulan Burak\'ın yanına hemen rakibi Kaan koştu ve onun kalkmasına yardım etti. Öğretmenleri Meltem Hanım, Kaan\'ı alkışladı.\nSoru: Metnin olay, yer, zaman ve kişi unsurlarını yazınız.', answer: 'Olay: Kaan\'ın ayağı burkulan Burak\'a yardım etmesi (4 p). Yer: Okul spor salonu (4 p). Zaman: Cuma günü beden eğitimi dersi (3 p). Kişiler: Burak, Kaan, Meltem Hanım (4 p).' },
+                    { no: 4, code: 'T.O.5.18.', pts: 15, text: 'Spor yapmak yalnızca bedeni değil zihni de güçlendirir. Örneğin yüzme, basketbol ve yürüyüş gibi düzenli yapılan sporlar, televizyon karşısında hareketsiz kalmaya göre insanı çok daha dinç tutar.\nSoru: Bu parçada kullanılan iki düşünceyi geliştirme yolunu yazınız.', answer: 'Örneklendirme (8 p) ve Karşılaştırma (7 p).' },
+                    { no: 5, code: 'T.O.5.19.', pts: 10, text: 'Dağlar kadar biriken ödevlerini görünce derin bir nefes aldı; masadaki lambası bile ona üzülerek bakıyordu.\nSoru: Kullanılan iki söz sanatını adlarıyla yazınız.', answer: 'Abartma: Dağlar kadar biriken ödevler (5 p). Kişileştirme: Lambanın üzülerek bakması (5 p).' },
+                    { no: 6, code: 'T.O.5.20.', pts: 10, text: 'Sınavdan yüksek not aldığını öğrenince "etekleri zil çaldı". Hemen annesine koşup haberi verdi.\nSoru: Deyimin anlamını yazınız ve farklı bir cümlede kullanınız.', answer: 'Anlamı: Çok sevinmek (5 p). Anlamına uygun doğru cümle (5 p).' },
+                    { no: 7, code: 'T.Y.5.8.', pts: 10, text: 'Okul çantanızda bulunan eşyaları "Yazı Gereçleri" ve "Kitap/Defterler" şeklinde sınıflandırarak kısa bir paragraf yazınız.', answer: 'Eşyaları iki grup altında doğru sınıflandırma (6 p), düzgün cümle ve yazım-noktalama (4 p).' },
+                    { no: 8, code: 'T.Y.5.13.', pts: 15, text: 'İçinde "el ele vermek" deyimi ile "Birlikten kuvvet doğar." atasözünün geçtiği, dayanışmayı anlatan en az 4 cümlelik kısa bir metin yazınız.', answer: 'Her iki söz varlığı unsurunu anlamına uygun kullanma (8 p), dayanışma teması ve akıcılık (4 p), yazım-noktalama (3 p).' }
+                ]
             },
             {
-                id: 7,
-                grade: '5',
+                id: '5-s7',
+                grade: 5,
                 category: 'yazili',
-                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 7 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 9 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, kaktüsler, sınıflandırma, hikâye unsurları, şiir biçimi, düşünceyi geliştirme, söz sanatları, bağlantı ifadeleri, yazım-noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.5.5): Köyün yaşlı marangozu, yıllarca "meşakkatli" bir çabayla ahşap oyuncaklar üretti. Eserlerindeki "zarafet", sergiyi gezen herkesi hayran bıraktı. "Meşakkatli" ve "zarafet" kelimelerinin anlamlarını tahmin ediniz.', a: 'Meşakkatli: Zorlu, zahmetli, yorucu (5 p). Zarafet: İncelik, güzellik, estetik (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.O.5.6): Kaktüsler, kurak çöl ortamına uyum sağlamış bitkilerdir. Geniş yaprakları yerine dikenleri vardır; bu özellik su kaybını en aza indirir. Ayrıca etli gövdelerinde yağmur sularını uzun süre depolayabilirler. Çölde yaşayabilmesini sağlayan iki özelliği yazınız.', a: '1. Dikenleri sayesinde su kaybını en aza indirmeleri (5 p). 2. Etli gövdelerinde su depolayabilmeleri (5 p).' },
-                        { q: 'Soru 3 (10 Puan - T.O.5.11): Gezide gördüğümüz hayvanlardan kartal, leylek ve güvercin gökyüzünde süzülürken; yunus, alabalık ve ahtapot su altında yaşamını sürdürüyordu. Hayvanları yaşam alanlarına göre iki gruba ayırınız.', a: 'Havada/Karada (Kuşlar): Kartal, leylek, güvercin (5 p). Suda yaşayanlar: Yunus, alabalık, ahtapot (5 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.5.13): İlkbaharda bir pazar günü botanik bahçesine giden Deniz, nadir bir orkide çiçeğinin fotoğrafını çekti. Bahçe görevlisi Tarık Bey, Deniz\'e bu çiçeğin sadece yüksek dağlarda yetiştiğini anlattı. Hikâye unsurlarını yazınız.', a: 'Olay: Deniz\'in nadir orkidenin fotoğrafını çekmesi ve görevliden bilgi alması (4 p). Yer: Botanik bahçesi (4 p). Zaman: İlkbaharda bir pazar günü (3 p). Kişiler: Deniz ve Tarık Bey (4 p).' },
-                        { q: 'Soru 5 (10 Puan - T.O.5.17): "Bayrağım göklerde dalgalanır, / Yurdumun üstünde parıldar. / Her gören gururla selamlar, / Gönlümüz sevgiyle aydınlanır." Şiirin nazım birimini ve dize sayısını yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.5.18): İletişim, duygu ve düşüncelerin çeşitli yollarla başkalarına aktarılmasıdır. Günümüzde mektup yerine e-posta ve anlık mesajlaşma çok daha hızlı kullanılmaktadır. İki düşünceyi geliştirme yolunu yazınız.', a: 'Tanımlama: İletişimin tanımı (5 p). Karşılaştırma: Mektup ile e-posta/anlık mesajlaşmanın hız yönünden karşılaştırılması (5 p).' },
-                        { q: 'Soru 7 (10 Puan - T.O.5.19): "Kış uykusundan uyanan toprak, \'Artık bahar geldi!\' diye sevinçle bağırdı." Kullanılan söz sanatlarını yazınız.', a: 'Konuşturma (toprağın konuşturulması) ve Kişileştirme (sevinçle bağırması) (5 + 5 = 10 p).' },
-                        { q: 'Soru 8 (10 Puan - T.Y.5.15): Boşlukları uygun bağlantı ifadeleriyle (fakat, çünkü, kısacası) doldurunuz: 1) Yağmurda şemsiyesiz yürüdüm ______ eve gelince hemen üstümü değiştirdim. 2) Yarışmaya katılamadım ______ o gün hastalanmıştım.', a: '1. fakat (5 p). 2. çünkü (5 p).' },
-                        { q: 'Soru 9 (15 Puan - T.Y.5.16): "29 ekim cumhuriyet bayramını coşkuyla kutladık( ) Okul bahçesinde şiirler okuduk( ) şarkılar söyledik( )" Yazım yanlışlarını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', a: '29 Ekim Cumhuriyet Bayramı\'nı coşkuyla kutladık. Okul bahçesinde şiirler okuduk, şarkılar söyledik. (Yazım düzeltmeleri: 9 p; 3 noktalama işareti: 6 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 7',
+                title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 7)',
+                subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Sınıflandırma', 'Şiir Çözümleme', 'Konuşturma', 'Yazım-Noktalama'],
+                fileName: '5_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_7.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.5.5.', pts: 10, text: 'Köyün yaşlı marangozu, yıllarca "meşakkatli" bir çabayla ahşap oyuncaklar üretti. Eserlerindeki "zarafet", sergiyi gezen herkesi hayran bıraktı.\nSoru: "Meşakkatli" ve "zarafet" kelimelerinin anlamlarını tahmin ediniz.', answer: 'Meşakkatli: Zorlu, zahmetli, yorucu (5 p). Zarafet: İncelik, güzellik, estetik (5 p).' },
+                    { no: 2, code: 'T.O.5.6.', pts: 10, text: 'Kaktüsler, kurak çöl ortamına uyum sağlamış bitkilerdir. Geniş yaprakları yerine dikenleri vardır; bu özellik su kaybını en aza indirir. Ayrıca etli gövdelerinde yağmur sularını uzun süre depolayabilirler.\nSoru: Kaktüslerin çöl ortamında yaşayabilmesini sağlayan iki özelliği yazınız.', answer: '1. Dikenleri sayesinde su kaybını en aza indirmeleri (5 p). 2. Etli gövdelerinde su depolayabilmeleri (5 p).' },
+                    { no: 3, code: 'T.O.5.11.', pts: 10, text: 'Gezide gördüğümüz hayvanlardan kartal, leylek ve güvercin gökyüzünde süzülürken; yunus, alabalık ve ahtapot su altında yaşamını sürdürüyordu.\nSoru: Hayvanları yaşam alanlarına göre iki gruba ayırınız.', answer: 'Havada/Karada (Kuşlar): Kartal, leylek, güvercin (5 p). Suda yaşayanlar: Yunus, alabalık, ahtapot (5 p).' },
+                    { no: 4, code: 'T.O.5.13.', pts: 15, text: 'İlkbaharda bir pazar günü botanik bahçesine giden Deniz, nadir bir orkide çiçeğinin fotoğrafını çekti. Bahçe görevlisi Tarık Bey, Deniz\'e bu çiçeğin sadece yüksek dağlarda yetiştiğini anlattı.\nSoru: Metnin olay, yer, zaman ve kişi unsurlarını yazınız.', answer: 'Olay: Deniz\'in nadir orkidenin fotoğrafını çekmesi ve bilgi alması (4 p). Yer: Botanik bahçesi (4 p). Zaman: İlkbaharda bir pazar günü (3 p). Kişiler: Deniz ve Tarık Bey (4 p).' },
+                    { no: 5, code: 'T.O.5.17.', pts: 10, text: 'Bayrağım göklerde dalgalanır, / Yurdumun üstünde parıldar. / Her gören gururla selamlar, / Gönlümüz sevgiyle aydınlanır.\nSoru: Bu şiirin nazım birimini ve dize sayısını yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p).' },
+                    { no: 6, code: 'T.O.5.18.', pts: 10, text: 'İletişim, duygu ve düşüncelerin çeşitli yollarla başkalarına aktarılmasıdır. Günümüzde mektup yerine e-posta ve anlık mesajlaşma çok daha hızlı kullanılmaktadır.\nSoru: Kullanılan iki düşünceyi geliştirme yolunu yazınız.', answer: 'Tanımlama (5 p) ve Karşılaştırma (5 p).' },
+                    { no: 7, code: 'T.O.5.19.', pts: 10, text: 'Kış uykusundan uyanan toprak, "Artık bahar geldi!" diye sevinçle bağırdı.\nSoru: Cümlede kullanılan söz sanatlarını yazınız.', answer: 'Konuşturma ve Kişileştirme (5 + 5 = 10 p).' },
+                    { no: 8, code: 'T.Y.5.15.', pts: 10, text: 'Boşlukları uygun bağlantı ifadeleriyle (fakat, çünkü, kısacası) doldurunuz:\n1. Yağmurda şemsiyesiz yürüdüm ........... eve gelince hemen üstümü değiştirdim.\n2. Yarışmaya katılamadım ........... o gün hastalanmıştım.', answer: '1. fakat (5 p). 2. çünkü (5 p).' },
+                    { no: 9, code: 'T.Y.5.16.', pts: 15, text: '29 ekim cumhuriyet bayramını coşkuyla kutladık( ) Okul bahçesinde şiirler okuduk( ) şarkılar söyledik( )\nSoru: Yazım yanlışlarını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', answer: '29 Ekim Cumhuriyet Bayramı\'nı coşkuyla kutladık. Okul bahçesinde şiirler okuduk, şarkılar söyledik. (Yazım: 9 p, Noktalama: 6 p.)' }
+                ]
             },
 
-            // ================= 6. SINIF 1. DÖNEM 2. ORTAK YAZILI (SENARYO 1 - 7) =================
+            // ---------------- 6. SINIF (SENARYO 1 - 7) ----------------
             {
-                id: 8,
-                grade: '6',
+                id: '6-s1',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 1 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 6 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, kervansaraylar, karşılaştırma, anahtar kelimeler, yaratıcı yazı, yazım-noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.6.5): Tarihî çarşıdaki eski kitapçı, raflardaki "nadir" eserleri büyük bir "titizlikle" koruyordu. Her kitabın sayfasını özenle çevirir, güneş ışığından zarar görmemesi için perdeleri kapalı tutardı. "Nadir" ve "titizlik" sözcüklerinin anlamlarını tahmin ediniz.', a: 'Nadir: Az bulunan, seyrek rastlanan (8 p). Titizlik: Çok özenli, dikkatli ve ince davranma durumu (7 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.6): "Kervansarayların İşlevi" — Selçuklu döneminde ticaret yolları boyunca belirli aralıklarla kervansaraylar inşa edilmiştir. Yolcular ve tüccarlar bu yapılarda üç gün boyunca ücretsiz konaklayabilir, yemek yiyebilir ve hayvanlarının bakımını yaptırabilirdi. Bu uygulama, ticaretin güvenli ve canlı kalmasını sağlamıştır. Kervansaraylarda yolculara sunulan imkânlar nelerdir ve bu uygulama neyi sağlamıştır?', a: 'Üç gün ücretsiz konaklama, yemek ve hayvan bakımı sunulmuştur (8 p). Bu uygulama ticaretin güvenli ve canlı kalmasını sağlamıştır (7 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.10): Basılı kitaplar okura sayfa çevirme hissi verir, göz yorgunluğunu azaltır ve elektrik ya da internet gerektirmez. Elektronik kitaplar ise tek bir cihazda yüzlerce kitabı taşıma kolaylığı sunar, yazı boyutunun büyütülmesine imkân tanır ve karanlıkta bile okunabilir. İkişer farklı yönünü karşılaştırınız.', a: 'Basılı kitap: Sayfa çevirme hissi verir, göz yorgunluğunu azaltır, enerji/internet gerektirmez (7 p). E-kitap: Yüzlerce kitabı tek cihazda taşır, yazı boyutu ayarlanır, karanlıkta okunur (8 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.6.16): İklim değişikliği, atmosferdeki sera gazlarının artmasıyla dünya genelinde ortalama sıcaklıkların yükselmesidir. Buzulların erimesi, kuraklık ve aşırı hava olayları bu sürecin başlıca sonuçlarıdır. Yenilenebilir enerji kaynaklarına yönelmek, iklim değişikliğiyle mücadelenin en etkili yoludur. 4 anahtar kelime yazınız.', a: 'İklim değişikliği, sera gazları, sıcaklık artışı, kuraklık, yenilenebilir enerji. (4 doğru anahtar kelime = 15 p.)' },
-                        { q: 'Soru 5 (25 Puan - T.Y.6.7): Bir gün eski bir pusula bulduğunuzu ve bu pusulanın kuzeyi değil, insanların en çok ihtiyaç duyduğu iyiliği gösterdiğini hayal ediniz. Başlıklı, en az 7 cümlelik yaratıcı bir öykü yazınız.', a: 'Değerlendirme: Başlık (3 p), özgün kurgu ve yaratıcı ayrıntılar (10 p), anlam bütünlüğü (7 p), yazım ve noktalama (5 p).' },
-                        { q: 'Soru 6 (15 Puan - T.Y.6.21): "19 mayıs 1919 da mustafa kemal samsuna çıktı( ) Bu tarih( ) ulusumuzun bağımsızlık mücadelesinin başlangıcıdır( )" Yazım yanlışlarını düzeltip noktalama işaretlerini koyarak yeniden yazınız.', a: '19 Mayıs 1919\'da Mustafa Kemal Samsun\'a çıktı. Bu tarih, ulusumuzun bağımsızlık mücadelesinin başlangıcıdır. (Yazım düzeltmeleri: 9 p; 3 noktalama: 6 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 1',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
+                subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Metin İçi Karşılaştırma', 'Anahtar Kelime', 'Yaratıcı Yazı', 'Yazım-Noktalama'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_1.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.5.', pts: 15, text: 'Tarihî çarşıdaki eski kitapçı, raflardaki "nadir" eserleri büyük bir "titizlikle" koruyordu. Her kitabın sayfasını özenle çevirir, güneş ışığından zarar görmemesi için perdeleri kapalı tutardı.\nSoru: "Nadir" ve "titizlik" sözcüklerinin anlamlarını tahmin edip yazınız.', answer: 'Nadir: Az bulunan, seyrek rastlanan (8 p). Titizlik: Çok özenli, dikkatli ve ince davranma durumu (7 p).' },
+                    { no: 2, code: 'T.O.6.6.', pts: 15, text: 'Kervansarayların İşlevi: Selçuklu döneminde ticaret yolları boyunca belirli aralıklarla kervansaraylar inşa edilmiştir. Yolcular ve tüccarlar bu yapılarda üç gün boyunca ücretsiz konaklayabilir, yemek yiyebilir ve hayvanlarının bakımını yaptırabilirdi. Bu uygulama, ticaretin güvenli ve canlı kalmasını sağlamıştır.\nSoru: Kervansaraylarda yolculara sunulan imkânlar nelerdir ve bu uygulama neyi sağlamıştır?', answer: 'Üç gün ücretsiz konaklama, yemek ve hayvan bakımı sunulmuştur (8 p). Ticaretin güvenli ve canlı kalmasını sağlamıştır (7 p).' },
+                    { no: 3, code: 'T.O.6.10.', pts: 15, text: 'Basılı kitaplar okura sayfa çevirme hissi verir, göz yorgunluğunu azaltır ve elektrik ya da internet gerektirmez. Elektronik kitaplar ise tek bir cihazda yüzlerce kitabı taşıma kolaylığı sunar, yazı boyutunun büyütülmesine imkân tanır ve karanlıkta bile okunabilir.\nSoru: Basılı kitaplar ile elektronik kitapların ikişer farklı yönünü karşılaştırınız.', answer: 'Basılı kitap: Sayfa çevirme hissi, göz yorgunluğunu azaltması, enerji/internet gerektirmemesi (7 p). E-kitap: Yüzlerce kitabı tek cihazda taşıma, yazı boyutu ayarı, karanlıkta okunabilme (8 p).' },
+                    { no: 4, code: 'T.O.6.16.', pts: 15, text: 'İklim değişikliği, atmosferdeki sera gazlarının artmasıyla dünya genelinde ortalama sıcaklıkların yükselmesidir. Buzulların erimesi, kuraklık ve aşırı hava olayları bu sürecin başlıca sonuçlarıdır. Yenilenebilir enerji kaynaklarına yönelmek, iklim değişikliğiyle mücadelenin en etkili yoludur.\nSoru: Bu bilgilendirici metnin anahtar kelimelerinden 4 tanesini yazınız.', answer: 'İklim değişikliği, sera gazları, sıcaklık artışı, kuraklık, yenilenebilir enerji. (4 doğru anahtar kelime: 15 p.)' },
+                    { no: 5, code: 'T.Y.6.7.', pts: 25, text: 'Bir gün eski bir pusula bulduğunuzu ve bu pusulanın kuzeyi değil, insanların en çok ihtiyaç duyduğu iyiliği gösterdiğini hayal ediniz. Başlığı olan, en az 7 cümlelik yaratıcı bir öykü yazınız.', answer: 'Başlık (3 p), özgün kurgu ve yaratıcı ayrıntılar (10 p), serim-düğüm-çözüm / anlam bütünlüğü (7 p), yazım ve noktalama (5 p).' },
+                    { no: 6, code: 'T.Y.6.21.', pts: 15, text: '19 mayıs 1919 da mustafa kemal samsuna çıktı( ) Bu tarih( ) ulusumuzun bağımsızlık mücadelesinin başlangıcıdır( )\nSoru: Yazım yanlışlarını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', answer: '19 Mayıs 1919\'da Mustafa Kemal Samsun\'a çıktı. Bu tarih, ulusumuzun bağımsızlık mücadelesinin başlangıcıdır. (Yazım: 9 p, Noktalama: 6 p.)' }
+                ]
             },
             {
-                id: 9,
-                grade: '6',
+                id: '6-s2',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 2 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, dijital denge afişi, çıkarım, metinler arası karşılaştırma, şiir biçimi, yazıda karşılaştırma, yazım kuralları).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.6.5): Yazar, yeni romanında "yalın" bir dil kullanarak her yaştan okurun metni kolayca anlamasını amaçlamış. Kitabın sonundaki "sürükleyici" olaylar ise okuru elinden bırakmaya fırsat vermiyor. "Yalın" ve "sürükleyici" sözcüklerinin anlamlarını tahmin ediniz.', a: 'Yalın: Sade, süssüz, anlaşılır (8 p). Sürükleyici: İlgiyi sürekli canlı tutan, merak uyandıran (7 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.7): Afiş: "EKRANI KAPAT, HAYATA BAĞLAN - DİJİTAL DENGE" — Aşırı Ekran Kullanımı: Uyku düzeni bozulur, yüz yüze iletişim azalır, dikkat dağınıklığı artar. Bilinçli Teknoloji: Günlük süre sınırı koy, teknolojiyi amaç değil araç yap. Olumsuz etkiler ve temel ileti nedir?', a: 'Olumsuz etkiler: Uyku düzeninin bozulması, yüz yüze iletişimin azalması, dikkat dağınıklığı (8 p). Temel ileti: Teknolojiyi amaç değil araç olarak görüp dengeli kullanmalıyız (7 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.8): Yaşlı balıkçı, her sabah ağını denize atmadan önce kıyıda biriken plastik şişeleri toplar, sonra teknesine binerdi. Merak eden gençlere gülümseyerek, "Deniz bize ekmeğimizi veriyor, biz de ona borcumuzu ödemeliyiz." derdi. Kişiliği ve doğaya bakış açısı hakkında nasıl bir çıkarım yapabilirsiniz?', a: 'Doğaya karşı sorumlu, vefalı, çevre bilinci yüksek ve doğayla karşılıklı saygıya dayalı bir ilişki kuran örnek bir kişiliğe sahiptir (15 p).' },
-                        { q: 'Soru 4 (15 Puan - T.O.6.11): I. Metin: Kış geldiğinde köyün yolları karla kaplanır, sobanın başında toplanan aile fertleri eski masalları dinlerdi. II. Metin: Şehirde kış, vitrin ışıklarının ıslak kaldırımlara yansımasıyla başlar; insanlar hızlı adımlarla evlerine yetişmeye çalışır. Ortak ve farklı yönlerini karşılaştırınız.', a: 'Ortak yön: Her iki metin de kış mevsimindeki yaşamı anlatır (7 p). Farklı yön: I. metin köyde sakin ve sıcak aile atmosferini, II. metin şehirde hızlı ve kalabalık yaşamı anlatır (8 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.6.18): "Sessizce süzülür gökte bulutlar, / Yeşerir gönülde taze umutlar, / Yarınlar bizimdir, dinmez bu rüzgâr, / Sevgiyle aşılır bütün hudutlar." Nazım birimini, ölçü türünü (hece sayısı) ve kafiye düzenini yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Ölçü: 11\'li hece ölçüsü (5 p). Kafiye düzeni: aaba (mani tipi uyak) (5 p).' },
-                        { q: 'Soru 6 (15 Puan - T.Y.6.9): Yaz tatili ile kış tatilini benzer ve farklı yönleriyle karşılaştıran en az 4 cümlelik bir paragraf yazınız.', a: 'Değerlendirme: Karşılaştırma ifadeleri kullanarak benzer ve farklı yönleri belirtme (10 p), anlatım bütünlüğü ve yazım-noktalama (5 p).' },
-                        { q: 'Soru 7 (10 Puan - T.Y.6.21): "Sende yarınki geziye katılacakmısın?" Cümledeki iki yazım yanlışını bulup doğru biçimde yeniden yazınız.', a: 'Sen de yarınki geziye katılacak mısın? ("de" bağlacı ayrı: 5 p; "mısın" soru eki ayrı: 5 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 2',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Görsel Okuma', 'Derin Anlam', 'Metinler Arası Karşılaştırma', 'Kafiye Düzeni', 'Yazım Kuralları'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_2.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.5.', pts: 15, text: 'Yazar, yeni romanında "yalın" bir dil kullanarak her yaştan okurun metni kolayca anlamasını amaçlamış. Kitabın sonundaki "sürükleyici" olaylar ise okuru elinden bırakmaya fırsat vermiyor.\nSoru: "Yalın" ve "sürükleyici" sözcüklerinin anlamlarını tahmin edip yazınız.', answer: 'Yalın: Sade, süssüz, anlaşılır (8 p). Sürükleyici: İlgiyi sürekli canlı tutan, merak uyandıran (7 p).' },
+                    { no: 2, code: 'T.O.6.7.', pts: 15, text: 'Afiş — EKRANI KAPAT, HAYATA BAĞLAN (Dijital Denge): Aşırı ekran kullanımı uyku düzenini bozar, yüz yüze iletişimi azaltır, dikkat dağınıklığını artırır. Bilinçli teknoloji: Süre sınırı koy, teknolojiyi amaç değil araç yap.\nSoru: Aşırı ekran kullanımının olumsuz etkileri ve afişin temel iletisi nedir?', answer: 'Olumsuz etkiler: Uyku düzeninin bozulması, yüz yüze iletişimin azalması, dikkat dağınıklığı (8 p). Temel ileti: Teknolojiyi amaç değil araç olarak görüp dengeli kullanmalıyız (7 p).' },
+                    { no: 3, code: 'T.O.6.8.', pts: 15, text: 'Yaşlı balıkçı, her sabah ağını denize atmadan önce kıyıda biriken plastik şişeleri toplar, sonra teknesine binerdi. Merak eden gençlere "Deniz bize ekmeğimizi veriyor, biz de ona borcumuzu ödemeliyiz." derdi.\nSoru: Balıkçının kişiliği ve doğaya bakış açısı hakkında nasıl bir çıkarım yapabilirsiniz?', answer: 'Doğaya karşı sorumlu, vefalı, çevre bilinci yüksek ve doğayla karşılıklı saygıya dayalı bir ilişki kuran örnek bir kişiliğe sahiptir (15 p).' },
+                    { no: 4, code: 'T.O.6.11.', pts: 15, text: 'I. Metin: Kış geldiğinde köyün yolları karla kaplanır, sobanın başında toplanan aile fertleri eski masalları dinlerdi.\nII. Metin: Şehirde kış, vitrin ışıklarının ıslak kaldırımlara yansımasıyla başlar; kentin temposu hiç yavaşlamaz.\nSoru: İki metni ortak ve farklı yönleriyle karşılaştırınız.', answer: 'Ortak yön: Her iki metin de kış mevsimindeki yaşamı anlatır (7 p). Farklı yön: I. metin köydeki sakin/sıcak aile atmosferini, II. metin şehirdeki hızlı/kalabalık yaşamı anlatır (8 p).' },
+                    { no: 5, code: 'T.O.6.18.', pts: 15, text: 'Sessizce süzülür gökte bulutlar, / Yeşerir gönülde taze umutlar, / Yarınlar bizimdir, dinmez bu rüzgâr, / Sevgiyle aşılır bütün hudutlar.\nSoru: Şiirin nazım birimini, ölçü türünü ve kafiye düzenini belirleyiniz.', answer: 'Nazım birimi: Dörtlük (5 p). Ölçü: 11\'li hece ölçüsü (5 p). Kafiye düzeni: aaba (mani tipi uyak) (5 p).' },
+                    { no: 6, code: 'T.Y.6.9.', pts: 15, text: 'Yaz tatili ile kış tatilini benzer ve farklı yönleriyle karşılaştıran en az 4 cümlelik bir paragraf yazınız.', answer: 'Karşılaştırma ifadeleriyle benzer ve farklı yönleri belirtme (10 p), anlatım bütünlüğü ve yazım-noktalama (5 p).' },
+                    { no: 7, code: 'T.Y.6.21.', pts: 10, text: 'Sende yarınki geziye katılacakmısın? Hayır, ben evde kalıp kitap okuyacağım.\nSoru: İlk cümledeki iki yazım yanlışını bulup cümleyi doğru biçimde yeniden yazınız.', answer: 'Sen de yarınki geziye katılacak mısın? ("de" bağlacı ayrı: 5 p; "mısın" soru eki ayrı: 5 p.)' }
+                ]
             },
             {
-                id: 10,
-                grade: '6',
+                id: '6-s3',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 3 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Mimar Sinan, çıkarım, metin karşılaştırma, besin sınıflandırma, deyimler, yaratıcı yazı, yazılı yorum).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.6.6): "Mimar Sinan\'ın Dehası" — Mimar Sinan, Süleymaniye Camisi\'nin kubbesine yerleştirdiği içi boş küpler sayesinde sesin mekânın her noktasına net biçimde ulaşmasını sağlamıştır. Mimar Sinan sesin her noktaya ulaşması için hangi yöntemi kullanmıştır?', a: 'Caminin kubbesine içi boş küpler yerleştirerek akustik (sesin her noktaya net ulaşmasını) sağlamıştır (15 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.8): Küçük bir fidanı toprağa diken bahçıvan, "Bu ağacın gölgesinde belki ben oturamayacağım ama benden sonra gelenler serinleyecek." diyerek toprağı sevgiyle suladı. Vurgulamak istediği temel düşünce nedir?', a: 'İnsan yalnızca kendi çıkarı için değil, gelecek nesillerin iyiliği için de emek vermeli ve kalıcı eserler bırakmalıdır (15 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.10): Bilgilendirici metinler okura nesnel veriler sunarak bilgi vermeyi amaçlar ve açık bir dil kullanır. Öyküleyici metinler ise kurgusal ya da gerçek bir olayı yer, zaman ve kişilere bağlı anlatır; estetik zevk uyandırır. İki farkı yazınız.', a: '1. Amaç: Bilgilendirici metin bilgi verir, öyküleyici metin olay anlatır/estetik zevk uyandırır (8 p). 2. İçerik: Bilgilendirici metin nesnel verilere; öyküleyici metin olay, yer, zaman ve kişilere dayanır (7 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.6.12): Ceviz, badem ve fındık kuruyemiş grubunda; ıspanak, brokoli ve havuç sebze grubunda; süt, yoğurt ve peynir ise süt ürünleri grubunda yer alır. Besinleri üç grup altında sınıflandırınız.', a: 'Kuruyemişler: Ceviz, badem, fındık (3 p). Sebzeler: Ispanak, brokoli, havuç (3 p). Süt ürünleri: Süt, yoğurt, peynir (4 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.6.21): Proje grubu "alnının teriyle" büyük bir başarı kazandı. Başta zorlanan öğrenciler bile pes etmeyip "işin ucundan tutunca" ortaya harika bir sergi çıktı. Deyimlerin anlamlarını açıklayınız.', a: 'Alnının teriyle: Emek vererek, hak ederek, dürüstçe çalışarak (8 p). İşin ucundan tutmak: Bir işe yardım etmek, katkıda bulunmak (7 p).' },
-                        { q: 'Soru 6 (15 Puan - T.Y.6.7): Şehrinizdeki tüm sokak lambalarının bir gece boyunca yıldızlarla sohbet ettiğini hayal ediniz. En az 5 cümlelik yaratıcı bir paragraf yazınız.', a: 'Değerlendirme: Özgün hayal gücü ve konuya uygunluk (7 p), akıcı anlatım (4 p), yazım ve noktalama (4 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.6.11): "Bir insanı tanımanın en iyi yolu, onun hangi kitapları okuduğunu bilmektir." Bu görüşe katılıyor musunuz? Gerekçeleriyle en az 3 cümleyle yazınız.', a: 'Değerlendirme: Kişisel görüşünü açıkça belirtme (5 p), mantıklı gerekçelerle destekleme (6 p), yazım-noktalama (4 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 3',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Yüzey Anlam', 'Derin Anlam', 'Sınıflandırma', 'Deyimler', 'Yorum Yazma'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_3.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.6.', pts: 15, text: 'Mimar Sinan, Süleymaniye Camisi\'nin kubbesine yerleştirdiği içi boş küpler sayesinde sesin mekânın her noktasına net biçimde ulaşmasını sağlamıştır.\nSoru: Mimar Sinan sesin her noktaya ulaşması için hangi yöntemi kullanmıştır?', answer: 'Caminin kubbesine içi boş küpler yerleştirerek akustik sağlamıştır (15 p).' },
+                    { no: 2, code: 'T.O.6.8.', pts: 15, text: 'Küçük bir fidanı toprağa diken bahçıvan, "Bu ağacın gölgesinde belki ben oturamayacağım ama benden sonra gelenler serinleyecek." diyerek toprağı sevgiyle suladı.\nSoru: Bahçıvanın bu sözüyle vurgulamak istediği temel düşünce nedir?', answer: 'İnsan yalnızca kendi çıkarı için değil, gelecek nesillerin iyiliği için de emek vermeli ve kalıcı eserler bırakmalıdır (15 p).' },
+                    { no: 3, code: 'T.O.6.10.', pts: 15, text: 'Bilgilendirici metinler okura nesnel veriler sunarak bilgi vermeyi amaçlar. Öyküleyici metinler ise kurgusal ya da gerçek bir olayı yer, zaman ve kişilere bağlı olarak anlatır; okurda estetik zevk uyandırır.\nSoru: Bilgilendirici metinler ile öyküleyici metinler arasındaki iki farkı yazınız.', answer: '1. Amaç: Bilgilendirici bilgi verir, öyküleyici olay anlatır/estetik zevk uyandırır (8 p). 2. İçerik: Bilgilendirici nesnel verilere, öyküleyici olay-yer-zaman-kişilere dayanır (7 p).' },
+                    { no: 4, code: 'T.O.6.12.', pts: 10, text: 'Sağlıklı beslenmede ceviz, badem ve fındık kuruyemiş; ıspanak, brokoli ve havuç sebze; süt, yoğurt ve peynir süt ürünleri grubunda yer alır.\nSoru: Besinleri üç grup altında sınıflandırınız.', answer: 'Kuruyemişler: Ceviz, badem, fındık (3 p). Sebzeler: Ispanak, brokoli, havuç (3 p). Süt ürünleri: Süt, yoğurt, peynir (4 p).' },
+                    { no: 5, code: 'T.O.6.21.', pts: 15, text: 'Proje grubu son hafta gece gündüz çalışarak "alnının teriyle" büyük bir başarı kazandı. Başta zorlanan öğrenciler bile pes etmeyip "işin ucundan tutunca" ortaya harika bir sergi çıktı.\nSoru: Deyimlerin anlamlarını açıklayınız.', answer: 'Alnının teriyle: Emek vererek, hak ederek, dürüstçe çalışarak (8 p). İşin ucundan tutmak: Bir işe yardım etmek, katkıda bulunmak (7 p).' },
+                    { no: 6, code: 'T.Y.6.7.', pts: 15, text: 'Şehrinizdeki tüm sokak lambalarının bir gece boyunca yıldızlarla sohbet ettiğini hayal ediniz. Bu büyülü geceyi anlatan en az 5 cümlelik yaratıcı bir paragraf yazınız.', answer: 'Özgün hayal gücü ve konuya uygunluk (7 p), akıcı anlatım (4 p), yazım ve noktalama (4 p).' },
+                    { no: 7, code: 'T.Y.6.11.', pts: 15, text: '"Bir insanı tanımanın en iyi yolu, onun hangi kitapları okuduğunu bilmektir." Bu görüşe katılıyor musunuz? Kendi yorumunuzu gerekçeleriyle en az 3 cümleyle yazınız.', answer: 'Kişisel görüşü açıkça belirtme (5 p), mantıklı gerekçelerle destekleme (6 p), dil bilgisi ve yazım-noktalama (4 p).' }
+                ]
             },
             {
-                id: 11,
-                grade: '6',
+                id: '6-s4',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 4 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 7 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, sıfır atık görseli, üst düzey çıkarım, anahtar kelimeler, şiir biçimi, karşılaştırma ve sınıflandırma yazısı).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (15 Puan - T.O.6.5): Arkeologlar, kazı alanında toprağın altından çıkan "antik" mozaikleri görünce heyecanlandı. Uzmanlar bu eserlerin "münhasıran" koruma altındaki müzede sergilenmesine karar verdi. Anlamlarını tahmin ediniz.', a: 'Antik: İlk Çağ\'dan kalma, çok eski tarihî (8 p). Münhasıran: Yalnızca, sadece, özel olarak (7 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.7): Görsel: "ATIK DEĞİL, HAM MADDE - SIFIR ATIK DÖNGÜSÜ" (Kâğıt: 1 ton = 17 ağaç; Plastik: 400+ yıl çözünme; Cam: Kalite kaybetmeden sonsuz dönüşüm; Metal: Alüminyum %95 enerji tasarrufu). Slogan ne anlatmaktadır? Cam ve metalin birer avantajı nedir?', a: 'Slogan: Atıkların çöp olmadığı, yeniden üretime kazandırılabilecek değerli kaynaklar olduğu (7 p). Cam kalite kaybetmeden sonsuz kez dönüşür (4 p); metal %95 enerji tasarrufu sağlar (4 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.9): Saatçi ustası çırağına: "Evlat, telefon sadece vakti gösterir; oysa bu eski duvar saatleri bir ailenin geçmişini, hatıralarını taşır." dedi. Geleneksel eşyaların insan yaşamındaki yeri hakkında hangi üst düzey çıkarıma ulaşılabilir?', a: 'Geleneksel eşyalar yalnızca işlevsel araçlar değil, kuşaklar arası bağ kuran, anıları ve kültürel belleği yaşatan manevi değerlerdir (15 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.6.16): Yapay zekâ, bilgisayar sistemlerinin insan benzeri öğrenme ve problem çözme becerileri kazanmasını sağlayan teknolojidir. Sağlık, eğitim ve ulaşım alanlarında hızla yaygınlaşmaktadır. 3 anahtar kelime yazınız.', a: 'Yapay zekâ, teknoloji, öğrenme, problem çözme (3 doğru anahtar kelime: 10 p).' },
-                        { q: 'Soru 5 (15 Puan - T.O.6.18): "Uzaklardan gelir bir tren sesi, / Dağları aşar da gider nefesi. / Pencereden bakar küçük bir çocuk, / Yüzünde parıldar sevinç hevesi." Nazım birimini, dize sayısını ve kafiye düzenini yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 (5 p). Kafiye düzeni: aaba (5 p).' },
-                        { q: 'Soru 6 (15 Puan - T.Y.6.9): Toplu taşıma kullanmak ile özel araç kullanmayı çevre ve ekonomi açısından karşılaştıran en az 3 cümlelik bir paragraf yazınız.', a: 'Değerlendirme: Çevre ve ekonomi ölçütlerine göre doğru karşılaştırma (10 p), akıcılık ve yazım-noktalama (5 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.6.10): Boş zaman etkinliklerini "Sanatsal Etkinlikler" ve "Sportif Etkinlikler" olarak iki gruba ayırıp kısa bir bilgilendirici paragraf yazınız.', a: 'Değerlendirme: Her iki kategoriye uygun en az ikişer örnekle sınıflandırma (10 p), düzgün cümle ve yazım-noktalama (5 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 4',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Sıfır Atık Görseli', 'Üst Düzey Çıkarım', 'Şiir Çözümleme', 'Karşılaştırma', 'Sınıflandırma'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_4.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.5.', pts: 15, text: 'Arkeologlar kazı alanında çıkan "antik" mozaikleri görünce heyecanlandı. Uzmanlar bu eserlerin "münhasıran" koruma altındaki müzede sergilenmesine karar verdi.\nSoru: "Antik" ve "münhasıran" sözcüklerinin anlamlarını tahmin ediniz.', answer: 'Antik: İlk Çağ\'dan kalma, çok eski tarihî (8 p). Münhasıran: Yalnızca, sadece, özel olarak (7 p).' },
+                    { no: 2, code: 'T.O.6.7.', pts: 15, text: 'Görsel — ATIK DEĞİL, HAM MADDE (Sıfır Atık Döngüsü): Kâğıt (1 ton = 17 ağaç), Plastik (400+ yıl çözünme), Cam (kalite kaybetmeden sonsuz dönüşüm), Metal (alüminyum dönüşümü %95 enerji tasarrufu).\nSoru: Slogan ne anlatmaktadır? Cam ve metal geri dönüşümünün birer avantajını yazınız.', answer: 'Atıkların çöp olmadığı, yeniden üretime kazandırılabilecek değerli kaynaklar olduğu (7 p). Cam sonsuz kez kalite kaybetmeden dönüşür (4 p); metal %95 enerji tasarrufu sağlar (4 p).' },
+                    { no: 3, code: 'T.O.6.9.', pts: 15, text: 'Saatçi ustası, neden hâlâ eski duvar saatlerini onardığını soran çırağına: "Evlat, telefon sadece vakti gösterir; oysa bu saatler bir ailenin geçmişini, hatıralarını taşır." dedi.\nSoru: Geleneksel eşyaların insan yaşamındaki yeri hakkında hangi üst düzey çıkarıma ulaşılabilir?', answer: 'Geleneksel eşyalar yalnızca işlevsel araçlar değil, kuşaklar arası bağ kuran, anıları ve kültürel belleği yaşatan manevi değerlerdir (15 p).' },
+                    { no: 4, code: 'T.O.6.16.', pts: 10, text: 'Yapay zekâ, bilgisayar sistemlerinin insan benzeri öğrenme ve problem çözme becerileri kazanmasını sağlayan teknolojidir. Sağlık, eğitim ve ulaşım alanlarında hızla yaygınlaşmaktadır.\nSoru: Metnin 3 anahtar kelimesini yazınız.', answer: 'Yapay zekâ, teknoloji, öğrenme, problem çözme (3 doğru anahtar kelime: 10 p).' },
+                    { no: 5, code: 'T.O.6.18.', pts: 15, text: 'Uzaklardan gelir bir tren sesi, / Dağları aşar da gider nefesi. / Pencereden bakar küçük bir çocuk, / Yüzünde parıldar sevinç hevesi.\nSoru: Şiirin nazım birimini, dize sayısını ve kafiye düzenini yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 (5 p). Kafiye düzeni: aaba (5 p).' },
+                    { no: 6, code: 'T.Y.6.9.', pts: 15, text: 'Toplu taşıma kullanmak ile özel araç kullanmayı çevre ve ekonomi açısından karşılaştıran en az 3 cümlelik kısa bir paragraf yazınız.', answer: 'Çevre ve ekonomi ölçütlerine göre doğru karşılaştırma (10 p), anlatım akıcılığı ve yazım-noktalama (5 p).' },
+                    { no: 7, code: 'T.Y.6.10.', pts: 15, text: 'Boş zaman etkinliklerinizi "Sanatsal Etkinlikler" ve "Sportif Etkinlikler" olmak üzere iki gruba ayırarak kısa bir bilgilendirici paragraf yazınız.', answer: 'İki kategoriye uygun en az ikişer örnekle sınıflandırma (10 p), düzgün cümle ve yazım-noktalama (5 p).' }
+                ]
             },
             {
-                id: 12,
-                grade: '6',
+                id: '6-s5',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 5 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Göbeklitepe, orman yangını afişi, çıkarım, karşılaştırma, şiir biçimi, tanımlama/tanık gösterme, yaratıcı yazı, noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.6.6): Göbeklitepe, Şanlıurfa yakınlarında bulunan ve yaklaşık 12 bin yıllık geçmişiyle insanlık tarihinin bilinen en eski inanç merkezlerinden biridir. T biçimindeki dev dikilitaşların üzerinde tilki, turna ve yaban domuzu kabartmaları yer alır. Göbeklitepe nerededir ve hangi kabartmalar vardır?', a: 'Şanlıurfa yakınlarındadır (5 p). Dikilitaşların üzerinde tilki, turna ve yaban domuzu kabartmaları vardır (5 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.7): Afiş: "BİR KIVILCIM YÜZ YILI SİLER - YEŞİL VATANI KORU" (Yetişmesi 50-100 yıl; cam şişe ve izmarit yangınların %88 sebebi; ormanda ateş yakma, duman görünce 112\'yi ara). Başlık ne anlatmaktadır? Uyarılardan birini yazınız.', a: '50-100 yılda yetişen ormanların küçük bir ihmal/kıvılcımla yok olabileceği vurgulanmaktadır (8 p). Uyarı: Ormanda ateş yakmama, cam/çöp bırakmama veya 112\'yi arama (7 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.9): Ünlü keman virtüözüne bir hayranı "Sizin gibi çalabilmek için bütün hayatımı verirdim." demiş. Sanatçı: "Ben de zaten öyle yaptım." diye karşılık vermiş. Başarı ve emek ilişkisi hakkında nasıl bir sonuç çıkarılabilir?', a: 'Büyük başarılar tesadüfle veya yalnızca yetenekle değil, uzun yıllara yayılan disiplinli çalışma, sabır ve özveriyle elde edilir (15 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.6.11): I. Metin: Çocukluğumun yazları deniz kenarındaki küçük kasabada, dalga sesleri eşliğinde geçti. II. Metin: Karadeniz\'in yüksek yaylalarında sislerin arasında uyanmak bana her yaz huzur verir. Ortak ve farklı yönü belirtiniz.', a: 'Ortak: Her ikisi de yaz mevsimindeki doğa/tatil anılarını anlatır (5 p). Farklı: I. metin deniz kenarını, II. metin yüksek yaylaları konu alır (5 p).' },
-                        { q: 'Soru 5 (10 Puan - T.O.6.18): "Yıldızlar parlar gece, / Sözler dizilir hece, / Gönül dalar düşlere, / Ay doğarken sessizce." Nazım birimini ve her dizedeki hece sayısını yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Hece sayısı: Her dize 7 hecelidir (7\'li hece ölçüsü) (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.6.19): Empati, kişinin kendisini karşısındakinin yerine koyarak onun duygularını anlamaya çalışmasıdır. Mevlâna\'nın "Aynı dili konuşanlar değil, aynı duyguları paylaşanlar anlaşabilir." sözü empatinin gücünü özetler. İki düşünceyi geliştirme yolunu yazınız.', a: 'Tanımlama: Empatinin tanımı (5 p). Tanık gösterme: Mevlâna\'nın sözüne yer verilmesi (5 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.6.7): Rüzgârın fısıldadığı bir sırrı yalnızca sizin duyabildiğinizi düşününüz. Bu sırrı ve sonrasında yaşadıklarınızı anlatan en az 5 cümlelik yaratıcı bir paragraf yazınız.', a: 'Değerlendirme: Özgün kurgu ve konuya uygunluk (7 p), anlam bütünlüğü (4 p), yazım-noktalama (4 p).' },
-                        { q: 'Soru 8 (15 Puan - T.Y.6.21): "Öğretmenimiz şöyle dedi( ) \'Kitaplar( ) zihnin en sadık dostlarıdır( )\' Bu sözü hiç unutmadım( )" Yay ayraçlara uygun noktalama işaretlerini yazıp gerekçelerinden ikisini belirtiniz.', a: 'Sırasıyla: (:) (,) (.) (.) — 4 işaret x 2,5 p = 10 p; iki doğru gerekçe (alıntı öncesi iki nokta, cümle sonu nokta vb.) = 5 p.' }
-                    ]
-                }
+                scenario: 'Senaryo 5',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Göbeklitepe', 'Orman Yangını Afişi', 'Üst Düzey Çıkarım', 'Tanık Gösterme', 'Noktalama'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_5.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.6.', pts: 10, text: 'Göbeklitepe, Şanlıurfa yakınlarında bulunan ve yaklaşık 12 bin yıllık geçmişiyle insanlık tarihinin bilinen en eski inanç merkezlerinden biridir. T biçimindeki dev dikilitaşların üzerinde tilki, turna ve yaban domuzu gibi hayvan kabartmaları yer alır.\nSoru: Göbeklitepe nerededir ve dikilitaşlarda hangi kabartmalar vardır?', answer: 'Şanlıurfa yakınlarındadır (5 p). Tilki, turna ve yaban domuzu kabartmaları vardır (5 p).' },
+                    { no: 2, code: 'T.O.6.7.', pts: 15, text: 'Afiş — BİR KIVILCIM YÜZ YILI SİLER (Yeşil Vatanı Koru): Yetişmesi 50-100 yıl; cam şişe ve izmarit yangınların %88 sebebi. Uyarılar: Ormanda ateş yakma, cam/çöp bırakma, duman görünce 112\'yi ara.\nSoru: Başlıkta anlatılmak istenen nedir? Afişteki uyarılardan birini yazınız.', answer: '50-100 yılda yetişen ormanların küçük bir ihmal/kıvılcımla yok olabileceği vurgulanmaktadır (8 p). Uyarı: Ormanda ateş yakmama, cam/çöp bırakmama veya 112\'yi arama (7 p).' },
+                    { no: 3, code: 'T.O.6.9.', pts: 15, text: 'Ünlü keman virtüözüne bir hayranı, "Sizin gibi çalabilmek için bütün hayatımı verirdim." demiş. Sanatçı tebessüm ederek: "Ben de zaten öyle yaptım." demiş.\nSoru: Başarı ve emek ilişkisi hakkında nasıl bir sonuç çıkarılabilir?', answer: 'Büyük başarılar tesadüfle değil, uzun yıllara yayılan disiplinli çalışma, sabır ve özveriyle elde edilir (15 p).' },
+                    { no: 4, code: 'T.O.6.11.', pts: 10, text: 'I. Metin: Çocukluğumun yazları deniz kenarındaki küçük kasabada, dalga sesleri eşliğinde geçti.\nII. Metin: Karadeniz\'in yüksek yaylalarında sislerin arasında uyanmak bana her yaz huzur verir.\nSoru: İki metnin ortak ve farklı yönünü belirtiniz.', answer: 'Ortak: Yaz mevsimindeki doğa/tatil anıları (5 p). Farklı: I. metin deniz kenarını, II. metin yüksek yaylaları konu alır (5 p).' },
+                    { no: 5, code: 'T.O.6.18.', pts: 10, text: 'Yıldızlar parlar gece, / Sözler dizilir hece, / Gönül dalar düşlere, / Ay doğarken sessizce.\nSoru: Şiirin nazım birimini ve her dizedeki hece sayısını yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Hece sayısı: Her dize 7 hecelidir (5 p).' },
+                    { no: 6, code: 'T.O.6.19.', pts: 10, text: 'Empati, kişinin kendisini karşısındakinin yerine koyarak onun duygularını anlamaya çalışmasıdır. Mevlâna\'nın "Aynı dili konuşanlar değil, aynı duyguları paylaşanlar anlaşabilir." sözü empatinin gücünü özetler.\nSoru: Kullanılan iki düşünceyi geliştirme yolunu yazınız.', answer: 'Tanımlama (5 p) ve Tanık gösterme (5 p).' },
+                    { no: 7, code: 'T.Y.6.7.', pts: 15, text: 'Rüzgârın fısıldadığı bir sırrı yalnızca sizin duyabildiğinizi düşününüz. Bu sırrı ve yaşadıklarınızı anlatan en az 5 cümlelik yaratıcı bir paragraf yazınız.', answer: 'Özgün kurgu ve konuya uygunluk (7 p), anlam bütünlüğü ve akıcılık (4 p), yazım-noktalama (4 p).' },
+                    { no: 8, code: 'T.Y.6.21.', pts: 15, text: 'Öğretmenimiz şöyle dedi( ) "Kitaplar( ) zihnin en sadık dostlarıdır( )" Bu sözü hiç unutmadım( )\nSoru: Yay ayraçlara uygun noktalama işaretlerini yazıp gerekçelerinden ikisini belirtiniz.', answer: 'Sırasıyla: (:) (,) (.) (.) — 10 p; iki doğru gerekçe (ör. alıntı öncesi iki nokta, cümle sonu nokta): 5 p.' }
+                ]
             },
             {
-                id: 13,
-                grade: '6',
+                id: '6-s6',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 6 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Ebru sanatı, karbon salımı grafiği, mecaz yorum, tür sınıflandırma, şiir biçimi, deyim, yazılı yorum, düşünceyi geliştirme).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.6.6): Ebru sanatı, yoğunlaştırılmış su üzerine serpilerek şekillendirilen boyaların kâğıda aktarılmasıyla yapılan geleneksel bir Türk süsleme sanatıdır. Her ebru çalışması tek ve benzersizdir. Ebru sanatı nasıl yapılır ve en belirgin özelliği nedir?', a: 'Yoğunlaştırılmış su üzerine boyalar serpilip şekillendirilerek kâğıda aktarılır (5 p). En belirgin özelliği her eserin tek ve benzersiz olmasıdır (5 p).' },
-                        { q: 'Soru 2 (15 Puan - T.O.6.7): Grafik (5 km yolculukta CO2): Özel Otomobil 950 g, Şehir Otobüsü 400 g, Tramvay/Metro 190 g, Bisiklet/Yürüyüş 0 g. En yüksek ve en düşük karbon salımı hangileridir? Grafik neyi teşvik etmektedir?', a: 'En yüksek: Özel otomobil (950 g CO2); En düşük: Bisiklet/yürüyüş (0 g CO2) (8 p). Teşvik edilen: Çevre dostu ulaşım kullanımı (7 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.9): "Karanlıktan şikâyet etmek yerine bir mum yakmak, dünyayı değiştirmenin ilk adımıdır. Çünkü eleştirmek kolaydır ama çözüm üretmek cesaret ve sorumluluk ister." "Bir mum yakmak" sözüyle mecaz olarak ne kastedilmiştir?', a: 'Sorunlardan yakınmakla yetinmeyip küçük de olsa yapıcı bir çözüm adımı atmak, sorumluluk almak kastedilmiştir (15 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.6.12): Kütüphanemizde masal, fabl ve roman kurgusal metinler rafında; makale, biyografi ve gezi yazısı ise bilgilendirici metinler rafında düzenlenmiştir. Yazı türlerini iki grup altında sınıflandırınız.', a: 'Kurgusal metinler: Masal, fabl, roman (5 p). Bilgilendirici metinler: Makale, biyografi, gezi yazısı (5 p).' },
-                        { q: 'Soru 5 (10 Puan - T.O.6.18): "Mavi deniz dalgalanır kıyıya, / Martı konar taş iskele boyuna. / Akşam güneşi batarken usulca, / Huzur dolar bu sevimli koyuna." Nazım birimini ve kafiye düzenini yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Kafiye düzeni: aaba (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.6.21): "Yeni görevine dört elle sarılan Selin, kısa sürede herkesin takdirini kazandı." Deyimin anlamını yazıp başka bir cümlede kullanınız.', a: 'Anlamı: Bir işe büyük bir istek, gayret ve özenle başlamak/çalışmak (5 p). Örnek cümle: Anlamına uygun özgün cümle (5 p).' },
-                        { q: 'Soru 7 (15 Puan - T.Y.6.11): Okullarda öğrencilerin kendi sebzelerini yetiştirdiği küçük bahçeler kurulması sizce yararlı olur mu? Gerekçeleriyle en az 3 cümle yazınız.', a: 'Değerlendirme: Görüşünü açıkça ortaya koyma (5 p), ikna edici gerekçeler sunma (6 p), yazım ve noktalama (4 p).' },
-                        { q: 'Soru 8 (15 Puan - T.Y.6.17): Tanımlama ve örneklendirme yöntemlerini kullanarak "dostluk" veya "spor" konusunda en az 3 cümlelik kısa bir bilgilendirici paragraf yazınız.', a: 'Değerlendirme: Doğru tanımlama cümlesi (6 p), uygun örneklendirme (5 p), anlatım bütünlüğü ve yazım-noktalama (4 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 6',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 6)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Ebru Sanatı', 'Karbon Salımı Grafiği', 'Sınıflandırma', 'Deyimler', 'Düşünceyi Geliştirme'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_6.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.6.', pts: 10, text: 'Ebru sanatı, yoğunlaştırılmış su üzerine serpilerek şekillendirilen boyaların kâğıda aktarılmasıyla yapılan geleneksel bir Türk süsleme sanatıdır. Her ebru çalışması tek ve benzersizdir.\nSoru: Ebru sanatı nasıl yapılır ve en belirgin özelliği nedir?', answer: 'Yoğunlaştırılmış su üzerine boyalar serpilip şekillendirilerek kâğıda aktarılır (5 p). En belirgin özelliği her eserin tek ve benzersiz olmasıdır (5 p).' },
+                    { no: 2, code: 'T.O.6.7.', pts: 15, text: 'Grafik — 5 KM YOLCULUKTA KARBON SALIMI: Özel Otomobil: 950 g CO2 • Şehir Otobüsü: 400 g CO2 • Tramvay/Metro: 190 g CO2 • Bisiklet/Yürüyüş: 0 g CO2.\nSoru: En yüksek ve en düşük karbon salımına sahip ulaşım türleri hangileridir? Grafik neyi teşvik etmektedir?', answer: 'En yüksek: Özel otomobil (950 g); en düşük: Bisiklet/yürüyüş (0 g) (8 p). Çevre dostu ulaşımı (bisiklet, yürüyüş, toplu taşıma) teşvik etmektedir (7 p).' },
+                    { no: 3, code: 'T.O.6.9.', pts: 15, text: 'Karanlıktan şikâyet etmek yerine bir mum yakmak, dünyayı değiştirmenin ilk adımıdır. Çünkü eleştirmek kolaydır ama çözüm üretmek cesaret ve sorumluluk ister.\nSoru: "Bir mum yakmak" sözüyle mecaz olarak ne kastedilmiştir?', answer: 'Sorunlardan yakınmakla yetinmeyip küçük de olsa yapıcı bir çözüm adımı atmak, sorumluluk almak kastedilmiştir (15 p).' },
+                    { no: 4, code: 'T.O.6.12.', pts: 10, text: 'Kütüphanemizde masal, fabl ve roman kurgusal metinler rafında; makale, biyografi ve gezi yazısı ise bilgilendirici metinler rafında düzenlenmiştir.\nSoru: Yazı türlerini iki grup altında sınıflandırınız.', answer: 'Kurgusal metinler: Masal, fabl, roman (5 p). Bilgilendirici metinler: Makale, biyografi, gezi yazısı (5 p).' },
+                    { no: 5, code: 'T.O.6.18.', pts: 10, text: 'Mavi deniz dalgalanır kıyıya, / Martı konar taş iskele boyuna. / Akşam güneşi batarken usulca, / Huzur dolar bu sevimli koyuna.\nSoru: Şiirin nazım birimini ve uyak düzenini yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Kafiye düzeni: aaba (veya abcb) (5 p).' },
+                    { no: 6, code: 'T.O.6.21.', pts: 10, text: 'Yeni görevine "dört elle sarılan" Selin, kısa sürede herkesin takdirini kazandı.\nSoru: Deyimin anlamını yazınız ve başka bir cümlede kullanınız.', answer: 'Anlamı: Bir işe büyük bir istek, gayret ve özenle başlamak/çalışmak (5 p). Özgün doğru cümle (5 p).' },
+                    { no: 7, code: 'T.Y.6.11.', pts: 15, text: 'Okullarda öğrencilerin kendi sebzelerini yetiştirdiği küçük bahçeler kurulması sizce yararlı olur mu? Düşüncenizi gerekçeleriyle en az 3 cümleyle yazınız.', answer: 'Görüşünü açıkça ortaya koyma (5 p), ikna edici gerekçeler sunma (6 p), yazım ve noktalama (4 p).' },
+                    { no: 8, code: 'T.Y.6.17.', pts: 15, text: 'Tanımlama ve örneklendirme düşünceyi geliştirme yollarını kullanarak "dostluk" veya "spor" konusunda en az 3 cümlelik kısa bir bilgilendirici paragraf yazınız.', answer: 'Doğru tanımlama (6 p), uygun örneklendirme (5 p), anlatım bütünlüğü ve yazım-noktalama (4 p).' }
+                ]
             },
             {
-                id: 14,
-                grade: '6',
+                id: '6-s7',
+                grade: 6,
                 category: 'yazili',
-                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 7 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 9 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, kutup ayıları, çıkarım, karşılaştırma, enerji sınıflandırma, şiir biçimi, sayısal veri, yazım-noktalama).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.O.6.5): Gezgin, günlüğünde uğradığı kasabaların "otantik" mimarisini ve halkın "konuksever" tutumunu hayranlıkla anlatmıştı. Anlamlarını tahmin ediniz.', a: 'Otantik: Özgün, eskiden beri gelen niteliklerini koruyan (5 p). Konuksever: Misafirperver, konuk ağırlamayı seven (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.O.6.6): Kutup ayıları, beyaz görünen şeffaf tüyleri ve siyah derileri sayesinde güneş ışığını emerek vücut ısılarını korur. Geniş pençeleri ise buz üzerinde kaymadan yürümelerine yardımcı olur. Kaymadan yürümeyi ve ısınmayı sağlayan özellikler nelerdir?', a: 'Geniş pençeleri kaymadan yürümelerini (5 p), şeffaf tüyleri ve siyah derileri güneş ışığını emerek ısınmalarını sağlar (5 p).' },
-                        { q: 'Soru 3 (15 Puan - T.O.6.9): Bir nehir kayayı gücüyle değil, akışındaki süreklilikle deler. Küçük ama her gün tekrarlanan çabalar, en zor engelleri bile aşar. Kendi öğrenme hayatınız için çıkarabileceğiniz temel dersi açıklayınız.', a: 'Düzensiz ve bir kerelik yoğun çalışma yerine her gün düzenli, istikrarlı ve sabırlı çalışmak en zor hedeflerin bile başarılmasını sağlar (15 p).' },
-                        { q: 'Soru 4 (10 Puan - T.O.6.10): Yüz yüze sohbetlerde ses tonu ve mimikler duyguları doğrudan yansıtır. Yazılı mesajlaşmada ise zaman ve mekân sınırı yoktur fakat duygular bazen yanlış anlaşılabilir. Birer farkını yazınız.', a: 'Yüz yüze sohbette ses tonu ve mimiklerle duygular doğrudan anlaşılır (5 p); yazılı mesajlaşmada zaman/mekân sınırı yoktur ama duygular yanlış anlaşılabilir (5 p).' },
-                        { q: 'Soru 5 (10 Puan - T.O.6.12): Yenilenebilir enerji kaynakları güneş, rüzgâr ve jeotermal enerji; yenilenemeyen (fosil) kaynaklar kömür, petrol ve doğal gazdır. Enerji kaynaklarını iki gruba ayırınız.', a: 'Yenilenebilir: Güneş, rüzgâr, jeotermal (5 p). Yenilenemeyen (fosil): Kömür, petrol, doğal gaz (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.O.6.18): "Bahçede açar gülüm, / Öter şen şakrak bülbülüm, / Doğanın bu şarkısıyla, / Aydınlanır hep gönlüm." Nazım birimini ve dize sayısını yazınız.', a: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p).' },
-                        { q: 'Soru 7 (10 Puan - T.O.6.19): Türkiye\'de 2025 yılında geri kazanılan kâğıt miktarı bir önceki yıla göre %18 artmıştır. Bu artış, sıfır atık kampanyalarının başarısını göstermektedir. İki düşünceyi geliştirme yolunu yazınız.', a: 'Sayısal verilerden yararlanma ("2025 yılında", "%18") (5 p) ve Karşılaştırma ("bir önceki yıla göre") (5 p).' },
-                        { q: 'Soru 8 (10 Puan - T.Y.6.17): Karşılaştırma veya örneklendirme yöntemlerinden birini kullanarak "zaman yönetimi" hakkında en az 2 cümlelik kısa bir yazı yazınız.', a: 'Değerlendirme: İstenen düşünceyi geliştirme yolunu doğru kullanma (6 p), konuya uygunluk ve yazım-noktalama (4 p).' },
-                        { q: 'Soru 9 (15 Puan - T.Y.6.21): "istanbulda yaşayan dayım pazardan taze meyveler aldı( ) elma( ) üzüm( ) şeftali( )" Yazım yanlışını düzeltip noktalama işaretlerini koyarak yeniden yazınız.', a: 'İstanbul\'da yaşayan dayım pazardan taze meyveler aldı: elma, üzüm, şeftali. (Yazım düzeltmesi: 3 p; 4 noktalama x 3 p = 12 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 7',
+                title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 7)',
+                subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Derin Anlam', 'Karşılaştırma', 'Sayısal Veriler', 'Yazım-Noktalama'],
+                fileName: '6_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_7.pdf',
+                questions: [
+                    { no: 1, code: 'T.O.6.5.', pts: 10, text: 'Gezgin, günlüğünde uğradığı kasabaların "otantik" mimarisini ve halkın "konuksever" tutumunu hayranlıkla anlatmıştı.\nSoru: "Otantik" ve "konuksever" kelimelerinin anlamlarını tahmin ediniz.', answer: 'Otantik: Özgün, eskiden beri gelen niteliklerini koruyan (5 p). Konuksever: Misafirperver, konuk ağırlamayı seven (5 p).' },
+                    { no: 2, code: 'T.O.6.6.', pts: 10, text: 'Kutup ayıları, beyaz görünen şeffaf tüyleri ve siyah derileri sayesinde güneş ışığını emerek vücut ısılarını korur. Geniş pençeleri ise buz üzerinde kaymadan yürümelerine yardımcı olur.\nSoru: Kutup ayılarının kaymadan yürümesini ve vücut ısılarını korumasını sağlayan özellikler nelerdir?', answer: 'Geniş pençeleri kaymadan yürümelerini (5 p), şeffaf tüyleri ve siyah derileri güneş ışığını emerek ısınmalarını sağlar (5 p).' },
+                    { no: 3, code: 'T.O.6.9.', pts: 15, text: 'Bir nehir kayayı gücüyle değil, akışındaki süreklilikle deler. Küçük ama her gün tekrarlanan çabalar, en zor engelleri bile aşar.\nSoru: Bu parçadan kendi öğrenme hayatınız için çıkarabileceğiniz temel dersi açıklayınız.', answer: 'Düzensiz ve bir kerelik yoğun çalışma yerine her gün düzenli, istikrarlı ve sabırlı çalışmak en zor hedeflerin bile başarılmasını sağlar (15 p).' },
+                    { no: 4, code: 'T.O.6.10.', pts: 10, text: 'Yüz yüze sohbetlerde ses tonu ve mimikler duyguları doğrudan yansıtır. Yazılı mesajlaşmada ise zaman ve mekân sınırı yoktur fakat duygular bazen yanlış anlaşılabilir.\nSoru: Yüz yüze sohbet ile yazılı mesajlaşmanın birer farkını yazınız.', answer: 'Yüz yüze sohbette ses tonu ve mimiklerle duygular doğrudan anlaşılır (5 p); yazılı mesajlaşmada zaman/mekân sınırı yoktur ama yanlış anlaşılma olabilir (5 p).' },
+                    { no: 5, code: 'T.O.6.12.', pts: 10, text: 'Yenilenebilir enerji kaynakları arasında güneş, rüzgâr ve jeotermal enerji bulunurken; kömür, petrol ve doğal gaz yenilenemeyen (fosil) enerji kaynaklarıdır.\nSoru: Enerji kaynaklarını iki gruba ayırınız.', answer: 'Yenilenebilir: Güneş, rüzgâr, jeotermal (5 p). Yenilenemeyen (fosil): Kömür, petrol, doğal gaz (5 p).' },
+                    { no: 6, code: 'T.O.6.18.', pts: 10, text: 'Bahçede açar gülüm, / Öter şen şakrak bülbülüm, / Doğanın bu şarkısıyla, / Aydınlanır hep gönlüm.\nSoru: Şiirin nazım birimini ve dize sayısını yazınız.', answer: 'Nazım birimi: Dörtlük (5 p). Dize sayısı: 4 dize (5 p).' },
+                    { no: 7, code: 'T.O.6.19.', pts: 10, text: 'Türkiye\'de 2025 yılında geri kazanılan kâğıt miktarı bir önceki yıla göre %18 artmıştır.\nSoru: Kullanılan iki düşünceyi geliştirme yolunu yazınız.', answer: 'Sayısal verilerden yararlanma (5 p) ve Karşılaştırma (5 p).' },
+                    { no: 8, code: 'T.Y.6.17.', pts: 10, text: 'Karşılaştırma veya örneklendirme yöntemlerinden birini kullanarak "zaman yönetimi" hakkında en az 2 cümlelik kısa bir yazı yazınız.', answer: 'İstenen düşünceyi geliştirme yolunu doğru kullanma (6 p), konuya uygunluk ve yazım-noktalama (4 p).' },
+                    { no: 9, code: 'T.Y.6.21.', pts: 15, text: 'istanbulda yaşayan dayım pazardan taze meyveler aldı( ) elma( ) üzüm( ) şeftali( )\nSoru: Yazım yanlışını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', answer: 'İstanbul\'da yaşayan dayım pazardan taze meyveler aldı: elma, üzüm, şeftali. (Yazım: 3 p, 4 noktalama işareti: 12 p.)' }
+                ]
             },
 
-            // ================= 8. SINIF 1. DÖNEM 2. ORTAK YAZILI (SENARYO 1 - 7) =================
+            // ---------------- 7. SINIF (ÖRNEK SENARYO 1) ----------------
             {
-                id: 15,
-                grade: '8',
+                id: '7-s1',
+                grade: 7,
                 category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 1 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, söz sanatları, sesli kitaplar, konu, ana fikir, başlık, yazma stratejisi, cümlenin ögeleri).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Konferansta konuşan bilim insanı, iklim krizine karşı "ivedilikle" önlem alınması gerektiğini vurguladı. Dinleyiciler onun "ikna edici" sunumunu büyük bir dikkatle takip etti. Tırnak içindeki ifadelerin anlamlarını yazınız.', a: 'İvedilikle: Acilen, vakit kaybetmeden, hemen (5 p). İkna edici: İnandırıcı, karşısındakini düşüncesine ortak eden (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.8.3.7): "Gece boyunca gökyüzünde nöbet tutan yıldızlar, yeryüzüne gümüş bir tül gibi ışık saçıyordu." İki söz sanatını gerekçeleriyle belirtiniz.', a: 'Kişileştirme: Yıldızların "nöbet tutması" (5 p). Benzetme: Işığın "gümüş bir tüle" benzetilmesi (5 p).' },
-                        { q: 'Soru 3 (15 Puan - T.8.3.14): "Sesli Kitapların Yükselişi" — Yoğun yaşam temposu nedeniyle basılı kitap okumaya vakit bulamayan pek çok kişi sesli kitaplara yönelmektedir. Yolculuk yaparken ya da ev işleriyle ilgilenirken dinlenebilen sesli kitaplar, görme engelli bireyler için de bilgiye erişimi kolaylaştırmaktadır. İnsanlar neden sesli kitaplara yönelmektedir ve kimler için erişimi kolaylaştırır?', a: 'Yoğun yaşam temposunda vakit bulamadıkları ve başka işlerle uğraşırken dinleyebildikleri için (8 p); görme engelli bireyler için bilgiye erişimi kolaylaştırmaktadır (7 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.16): Su kaynaklarının bilinçsiz tüketimi ve küresel ısınma tatlı su rezervlerini hızla azaltmaktadır. Tarımda damla sulama ve evlerde su tasarrufu bu sorunun çözümünde hayati rol oynamaktadır. Metnin konusunu yazınız.', a: 'Tatlı su kaynaklarının azalması ve su tasarrufunun önemi (10 p).' },
-                        { q: 'Soru 5 (15 Puan - T.8.3.17): Başarılı insanların hayat öykülerine baktığımızda hiçbirinin ilk denemede zirveye ulaşmadığını görürüz. Onları ayıran şey, düştüklerinde pes etmemeleri ve her hatayı yeni bir öğrenme fırsatına dönüştürmeleridir. Ana fikri yazınız.', a: 'Başarıya ulaşmanın yolu hatalardan ders çıkararak yılmadan çaba göstermekten geçer (15 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.19): Büyük şehirlerde artan betonlaşma doğayla bağı zayıflatmaktadır. Oysa kent içinde kurulan parklar ve korular hem havayı temizler hem de ruhsal sağlığı olumlu etkiler. Dikkat çekici bir başlık öneriniz.', a: 'Örnek başlıklar: "Kentlerin Nefesi: Yeşil Alanlar", "Şehirde Doğayla Buluşmak" (İçerikle uyumlu özgün başlık: 10 p).' },
-                        { q: 'Soru 7 (15 Puan - T.8.4.4): "Gençlerin Zaman Yönetimi" konusunda bir deneme yazmadan önce oluşturacağınız yazma planının Giriş, Gelişme ve Sonuç bölümlerinde nelere değineceğinizi birer cümleyle yazınız.', a: 'Giriş (konuyu tanıtma: 5 p), Gelişme (örnekler/nedenler/öneriler: 5 p), Sonuç (özetleyici yargı/mesaj: 5 p).' },
-                        { q: 'Soru 8 (15 Puan - T.8.4.18): "Genç ressam, sergideki en değerli tabloyu dün akşam müzeye bağışladı." Cümleyi ögelerine ayırınız.', a: 'Genç ressam (Özne) / sergideki en değerli tabloyu (Belirtili Nesne) / dün akşam (Zarf Tamlayıcısı) / müzeye (Yer Tamlayıcısı) / bağışladı (Yüklem). (5 öge x 3 p = 15 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 1',
+                title: '7. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Örnek Senaryo)',
+                subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Fiillerde Kip ve Kişi', 'Anlam Kayması', 'Metnin Ana Fikri', 'Söz Sanatları', 'Zarflar'],
+                fileName: '7_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_1.pdf',
+                questions: [
+                    { no: 1, code: 'T.7.3.5.', pts: 15, text: 'Anadolu\'nun kadim şehirlerinde yüzyıllar boyu bir arada yaşayan kültürler, bugün hâlâ mimariden mutfağa kadar eşsiz bir "ahenk" oluşturmaktadır.\nSoru: "Kadim" ve "ahenk" sözcüklerinin metne göre anlamlarını tahmin edip yazınız.', answer: 'Kadim: Çok eski, başlangıcı bilinmeyen (8 p). Ahenk: Uyum, düzen (7 p).' },
+                    { no: 2, code: 'T.7.3.17.', pts: 20, text: 'Bir insanın büyüklüğü, sahip olduğu eşyaların çokluğuyla değil; zor zamanlarda çevresine uzattığı elin sıcaklığıyla ölçülür.\nSoru: Bu parçanın ana fikrini tek cümleyle yazınız.', answer: 'Gerçek değer ve büyüklük maddi varlıklarla değil, zor günlerde gösterilen dayanışma ve iyilikle ölçülür (20 p).' },
+                    { no: 3, code: 'T.7.3.12.', pts: 15, text: 'Aşağıdaki cümlelerde geçen fiillerin anlam özelliklerini (iş/kılış, durum, oluş) belirtiniz:\n1. Bahçedeki güller bir haftada soldu.\n2. Öğrenciler tüm soruları dikkatle çözdü.\n3. Uzun yürüyüşten sonra bankta oturdu.', answer: '1. soldu: Oluş (5 p). 2. çözdü: İş/Kılış (5 p). 3. oturdu: Durum (5 p).' },
+                    { no: 4, code: 'T.7.3.13.', pts: 15, text: '"Yarın sabah ilk uçakla İzmir\'e gidiyorum." cümlesindeki fiilde gerçekleşen anlam (zaman) kaymasını açıklayınız.', answer: 'Şimdiki zaman kipi (-yor), gelecek zaman (-ecek/-acak) anlamında kullanılmıştır. Doğrusu "gideceğim" anlamındadır (15 p).' },
+                    { no: 5, code: 'T.7.3.20.', pts: 15, text: 'Dün akşam sessizce odasına çekilip saatlerce kitap okudu.\nSoru: Bu cümledeki zarfları bulup türlerini (zaman, durum, miktar) yazınız.', answer: 'Dün akşam: Zaman zarfı (5 p). Sessizce: Durum zarfı (5 p). Saatlerce: Zaman/Miktar zarfı (5 p).' },
+                    { no: 6, code: 'T.7.4.3.', pts: 20, text: 'Teknolojinin bilinçli kullanımı konulu, giriş-gelişme-sonuç bütünlüğüne sahip en az 6 cümlelik kısa bir bilgilendirici metin yazınız.', answer: 'Konuya uygunluk ve başlık (5 p), plan ve anlam bütünlüğü (8 p), yazım ve noktalama kuralları (7 p).' }
+                ]
+            },
+
+            // ---------------- 8. SINIF (SENARYO 1 - 7) ----------------
+            {
+                id: '8-s1',
+                grade: 8,
+                category: 'yazili',
+                scenario: 'Senaryo 1',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Anlam Tahmini', 'Söz Sanatları', 'Konu ve Ana Fikir', 'Yazma Stratejileri', 'Cümlenin Ögeleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_1.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Konferansta konuşan bilim insanı, iklim krizine karşı "ivedilikle" önlem alınması gerektiğini vurguladı. Dinleyiciler onun "ikna edici" sunumunu büyük bir dikkatle takip etti.\nSoru: "İvedilikle" ve "ikna edici" ifadelerinin anlamlarını yazınız.', answer: 'İvedilikle: Acilen, vakit kaybetmeden, hemen (5 p). İkna edici: İnandırıcı, karşısındakini düşüncesine ortak eden (5 p).' },
+                    { no: 2, code: 'T.8.3.7.', pts: 10, text: 'Gece boyunca gökyüzünde nöbet tutan yıldızlar, yeryüzüne gümüş bir tül gibi ışık saçıyordu.\nSoru: Bu cümlede kullanılan iki söz sanatını adlarıyla ve gerekçeleriyle yazınız.', answer: 'Kişileştirme: Yıldızların nöbet tutması (5 p). Benzetme: Işığın gümüş bir tüle benzetilmesi (5 p).' },
+                    { no: 3, code: 'T.8.3.14.', pts: 15, text: 'Sesli Kitapların Yükselişi: Günümüzde yoğun yaşam temposu nedeniyle basılı kitap okumaya vakit bulamayan pek çok kişi sesli kitaplara yönelmektedir. Yolculuk yaparken veya ev işleriyle ilgilenirken dinlenebilen sesli kitaplar, görme engelli bireyler için de bilgiye erişimi büyük ölçüde kolaylaştırmaktadır.\nSoru: İnsanlar neden sesli kitaplara yönelmektedir ve sesli kitaplar kimler için erişimi kolaylaştırmaktadır?', answer: 'Yoğun yaşam temposunda vakit bulamadıkları ve başka işlerle uğraşırken dinleyebildikleri için (8 p); görme engelli bireyler için bilgiye erişimi kolaylaştırmaktadır (7 p).' },
+                    { no: 4, code: 'T.8.3.16.', pts: 10, text: 'Su kaynaklarının bilinçsiz tüketimi ve küresel ısınma, dünya genelinde tatlı su rezervlerini hızla azaltmaktadır. Tarımda damla sulama ve evlerde su tasarrufu hayati rol oynamaktadır.\nSoru: Bu metnin konusunu tek bir ifadeyle yazınız.', answer: 'Tatlı su kaynaklarının azalması ve su tasarrufunun önemi (10 p).' },
+                    { no: 5, code: 'T.8.3.17.', pts: 15, text: 'Başarılı insanların hayat öykülerine baktığımızda hiçbirinin ilk denemede zirveye ulaşmadığını görürüz. Onları diğerlerinden ayıran şey, düştüklerinde pes etmemeleri ve her hatayı yeni bir öğrenme fırsatına dönüştürmeleridir.\nSoru: Bu parçanın ana fikrini kendi cümlelerinizle yazınız.', answer: 'Başarıya ulaşmanın yolu hatalardan ders çıkararak yılmadan çaba göstermekten geçer (15 p).' },
+                    { no: 6, code: 'T.8.3.19.', pts: 10, text: 'Büyük şehirlerde artan betonlaşma, insanların doğayla bağını zayıflatmaktadır. Oysa kent içinde kurulan parklar ve korular hem havayı temizler hem de kent sakinlerinin ruhsal sağlığını olumlu etkiler.\nSoru: Metnin içeriğine uygun, dikkat çekici bir başlık öneriniz.', answer: 'Örnek başlıklar: "Kentlerin Nefesi: Yeşil Alanlar", "Şehirde Doğayla Buluşmak" (10 p).' },
+                    { no: 7, code: 'T.8.4.4.', pts: 15, text: '"Gençlerin Zaman Yönetimi" konusunda bir deneme yazmadan önce oluşturacağınız yazma planının Giriş, Gelişme ve Sonuç bölümlerinde nelere değineceğinizi birer cümleyle yazınız.', answer: 'Giriş: konuyu tanıtma (5 p), Gelişme: örnekler/nedenler/öneriler (5 p), Sonuç: özetleyici yargı/mesaj (5 p).' },
+                    { no: 8, code: 'T.8.4.18.', pts: 15, text: 'Genç ressam, sergideki en değerli tabloyu dün akşam müzeye bağışladı.\nSoru: Yukarıdaki cümleyi ögelerine ayırınız.', answer: 'Genç ressam (Özne) / sergideki en değerli tabloyu (Belirtili Nesne) / dün akşam (Zarf Tamlayıcısı) / müzeye (Yer Tamlayıcısı) / bağışladı (Yüklem). (5 öge x 3 p = 15 p.)' }
+                ]
             },
             {
-                id: 16,
-                grade: '8',
+                id: '8-s2',
+                grade: 8,
                 category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 2 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 9 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, tezat/abartma, soru sorma, ana duygu, yardımcı fikir, başlık, hikâye unsurları, şiir yazma, cümlenin ögeleri).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Eleştirmen, yazarın son eserini "özgün" bulduğunu ancak anlatımın yer yer "ağdalı" olduğunu belirtti. Anlamlarını tahmin ediniz.', a: 'Özgün: Yalnız kendine özgü, taklit olmayan, orijinal (5 p). Ağdalı: Anlaşılması güç, süslü ve karmaşık (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.8.3.7): "Karanlık gecede aydınlık düşler kurarken bir of çeksem karşıki dağlar yıkılır sanırdım." İki söz sanatını adlarıyla yazınız.', a: 'Tezat (Karşıtlık): Karanlık - aydınlık (5 p). Abartma (Mübalağa): "Of çeksem karşıki dağlar yıkılır" (5 p).' },
-                        { q: 'Soru 3 (10 Puan - T.8.3.15): İpek Yolu, Çin\'den başlayıp Anadolu üzerinden Avrupa\'ya uzanan tarihî bir ticaret ağıdır. Bu yol boyunca yalnızca ipek ve baharat değil, bilimsel ve kültürel birikimler de taşınmıştır. Cevabı metinde olan iki açık uçlu soru yazınız.', a: 'Örnek: "İpek Yolu hangi bölgeler arasında uzanmaktadır?" (5 p), "İpek Yolu üzerinden ticaret malları dışında neler taşınmıştır?" (5 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.17): "Özledim köyümün toprak kokusunu, / Annemin tandırda sıcak ekmeğini, / Uzak şehirlerde geçerken yıllarım, / Unutmam bahçemin o mor çiçeğini." Dörtlüğün ana duygusu nedir?', a: 'Memleket / köy ve aile özlemi (hasret) (10 p).' },
-                        { q: 'Soru 5 (10 Puan - T.8.3.18): Düzenli kitap okumak kelime dağarcığını genişletir, odaklanma süresini uzatır ve empati becerisini geliştirir. İki yardımcı fikir yazınız.', a: 'Kelime dağarcığını genişletmesi, odaklanma süresini uzatması, empati becerisini geliştirmesi (Herhangi ikisi: 5 + 5 = 10 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.19): Gönüllülük, hiçbir maddi karşılık beklemeden toplum yararına çalışmaktır. Fidan dikmekten yaşlılara yardım etmeye kadar pek çok gönüllü faaliyet toplumsal dayanışmayı güçlendirir. İki farklı başlık öneriniz.', a: 'Örnek: "Gönüllülüğün Gücü", "Karşılıksız İyilik: Gönüllülük" (İçeriğe uygun her başlık 5 p, toplam 10 p).' },
-                        { q: 'Soru 7 (15 Puan - T.8.3.20): Kasım ayının serin bir akşamında eski tren garında bekleyen Tarık, yıllardır görmediği ağabeyi Hakan\'ın trenden indiğini görünce tüm yorgunluğunu unutup ona sarıldı. Hikâye unsurlarını yazınız.', a: 'Olay: Tarık\'ın ağabeyi Hakan\'ı karşılaması (4 p). Yer: Eski tren garı (4 p). Zaman: Kasım ayının serin bir akşamı (3 p). Kişiler: Tarık ve Hakan (4 p).' },
-                        { q: 'Soru 8 (15 Puan - T.8.4.1): "Dostluk" veya "Doğa Sevgisi" temalarından birini seçerek en az bir dörtlükten oluşan başlıklı, özgün bir şiir yazınız.', a: 'Değerlendirme: Başlık (2 p), temaya uygunluk (6 p), dörtlük biçimi ve ahenk (4 p), yazım-noktalama (3 p).' },
-                        { q: 'Soru 9 (10 Puan - T.8.4.18): "Yağmurdan sonra açan güneş, kasabanın sokaklarını hızla ısıttı." Cümlenin ögelerini sırasıyla yazınız.', a: 'Yağmurdan sonra açan güneş (Özne) / kasabanın sokaklarını (Belirtili Nesne) / hızla (Zarf Tamlayıcısı) / ısıttı (Yüklem). (4 öge x 2,5 p = 10 p.)' }
-                    ]
-                }
+                scenario: 'Senaryo 2',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
+                subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Tezat ve Abartma', 'Ana Duygu', 'Yardımcı Fikir', 'Hikâye Unsurları', 'Şiir Yazma', 'Cümlenin Ögeleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_2.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Eleştirmen, yazarın son eserini "özgün" bulduğunu ancak anlatımın yer yer "ağdalı" olduğunu belirtti.\nSoru: "Özgün" ve "ağdalı" sözcüklerinin anlamlarını tahmin ediniz.', answer: 'Özgün: Yalnız kendine özgü, taklit olmayan, orijinal (5 p). Ağdalı: Anlaşılması güç, süslü ve karmaşık (5 p).' },
+                    { no: 2, code: 'T.8.3.7.', pts: 10, text: 'Karanlık gecede aydınlık düşler kurarken bir of çeksem karşıki dağlar yıkılır sanırdım.\nSoru: Bu cümlede yer alan iki söz sanatını adlarıyla yazınız.', answer: 'Tezat / Karşıtlık (karanlık-aydınlık: 5 p) ve Abartma / Mübalağa (of çeksem dağlar yıkılır: 5 p).' },
+                    { no: 3, code: 'T.8.3.15.', pts: 10, text: 'İpek Yolu, Çin\'den başlayıp Anadolu üzerinden Avrupa\'ya uzanan tarihî bir ticaret ağıdır. Bu yol boyunca yalnızca ipek ve baharat değil, bilimsel ve kültürel birikimler de taşınmıştır.\nSoru: Cevabı yukarıdaki metinde yer alan iki açık uçlu soru yazınız.', answer: 'Örnek: "İpek Yolu hangi bölgeler arasında uzanmaktadır?" (5 p), "İpek Yolu üzerinden ticaret malları dışında neler taşınmıştır?" (5 p).' },
+                    { no: 4, code: 'T.8.3.17.', pts: 10, text: 'Özledim köyümün toprak kokusunu, / Annemin tandırda sıcak ekmeğini, / Uzak şehirlerde geçerken yıllarım, / Unutmam bahçemin o mor çiçeğini.\nSoru: Bu dörtlüğün ana duygusu nedir?', answer: 'Memleket / köy ve aile özlemi (hasret) (10 p).' },
+                    { no: 5, code: 'T.8.3.18.', pts: 10, text: 'Düzenli kitap okumak kelime dağarcığını genişletir, odaklanma süresini uzatır ve empati becerisini geliştirir.\nSoru: Metinde düzenli kitap okumanın faydalarına yönelik iki yardımcı fikir yazınız.', answer: 'Kelime dağarcığını genişletmesi, odaklanma süresini uzatması, empati becerisini geliştirmesi (Herhangi ikisi: 10 p).' },
+                    { no: 6, code: 'T.8.3.19.', pts: 10, text: 'Gönüllülük, hiçbir maddi karşılık beklemeden toplum yararına çalışmaktır. Pek çok gönüllü faaliyet toplumsal dayanışmayı güçlendirir.\nSoru: Bu parçaya uygun iki farklı başlık öneriniz.', answer: 'Örnek: "Gönüllülüğün Gücü", "Karşılıksız İyilik: Gönüllülük" (Her başlık 5 p = 10 p).' },
+                    { no: 7, code: 'T.8.3.20.', pts: 15, text: 'Kasım ayının serin bir akşamında eski tren garında bekleyen Tarık, yıllardır görmediği ağabeyi Hakan\'ın trenden indiğini görünce ona sarıldı.\nSoru: Metnin olay, yer, zaman ve kişi unsurlarını yazınız.', answer: 'Olay: Tarık\'ın ağabeyi Hakan\'ı karşılaması (4 p). Yer: Eski tren garı (4 p). Zaman: Kasım ayının serin bir akşamı (3 p). Kişiler: Tarık ve Hakan (4 p).' },
+                    { no: 8, code: 'T.8.4.1.', pts: 15, text: '"Dostluk" veya "Doğa Sevgisi" temalarından birini seçerek en az bir dörtlükten oluşan başlıklı, özgün bir şiir yazınız.', answer: 'Başlık (2 p), temaya uygunluk ve duygusal bütünlük (6 p), dörtlük biçimi ve ahenk (4 p), yazım-noktalama (3 p).' },
+                    { no: 9, code: 'T.8.4.18.', pts: 10, text: 'Yağmurdan sonra açan güneş, kasabanın sokaklarını hızla ısıttı.\nSoru: Cümlenin ögelerini belirleyip sırasıyla yazınız.', answer: 'Yağmurdan sonra açan güneş (Özne) / kasabanın sokaklarını (Belirtili Nesne) / hızla (Zarf Tamlayıcısı) / ısıttı (Yüklem). (10 p.)' }
+                ]
             },
             {
-                id: 17,
-                grade: '8',
+                id: '8-s3',
+                grade: 8,
                 category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 3 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, konuşturma/kişileştirme, biyomimikri, ana fikir, hikâye unsurları, gerçek/kurgusal, hikâye yazma, betimleme).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Uzun süren "müzakereler" sonunda iki belediye ortak bir kültür festivali düzenleme konusunda "mutabakata" vardı. Anlamlarını tahmin ediniz.', a: 'Müzakere: Bir konu üzerinde karşılıklı görüşme, danışma (5 p). Mutabakat: Anlaşma, uzlaşma, görüş birliği (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.8.3.7): "İhtiyar çınar, dallarına konan kırlangıca \'Bana uzak denizlerden haber getir.\' diye seslendi." Söz sanatlarını açıklayınız.', a: 'Konuşturma (İntak) ve Kişileştirme (Teşhis): Çınar ağacına konuşma ve haber isteme özellikleri verilmiştir (5 + 5 = 10 p).' },
-                        { q: 'Soru 3 (15 Puan - T.8.3.14): "Biyomimikri" — Doğadaki canlıların yapılarını inceleyerek teknolojik sorunlara çözüm üretme bilimidir. Hızlı trenlerin burnu yalıçapkını gagasından, cırt cırt bantlar dulavrat otunun kancalı dikenlerinden esinlenilmiştir. Biyomimikri nedir ve iki örnek nelerdir?', a: 'Doğadaki canlıları inceleyerek teknolojik çözümler üretme bilimidir (7 p). Örnekler: Yalıçapkını gagasından hızlı tren burnu, dulavrat otundan cırt cırt bant (8 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.17): Teknoloji hayatımızı kolaylaştıran eşsiz bir araçtır; fakat yüz yüze sohbetin, göz temasının ve aynı sofrada paylaşılan bir gülümsemenin yerini hiçbir ekran tutamaz. Ana fikri tek cümleyle yazınız.', a: 'Teknoloji ne kadar gelişirse gelişsin gerçek insan iletişiminin ve samimiyetin yerini tutamaz (10 p).' },
-                        { q: 'Soru 5 (15 Puan - T.8.3.20): Temmuz sıcağında köy meydanındaki çeşmenin başında toplanan çocuklar, dedeleri Yusuf amcanın anlattığı eski kahramanlık öykülerini dinliyordu. Akşam ezanıyla evlerine dağıldılar. Hikâye unsurlarını yazınız.', a: 'Olay: Çocukların Yusuf amcadan öyküler dinlemesi (4 p). Yer: Köy meydanındaki çeşme başı (4 p). Zaman: Temmuz ayında akşama doğru (3 p). Kişiler: Çocuklar ve Yusuf amca (4 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.24): Defne sabah okul çantasını hazırlayıp servise bindi. Camdan dışarı bakarken gökyüzündeki bulutlar konuşmaya başladı ve ona sınavda başarılar diledi. Gerçek ve kurgusal birer örnek yazınız.', a: 'Gerçek unsur: Defne\'nin çantasını hazırlayıp servise binmesi (5 p). Kurgusal unsur: Bulutların konuşup başarı dilemesi (5 p).' },
-                        { q: 'Soru 7 (15 Puan - T.8.4.3): Yer, zaman, kişi ve olay unsurlarını barındıran, "Beklenmedik Bir Misafir" konulu en az 5 cümlelik kısa bir hikâye yazınız.', a: 'Değerlendirme: Hikâye unsurlarının eksiksiz kullanımı (8 p), olay örgüsü ve akıcılık (4 p), yazım-noktalama (3 p).' },
-                        { q: 'Soru 8 (15 Puan - T.8.4.9): Betimleyici anlatım biçimini kullanarak sonbaharda bir parkı veya okul bahçesini en az 3 cümleyle anlatınız.', a: 'Değerlendirme: Duyulara seslenen niteleyici sözcüklerle betimleme yapma (10 p), anlatım doğruluğu ve yazım-noktalama (5 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 3',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Biyomimikri', 'Konuşturma', 'Gerçek ve Kurgusal', 'Hikâye Yazma', 'Betimleme'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_3.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Uzun süren "müzakereler" sonunda iki belediye ortak bir kültür festivali düzenleme konusunda "mutabakata" vardı.\nSoru: "Müzakere" ve "mutabakat" sözcüklerinin anlamlarını tahmin ediniz.', answer: 'Müzakere: Karşılıklı görüşme, danışma (5 p). Mutabakat: Anlaşma, uzlaşma, görüş birliği (5 p).' },
+                    { no: 2, code: 'T.8.3.7.', pts: 10, text: 'İhtiyar çınar, dallarına konan kırlangıca "Bana uzak denizlerden haber getir." diye seslendi.\nSoru: Cümledeki söz sanatlarını belirleyip açıklayınız.', answer: 'Konuşturma (İntak) ve Kişileştirme (Teşhis): Çınar ağacına konuşma ve haber isteme özellikleri verilmiştir (10 p).' },
+                    { no: 3, code: 'T.8.3.14.', pts: 15, text: 'Biyomimikri, doğadaki canlıların yapılarını ve işleyişlerini inceleyerek teknolojik sorunlara çözüm üretme bilimidir. Hızlı trenlerin burun tasarımı yalıçapkını gagasından, cırt cırt bantlar ise dulavrat otunun kancalı dikenlerinden esinlenilmiştir.\nSoru: Biyomimikri nedir? Verilen iki tasarım örneğini yazınız.', answer: 'Doğadaki canlıları inceleyerek teknolojik çözümler üretme bilimidir (7 p). Örnekler: Yalıçapkını gagasından hızlı tren burnu, dulavrat otundan cırt cırt bant (8 p).' },
+                    { no: 4, code: 'T.8.3.17.', pts: 10, text: 'Teknoloji hayatımızı kolaylaştıran eşsiz bir araçtır; fakat yüz yüze sohbetin, göz temasının ve aynı sofrada paylaşılan bir gülümsemenin yerini hiçbir ekran tutamaz.\nSoru: Bu parçanın ana fikrini tek bir cümleyle ifade ediniz.', answer: 'Teknoloji ne kadar gelişirse gelişsin gerçek insan iletişiminin ve samimiyetin yerini tutamaz (10 p).' },
+                    { no: 5, code: 'T.8.3.20.', pts: 15, text: 'Temmuz sıcağında köy meydanındaki çeşmenin başında toplanan çocuklar, dedeleri Yusuf amcanın anlattığı eski kahramanlık öykülerini dinliyordu. Akşam ezanıyla evlerine dağıldılar.\nSoru: Metnin hikâye unsurlarını yazınız.', answer: 'Olay: Çocukların Yusuf amcadan öyküler dinlemesi (4 p). Yer: Köy meydanındaki çeşme başı (4 p). Zaman: Temmuz ayında akşama doğru (3 p). Kişiler: Çocuklar ve Yusuf amca (4 p).' },
+                    { no: 6, code: 'T.8.3.24.', pts: 10, text: 'Defne sabah okul çantasını hazırlayıp servise bindi. Camdan dışarı bakarken gökyüzündeki bulutlar bir anda konuşmaya başladı ve ona sınavda başarılar diledi.\nSoru: Metindeki gerçek ve kurgusal unsurlardan birer örnek yazınız.', answer: 'Gerçek: Defne\'nin çantasını hazırlayıp servise binmesi (5 p). Kurgusal: Bulutların konuşup başarı dilemesi (5 p).' },
+                    { no: 7, code: 'T.8.4.3.', pts: 15, text: 'Yer, zaman, kişi ve olay unsurlarını barındıran, "Beklenmedik Bir Misafir" konulu en az 5 cümlelik kısa bir hikâye yazınız.', answer: 'Hikâye unsurlarının eksiksiz kullanımı (8 p), olay örgüsü ve akıcılık (4 p), yazım-noktalama (3 p).' },
+                    { no: 8, code: 'T.8.4.9.', pts: 15, text: 'Betimleyici anlatım biçimini kullanarak sonbaharda bir parkı veya okul bahçesini en az 3 cümleyle anlatınız.', answer: 'Duyulara seslenen niteleyici sözcüklerle betimleme (10 p), anlatım doğruluğu ve yazım-noktalama (5 p).' }
+                ]
             },
             {
-                id: 18,
-                grade: '8',
+                id: '8-s4',
+                grade: 8,
                 category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 4 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 10 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, atasözü, fiilimsiler, tartışmacı anlatım, konu, çözüm üretme, çıkarım, işlem basamakları, ögeler, cümle türleri).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Tarihçi, belgedeki "muğlak" ifadeleri netleştirmek için arşivdeki diğer kaynaklara başvurdu. "Muğlak" sözcüğünün anlamını tahmin ediniz.', a: 'Muğlak: Belirsiz, anlaşılması güç, açık olmayan (10 p).' },
-                        { q: 'Soru 2 (10 Puan - T.8.3.6): Ekip arkadaşları arasındaki küçük anlaşmazlık büyümeden çözüldü; çünkü herkes "Öfkeyle kalkan zararla oturur." sözünü aklından çıkarmadı. Atasözünün metne katkısı nedir?', a: 'Öfkeyle alınan kararların olumsuz sonuçlar doğuracağını vurgulayarak sağduyulu davranmanın önemini pekiştirmiştir (10 p).' },
-                        { q: 'Soru 3 (10 Puan - T.8.3.9): "Sabah erkenden uyanıp pencereyi açan çocuk, kuşların ötüşünü dinledi." "uyanıp", "açan" ve "ötüşünü" fiilimsilerinin türlerini sırasıyla yazınız.', a: 'uyanıp: zarf-fiil (3 p), açan: sıfat-fiil (3 p), ötüşünü: isim-fiil (4 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.11): Bazıları sosyal medyanın gençleri tamamen yalnızlaştırdığını savunuyor. Oysa bu görüşe katılmak mümkün değil; bilinçli kullanıldığında sosyal medya ortak ilgi alanlarına sahip gençleri bir araya getirir. Anlatım biçimi nedir?', a: 'Tartışmacı anlatım (5 p). Karşıt bir görüş eleştirilip yazarın kendi tezi savunulmuştur (5 p).' },
-                        { q: 'Soru 5 (10 Puan - T.8.3.16): Uyku sırasında beyin gün boyu edinilen bilgileri düzenler ve kalıcı belleğe aktarır. Yetersiz uyku ise öğrenme hızını düşürür ve unutkanlığa yol açar. Metnin konusunu yazınız.', a: 'Uykunun bellek ve öğrenme üzerindeki etkisi (10 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.22): Okul kantininde teneffüslerde uzun kuyruklar oluşmakta, bu durum zaman kaybına ve derse geç kalmaya neden olmaktadır. İki farklı çözüm önerisi yazınız.', a: 'Örnek: Sınıf kademelerine göre farklı satış noktaları açmak, ön sipariş/kartlı hızlı ödeme sistemi kurmak, nöbetçi düzeni oluşturmak (Her mantıklı öneri 5 p = 10 p).' },
-                        { q: 'Soru 7 (10 Puan - T.8.3.25): Yeni açılan halk kütüphanesinde ilk ayda 400 olan üye sayısı, okuma kulüplerinin başlamasıyla üçüncü ayda 1.500\'e yükselmiştir. Nasıl bir çıkarım yapılabilir?', a: 'Sosyal ve etkileşimli okuma etkinlikleri, kütüphaneye olan ilgiyi ve üye sayısını belirgin biçimde artırmaktadır (10 p).' },
-                        { q: 'Soru 8 (10 Puan - T.8.4.6): Bir saksıya fidan veya çiçek ekme sürecini kronolojik sıraya uygun 4 işlem basamağı hâlinde yazınız.', a: '1. Saksı ve toprağı hazırlama, 2. Toprakta uygun çukur açma, 3. Fidanı yerleştirip toprağı kapatma, 4. Can suyunu verme (4 aşama x 2,5 p = 10 p).' },
-                        { q: 'Soru 9 (10 Puan - T.8.4.18): "Kütüphane görevlisi, yeni gelen kitapları raflara özenle yerleştirdi." Cümlenin ögelerini sırasıyla yazınız.', a: 'Kütüphane görevlisi (Özne) / yeni gelen kitapları (Belirtili Nesne) / raflara (Yer Tamlayıcısı) / özenle (Zarf Tamlayıcısı) / yerleştirdi (Yüklem) (10 p).' },
-                        { q: 'Soru 10 (10 Puan - T.8.4.19): "Bugün hava oldukça serindi." Cümleyi yüklemin türüne, yerine, anlamına ve yapısına göre inceleyiniz.', a: 'Türü: İsim cümlesi (2,5 p) | Yeri: Kurallı (2,5 p) | Anlamı: Olumlu (2,5 p) | Yapısı: Tek yüklemli / Basit (2,5 p).' }
-                    ]
-                }
+                scenario: 'Senaryo 4',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
+                subtitle: '10 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Fiilimsiler', 'Tartışmacı Anlatım', 'Sorunlara Çözüm', 'Cümlenin Ögeleri', 'Cümle Türleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_4.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Tarihçi, belgedeki "muğlak" ifadeleri netleştirmek için arşivdeki diğer kaynaklara başvurdu.\nSoru: "Muğlak" sözcüğünün anlamını bağlamdan tahmin ediniz.', answer: 'Muğlak: Belirsiz, anlaşılması güç, açık olmayan (10 p).' },
+                    { no: 2, code: 'T.8.3.6.', pts: 10, text: 'Ekip arkadaşları arasındaki küçük bir anlaşmazlık büyümeden çözüldü; çünkü herkes "Öfkeyle kalkan zararla oturur." sözünü aklından çıkarmadı.\nSoru: Bu atasözü metnin anlamına nasıl bir katkı sağlamıştır?', answer: 'Öfkeyle alınan kararların olumsuz sonuçlar doğuracağını vurgulayarak sağduyulu davranmanın önemini pekiştirmiştir (10 p).' },
+                    { no: 3, code: 'T.8.3.9.', pts: 10, text: 'Sabah erkenden "uyanıp" pencereyi "açan" çocuk, kuşların "ötüşünü" dinledi.\nSoru: Tırnak içindeki fiilimsilerin türlerini sırasıyla yazınız.', answer: 'uyanıp: zarf-fiil (3 p), açan: sıfat-fiil (3 p), ötüşünü: isim-fiil (4 p).' },
+                    { no: 4, code: 'T.8.3.11.', pts: 10, text: 'Bazıları sosyal medyanın gençleri tamamen yalnızlaştırdığını savunuyor. Oysa bu görüşe katılmak mümkün değil; bilinçli kullanıldığında sosyal medya, ortak ilgi alanlarına sahip gençleri bir araya getirir.\nSoru: Bu parçada ağır basan anlatım biçimi nedir? Nedenini yazınız.', answer: 'Tartışmacı anlatım (5 p). Karşıt bir görüş eleştirilip yazarın kendi tezi savunulmuştur (5 p).' },
+                    { no: 5, code: 'T.8.3.16.', pts: 10, text: 'Uyku sırasında beyin gün boyu edinilen bilgileri düzenler ve kalıcı belleğe aktarır. Yetersiz uyku ise öğrenme hızını düşürür.\nSoru: Bu metnin konusunu yazınız.', answer: 'Uykunun bellek ve öğrenme üzerindeki etkisi (10 p).' },
+                    { no: 6, code: 'T.8.3.22.', pts: 10, text: 'Okul kantininde teneffüslerde uzun kuyruklar oluşmakta, bu durum öğrencilerin derse geç kalmasına neden olmaktadır.\nSoru: Bu soruna yönelik iki farklı çözüm önerisi yazınız.', answer: 'Örnek: Farklı satış noktaları açmak, ön sipariş/kartlı hızlı ödeme sistemi kurmak, nöbetçi düzeni oluşturmak (Her mantıklı öneri 5 p = 10 p).' },
+                    { no: 7, code: 'T.8.3.25.', pts: 10, text: 'Yeni açılan halk kütüphanesinde ilk ayda 400 olan üye sayısı, okuma kulüplerinin başlamasıyla üçüncü ayda 1.500\'e yükselmiştir.\nSoru: Okuma kulüplerinin kütüphane kullanımına etkisi hakkında nasıl bir çıkarım yapılabilir?', answer: 'Sosyal ve etkileşimli okuma etkinlikleri, kütüphaneye olan ilgiyi ve üye sayısını belirgin biçimde artırmaktadır (10 p).' },
+                    { no: 8, code: 'T.8.4.6.', pts: 10, text: 'Bir saksıya fidan veya çiçek ekme sürecini kronolojik sıraya uygun 4 işlem basamağı hâlinde yazınız.', answer: '1. Saksı/toprak hazırlama, 2. Çukur açma, 3. Fidanı yerleştirip toprağı kapatma, 4. Can suyu verme (10 p).' },
+                    { no: 9, code: 'T.8.4.18.', pts: 10, text: 'Kütüphane görevlisi, yeni gelen kitapları raflara özenle yerleştirdi.\nSoru: Cümlenin ögelerini sırasıyla yazınız.', answer: 'Kütüphane görevlisi (Özne) / yeni gelen kitapları (Belirtili Nesne) / raflara (Yer Tamlayıcısı) / özenle (Zarf Tamlayıcısı) / yerleştirdi (Yüklem) (10 p).' },
+                    { no: 10, code: 'T.8.4.19.', pts: 10, text: 'Bugün hava oldukça serindi.\nSoru: Cümleyi yüklemin türüne, yerine, anlamına ve yapısına göre inceleyiniz.', answer: 'Türü: İsim cümlesi (2,5 p) | Yeri: Kurallı (2,5 p) | Anlamı: Olumlu (2,5 p) | Yapısı: Tek yüklemli / Basit (2,5 p).' }
+                ]
             },
             {
-                id: 19,
-                grade: '8',
+                id: '8-s5',
+                grade: 8,
                 category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 5 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 9 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, özdeyiş, söz sanatları, imece, hikâye unsurları, gerçek/kurgusal, deneme türü, konuşma planı, ögeler).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Kaptan, fırtına yaklaşırken mürettebata "metanetli" olmalarını söyledi ve gemiyi güvenli bir "koya" yönlendirdi. Anlamlarını tahmin ediniz.', a: 'Metanetli: Dayanıklı, soğukkanlı, metin (5 p). Koy: Denizin karaya doğru sokulduğu küçük girinti (5 p).' },
-                        { q: 'Soru 2 (10 Puan - T.8.3.6): Atatürk\'ün "Hayatta en hakiki mürşit ilimdir." özdeyişi, toplumların ilerlemesinde bilimin yol göstericiliğini ortaya koyar. Özdeyişin metne kattığı anlamı açıklayınız.', a: 'İnsan ve toplum yaşamında en gerçek rehberin bilim olduğu düşüncesini güçlendirip metne inandırıcılık katmıştır (10 p).' },
-                        { q: 'Soru 3 (10 Puan - T.8.3.7): "Buz gibi esen rüzgâr, yalnız kalmış sonbahar yapraklarını kovalıyordu." Kullanılan iki söz sanatını yazınız.', a: 'Benzetme: "Buz gibi esen rüzgâr" (5 p). Kişileştirme: Rüzgârın yaprakları "kovalaması" / yaprakların "yalnız kalması" (5 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.14): İmece geleneğinde köylüler bir araya gelerek işleri el birliğiyle tamamlar; böylece hem işler kısa sürede biter hem de komşuluk bağları güçlenir. İmece geleneğinin iki yararı nedir?', a: '1. İşlerin kısa sürede tamamlanması (5 p). 2. Komşuluk ve dayanışma bağlarının güçlenmesi (5 p).' },
-                        { q: 'Soru 5 (15 Puan - T.8.3.20): Bahar tatilinde Safranbolu\'ya giden İrem, tarihî bir konağın avlusunda fotoğraf çekerken konağın sahibi Mehmet Bey\'le sohbet edip evin yüz yıllık öyküsünü dinledi. Hikâye unsurlarını yazınız.', a: 'Olay: İrem\'in fotoğraf çekerken Mehmet Bey\'den konağın öyküsünü dinlemesi (4 p). Yer: Safranbolu / tarihî konak avlusu (4 p). Zaman: Bahar tatili (3 p). Kişiler: İrem ve Mehmet Bey (4 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.24): Ahmet kütüphaneden aldığı tarih kitabını açtığı anda sayfalardaki gemiler canlandı ve onu yüzyıllar öncesinin limanına götürdü. Gerçek ve kurgusal ifadeleri ayırt ediniz.', a: 'Gerçek: Kütüphaneden tarih kitabı alıp açması (5 p). Kurgusal: Gemilerin canlanıp onu geçmişe götürmesi (5 p).' },
-                        { q: 'Soru 7 (10 Puan - T.8.3.26): Bana göre yolculuk, yeni yerler görmekten çok insanın kendi içine yaptığı bir keşiftir. Kanıtlama kaygım yok; sadece hissettiklerimi paylaşıyorum. Metin türü nedir ve belirleyici özelliği nedir?', a: 'Tür: Deneme (5 p). Özellik: Yazarın kişisel görüşlerini kanıtlama amacı gütmeden samimi bir üslupla anlatması (5 p).' },
-                        { q: 'Soru 8 (15 Puan - T.8.4.4): "Sıfır Atık Bilinci" konulu bir konuşma metni yazmadan önce hedef kitlenizi, yazma amacınızı ve iki temel argümanınızı planlayınız.', a: 'Değerlendirme: Hedef kitle (4 p), yazma amacı (4 p), iki mantıklı argüman/gerekçe (7 p).' },
-                        { q: 'Soru 9 (10 Puan - T.8.4.18): "Öğrenciler, hazırladıkları projeleri dün sabah jüriye başarıyla sundu." Cümleyi ögelerine ayırınız.', a: 'Öğrenciler (Özne) / hazırladıkları projeleri (Belirtili Nesne) / dün sabah (Zarf Tamlayıcısı) / jüriye (Yer Tamlayıcısı) / başarıyla (Zarf Tamlayıcısı) / sundu (Yüklem) (10 p).' }
-                    ]
-                }
-            },
-            {
-                id: 20,
-                grade: '8',
-                category: 'yazili',
-                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı — Senaryo 6 (2026-2027)',
-                desc: 'MEB kazanımlarına uyumlu 8 açık uçlu soru ve 100 puanlık cevap anahtarı (Sözcük tahmini, Türk kahvesi, çözüm üretme, çıkarım, biyografi, işlem basamakları, bilgilendirici metin, cümle türleri).',
-                format: 'PDF + Cevap Anahtarı',
-                downloads: 'Yeni',
-                sampleContent: {
-                    type: 'exam',
-                    questions: [
-                        { q: 'Soru 1 (10 Puan - T.8.3.5): Araştırmacı, deney sırasında elde ettiği verilerin "tutarlı" olduğunu görünce raporunu "objektif" bir dille kaleme aldı. Anlamlarını tahmin ediniz.', a: 'Tutarlı: Çelişkisiz, birbiriyle uyumlu (5 p). Objektif: Tarafsız, nesnel (5 p).' },
-                        { q: 'Soru 2 (15 Puan - T.8.3.14): Türk kahvesi, 2013 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Listesi\'ne alınmıştır. Misafirperverliğin ve dostluğun simgesi sayılır. Ne zaman listeye alınmıştır ve nelerin simgesidir?', a: '2013 yılında UNESCO listesine alınmıştır (7 p). Misafirperverliğin ve dostluğun simgesi sayılır (8 p).' },
-                        { q: 'Soru 3 (15 Puan - T.8.3.22): Büyük kentlerde mesai saatlerinde yaşanan trafik yoğunluğu zaman kaybına ve hava kirliliğine sebep olmaktadır. İki farklı çözüm önerisi yazınız.', a: 'Örnek: Raylı sistem ve toplu taşımayı yaygınlaştırmak, bisiklet yollarını artırmak, esnek mesai/ortak araç kullanımını teşvik etmek (Her mantıklı öneri 7-8 p = 15 p).' },
-                        { q: 'Soru 4 (10 Puan - T.8.3.25): Eski bir atasözü "Ağaç yaşken eğilir." der. Çocukluk çağında kazanılan kitap okuma ve düzenli çalışma alışkanlıkları yetişkinlikte de kalıcı olur. Hangi çıkarıma ulaşılabilir?', a: 'Olumlu alışkanlıkların ve temel eğitimin küçük yaşlarda kazandırılması çok daha kolay ve kalıcıdır (10 p).' },
-                        { q: 'Soru 5 (10 Puan - T.8.3.26): Cahit Arf, 1910 yılında Selanik\'te doğdu. Yükseköğrenimini Fransa\'da tamamladıktan sonra Türkiye\'ye dönerek "Arf Sabiti" ve "Arf Halkaları" teoremlerini geliştirdi. Metnin türü nedir? Gerekçesiyle yazınız.', a: 'Tür: Biyografi (Yaşam Öyküsü) (5 p). Gerekçe: Ünlü bir bilim insanının hayatı ve başarıları üçüncü kişi ağzından nesnel biçimde anlatılmıştır (5 p).' },
-                        { q: 'Soru 6 (10 Puan - T.8.3.35): Doğal kompost için önce gölge alan seçilir. Ardından meyve-sebze
+                scenario: 'Senaryo 5',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
+     
