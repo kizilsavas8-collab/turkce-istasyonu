@@ -81,6 +81,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        button, a, [role="button"] {
+            touch-action: manipulation;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-base);
@@ -597,7 +601,7 @@
            1. YÜKLÜ PDF YAZILI VERİTABANI (5, 6, 7 VE 8. SINIF)
            ===================================================== */
         const EXAMS = [
-            // ---------------- 5. SINIF (SENARYO 1 - 7) ----------------
+            /* 5. SINIF (SENARYO 1 - 7) */
             {
                 id: '5-s1',
                 grade: 5,
@@ -735,7 +739,7 @@
                 ]
             },
 
-            // ---------------- 6. SINIF (SENARYO 1 - 7) ----------------
+            /* 6. SINIF (SENARYO 1 - 7) */
             {
                 id: '6-s1',
                 grade: 6,
@@ -873,7 +877,7 @@
                 ]
             },
 
-            // ---------------- 7. SINIF (ÖRNEK SENARYO 1) ----------------
+            /* 7. SINIF (ÖRNEK SENARYO 1) */
             {
                 id: '7-s1',
                 grade: 7,
@@ -893,7 +897,7 @@
                 ]
             },
 
-            // ---------------- 8. SINIF (SENARYO 1 - 7) ----------------
+            /* 8. SINIF (SENARYO 1 - 7) */
             {
                 id: '8-s1',
                 grade: 8,
@@ -982,4 +986,4 @@
                 grade: 8,
                 category: 'yazili',
                 scenario: 'Senaryo 5',
-    
+                title: '8. Sınıf Türkçe 
