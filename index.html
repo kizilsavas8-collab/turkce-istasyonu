@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -9,8 +9,9 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- HTML2PDF (Türkçe karakter tam destekli doğrudan PDF indirme) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- pdfMake (Vektörel, kaymasız ve Türkçe karakter tam destekli gerçek PDF motoru) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,15 +406,9 @@
             transform: rotate(180deg);
         }
 
-        /* PDF Çıktı Şablonu (Ekran Dışında Render Edilir) */
+        /* PDF Üretim Alanı (Gerekli Yedek Yazdırma İçin) */
         #pdfRenderHost {
-            position: fixed;
-            left: -9999px;
-            top: 0;
-            width: 794px;
-            background: #ffffff;
-            color: #111827;
-            z-index: -10;
+            display: none;
         }
     </style>
 </head>
@@ -893,85 +888,233 @@
             }, 3000);
         }
 
-        function buildPrintableExamHTML(exam) {
-            const questionsHtml = exam.questions.map(function (q) {
-                return '<div style="margin-bottom:14px; padding:10px 12px; border:1px solid #e5e7eb; border-radius:8px; page-break-inside:avoid;">' +
-                    '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:12px;">' +
-                    '<strong style="color:#b45309;">Soru ' + q.no + ' <span style="color:#6b7280; font-weight:600;">(' + esc(q.code) + ')</span></strong>' +
-                    '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px;">' + q.pts + ' Puan</span>' +
-                    '</div>' +
-                    '<div style="font-size:12.5px; line-height:1.55; color:#111827; white-space:pre-line;">' + esc(q.text) + '</div>' +
-                    '<div style="margin-top:16px; border-bottom:1px dashed #d1d5db; height:18px;"></div>' +
-                    '<div style="border-bottom:1px dashed #d1d5db; height:20px;"></div>' +
-                    '</div>';
-            }).join('');
+        function buildPdfMakeDefinition(exam) {
+            const questionBlocks = exam.questions.map(function (q) {
+                const lines = String(q.text || '').split('\n').filter(function (l) { return l.trim() !== ''; });
+                const textStack = lines.map(function (line, idx) {
+                    const trimmed = line.trim();
+                    const isSoruLine = trimmed.indexOf('Soru:') === 0;
+                    return {
+                        text: trimmed,
+                        bold: isSoruLine,
+                        fontSize: 10,
+                        lineHeight: 1.38,
+                        color: '#111827',
+                        margin: [0, isSoruLine && idx > 0 ? 4 : 0, 0, 3]
+                    };
+                });
 
-            const answersHtml = exam.questions.map(function (q) {
-                return '<tr>' +
-                    '<td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:700;">' + q.no + '</td>' +
-                    '<td style="border:1px solid #d1d5db; padding:7px; font-size:11px; color:#4b5563;">' + esc(q.code) + '</td>' +
-                    '<td style="border:1px solid #d1d5db; padding:7px; font-size:11.5px; line-height:1.45;">' + esc(q.answer) + '</td>' +
-                    '<td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:700;">' + q.pts + '</td>' +
-                    '</tr>';
-            }).join('');
+                textStack.push(
+                    {
+                        canvas: [
+                            { type: 'line', x1: 0, y1: 14, x2: 503, y2: 14, lineWidth: 0.6, lineColor: '#cbd5e1', dash: { length: 3, space: 2 } },
+                            { type: 'line', x1: 0, y1: 32, x2: 503, y2: 32, lineWidth: 0.6, lineColor: '#cbd5e1', dash: { length: 3, space: 2 } }
+                        ],
+                        margin: [0, 4, 0, 2]
+                    }
+                );
 
-            return '<div style="font-family: Inter, Arial, sans-serif; padding:24px; color:#111827; background:#ffffff;">' +
-                '<div style="text-align:center; border-bottom:2px solid #d97706; padding-bottom:10px; margin-bottom:14px;">' +
-                '<div style="font-size:11px; font-weight:700; color:#4b5563;">T.C. MİLLÎ EĞİTİM BAKANLIĞI • TÜRKÇE İSTASYONU</div>' +
-                '<div style="font-size:15px; font-weight:800; margin-top:4px; color:#111827;">2026-2027 EĞİTİM ÖĞRETİM YILI ' + exam.grade + '. SINIF TÜRKÇE DERSİ<br>1. DÖNEM 2. ORTAK YAZILI SINAVI (' + esc(exam.scenario.toUpperCase()) + ')</div>' +
-                '</div>' +
-                '<table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12px;"><tr>' +
-                '<td style="border:1px solid #d1d5db; padding:6px;"><strong>Adı Soyadı:</strong></td>' +
-                '<td style="border:1px solid #d1d5db; padding:6px; width:28%;"><strong>Sınıf / No:</strong></td>' +
-                '<td style="border:1px solid #d1d5db; padding:6px; width:20%;"><strong>Puan:</strong> ..... / 100</td>' +
-                '</tr></table>' +
-                '<p style="font-size:11px; color:#4b5563; margin-bottom:12px;"><strong>Sınav Yönergesi:</strong> Sınav süresi 40 dakikadır. Toplam ' + exam.questions.length + ' açık uçlu soru vardır. Cevaplarınızı ayrılan boşluklara okunaklı biçimde yazınız.</p>' +
-                questionsHtml +
-                '<div style="page-break-before:always; padding-top:10px;">' +
-                '<div style="text-align:center; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:14px;">' +
-                '<div style="font-size:14px; font-weight:800; color:#b45309;">' + exam.grade + '. SINIF TÜRKÇE 1. DÖNEM 2. ORTAK YAZILI — CEVAP ANAHTARI (' + esc(exam.scenario.toUpperCase()) + ')</div>' +
-                '</div>' +
-                '<table style="width:100%; border-collapse:collapse; font-size:12px;"><thead><tr style="background:#fef3c7;">' +
-                '<th style="border:1px solid #d1d5db; padding:7px; width:45px;">Soru</th>' +
-                '<th style="border:1px solid #d1d5db; padding:7px; width:85px;">Kazanım</th>' +
-                '<th style="border:1px solid #d1d5db; padding:7px; text-align:left;">Örnek Cevap ve Değerlendirme Ölçütleri</th>' +
-                '<th style="border:1px solid #d1d5db; padding:7px; width:55px;">Puan</th>' +
-                '</tr></thead><tbody>' + answersHtml +
-                '<tr style="background:#fffbeb;"><td colspan="3" style="border:1px solid #d1d5db; padding:7px; text-align:right; font-weight:800;">TOPLAM PUAN</td><td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:800;">100</td></tr>' +
-                '</tbody></table>' +
-                '<p style="font-size:10.5px; color:#6b7280; margin-top:12px;">Türkçe İstasyonu • Açık uçlu sorularda öğrencinin kendi ifadeleriyle doğru anlamı ve gerekçeyi yansıtan cevapları tam puanla değerlendirilir.</p>' +
-                '</div></div>';
+                return {
+                    unbreakable: true,
+                    margin: [0, 0, 0, 10],
+                    table: {
+                        widths: ['*', 68],
+                        body: [
+                            [
+                                {
+                                    text: [
+                                        { text: 'Soru ' + q.no + '  ', bold: true, color: '#b45309', fontSize: 10.5 },
+                                        { text: '(' + q.code + ')', color: '#4b5563', fontSize: 9.5 }
+                                    ],
+                                    fillColor: '#fffbeb',
+                                    margin: [6, 4, 6, 4]
+                                },
+                                {
+                                    text: q.pts + ' Puan',
+                                    bold: true,
+                                    color: '#92400e',
+                                    fontSize: 9.5,
+                                    alignment: 'right',
+                                    fillColor: '#fef3c7',
+                                    margin: [4, 4, 6, 4]
+                                }
+                            ],
+                            [
+                                {
+                                    colSpan: 2,
+                                    stack: textStack,
+                                    margin: [6, 6, 6, 6]
+                                },
+                                {}
+                            ]
+                        ]
+                    },
+                    layout: {
+                        hLineWidth: function () { return 0.7; },
+                        vLineWidth: function () { return 0.7; },
+                        hLineColor: function () { return '#d1d5db'; },
+                        vLineColor: function () { return '#d1d5db'; }
+                    }
+                };
+            });
+
+            const answerRows = [
+                [
+                    { text: 'Soru', bold: true, alignment: 'center', fillColor: '#fef3c7', margin: [2, 5, 2, 5] },
+                    { text: 'Kazanım', bold: true, alignment: 'center', fillColor: '#fef3c7', margin: [2, 5, 2, 5] },
+                    { text: 'Örnek Cevap ve Değerlendirme Ölçütleri', bold: true, alignment: 'left', fillColor: '#fef3c7', margin: [4, 5, 4, 5] },
+                    { text: 'Puan', bold: true, alignment: 'center', fillColor: '#fef3c7', margin: [2, 5, 2, 5] }
+                ]
+            ];
+
+            exam.questions.forEach(function (q) {
+                answerRows.push([
+                    { text: String(q.no), bold: true, alignment: 'center', margin: [2, 5, 2, 5] },
+                    { text: String(q.code), color: '#4b5563', fontSize: 9, alignment: 'center', margin: [2, 5, 2, 5] },
+                    { text: String(q.answer), alignment: 'left', lineHeight: 1.35, margin: [4, 5, 4, 5] },
+                    { text: String(q.pts), bold: true, alignment: 'center', margin: [2, 5, 2, 5] }
+                ]);
+            });
+
+            answerRows.push([
+                { text: 'TOPLAM PUAN', colSpan: 3, bold: true, alignment: 'right', fillColor: '#fffbeb', margin: [4, 6, 6, 6] },
+                {},
+                {},
+                { text: '100', bold: true, alignment: 'center', fillColor: '#fffbeb', margin: [2, 6, 2, 6] }
+            ]);
+
+            return {
+                pageSize: 'A4',
+                pageMargins: [36, 36, 36, 42],
+                defaultStyle: {
+                    font: 'Roboto',
+                    fontSize: 10,
+                    color: '#111827'
+                },
+                footer: function (currentPage, pageCount) {
+                    return {
+                        text: 'Türkçe İstasyonu  •  ' + exam.grade + '. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (' + exam.scenario + ')  •  Sayfa ' + currentPage + ' / ' + pageCount,
+                        alignment: 'center',
+                        fontSize: 8.5,
+                        color: '#6b7280',
+                        margin: [36, 10, 36, 0]
+                    };
+                },
+                content: [
+                    {
+                        text: 'T.C. MİLLÎ EĞİTİM BAKANLIĞI  •  TÜRKÇE İSTASYONU',
+                        alignment: 'center',
+                        bold: true,
+                        fontSize: 9.5,
+                        color: '#4b5563',
+                        margin: [0, 0, 0, 3]
+                    },
+                    {
+                        text: '2026-2027 EĞİTİM ÖĞRETİM YILI ' + exam.grade + '. SINIF TÜRKÇE DERSİ',
+                        alignment: 'center',
+                        bold: true,
+                        fontSize: 12.5,
+                        color: '#111827',
+                        margin: [0, 0, 0, 2]
+                    },
+                    {
+                        text: '1. DÖNEM 2. ORTAK YAZILI SINAVI (' + exam.scenario.toUpperCase() + ')',
+                        alignment: 'center',
+                        bold: true,
+                        fontSize: 11.5,
+                        color: '#b45309',
+                        margin: [0, 0, 0, 8]
+                    },
+                    {
+                        canvas: [{ type: 'line', x1: 0, y1: 0, x2: 523, y2: 0, lineWidth: 1.5, lineColor: '#d97706' }],
+                        margin: [0, 0, 0, 10]
+                    },
+                    {
+                        margin: [0, 0, 0, 8],
+                        table: {
+                            widths: ['46%', '29%', '25%'],
+                            body: [[
+                                { text: 'Adı Soyadı:', bold: true, fontSize: 10, margin: [5, 5, 5, 5] },
+                                { text: 'Sınıf / No:', bold: true, fontSize: 10, margin: [5, 5, 5, 5] },
+                                { text: 'Puan: ........ / 100', bold: true, fontSize: 10, margin: [5, 5, 5, 5] }
+                            ]]
+                        },
+                        layout: {
+                            hLineWidth: function () { return 0.7; },
+                            vLineWidth: function () { return 0.7; },
+                            hLineColor: function () { return '#cbd5e1'; },
+                            vLineColor: function () { return '#cbd5e1'; }
+                        }
+                    },
+                    {
+                        text: [
+                            { text: 'Sınav Yönergesi: ', bold: true },
+                            { text: 'Sınav süresi 40 dakikadır. Toplam ' + exam.questions.length + ' açık uçlu soru vardır. Cevaplarınızı ayrılan boşluklara okunaklı biçimde yazınız.' }
+                        ],
+                        fontSize: 9.5,
+                        color: '#374151',
+                        margin: [0, 0, 0, 12]
+                    }
+                ].concat(questionBlocks).concat([
+                    {
+                        pageBreak: 'before',
+                        text: exam.grade + '. SINIF TÜRKÇE 1. DÖNEM 2. ORTAK YAZILI',
+                        alignment: 'center',
+                        bold: true,
+                        fontSize: 12,
+                        color: '#111827',
+                        margin: [0, 0, 0, 2]
+                    },
+                    {
+                        text: 'CEVAP ANAHTARI (' + exam.scenario.toUpperCase() + ')',
+                        alignment: 'center',
+                        bold: true,
+                        fontSize: 11.5,
+                        color: '#b45309',
+                        margin: [0, 0, 0, 8]
+                    },
+                    {
+                        canvas: [{ type: 'line', x1: 0, y1: 0, x2: 523, y2: 0, lineWidth: 1.5, lineColor: '#d97706' }],
+                        margin: [0, 0, 0, 12]
+                    },
+                    {
+                        table: {
+                            headerRows: 1,
+                            dontBreakRows: true,
+                            widths: [34, 62, '*', 40],
+                            body: answerRows
+                        },
+                        layout: {
+                            hLineWidth: function () { return 0.7; },
+                            vLineWidth: function () { return 0.7; },
+                            hLineColor: function () { return '#cbd5e1'; },
+                            vLineColor: function () { return '#cbd5e1'; }
+                        }
+                    },
+                    {
+                        text: 'Değerlendirme Notu: Açık uçlu sorularda öğrencinin kendi ifadeleriyle doğru anlamı, metne dayalı gerekçeyi veya istenen dil bilgisini yansıtan cevapları tam puanla değerlendirilir.',
+                        fontSize: 9,
+                        color: '#4b5563',
+                        italics: true,
+                        margin: [0, 10, 0, 0]
+                    }
+                ])
+            };
         }
 
-        async function downloadExamPDF(examId) {
+        function downloadExamPDF(examId) {
             const exam = window.EXAMS.find(function (e) { return e.id === examId; });
             if (!exam) return;
 
-            showToast('⏳', exam.grade + '. Sınıf ' + exam.scenario + ' PDF indiriliyor...');
+            showToast('⏳', exam.grade + '. Sınıf ' + exam.scenario + ' PDF hazırlanıyor...');
 
             try {
-                const host = document.getElementById('pdfRenderHost');
-                host.innerHTML = buildPrintableExamHTML(exam);
-
-                if (typeof html2pdf !== 'undefined') {
-                    const opt = {
-                        margin: [8, 8, 8, 8],
-                        filename: exam.fileName,
-                        image: { type: 'jpeg', quality: 0.96 },
-                        html2canvas: { scale: 2, useCORS: true, logging: false },
-                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-                    };
-                    await html2pdf().set(opt).from(host.firstElementChild).save();
+                if (typeof pdfMake !== 'undefined') {
+                    const docDefinition = buildPdfMakeDefinition(exam);
+                    pdfMake.createPdf(docDefinition).download(exam.fileName);
                     showToast('✅', exam.fileName + ' indirildi!');
                 } else {
-                    const w = window.open('', '_blank');
-                    if (w) {
-                        w.document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>' + esc(exam.title) + '</title></head><body>' + host.innerHTML + '</body></html>');
-                        w.document.close();
-                        setTimeout(function () { try { w.print(); } catch (e) {} }, 400);
-                    }
-                    showToast('🖨️', 'Yazdır / PDF Kaydet penceresi açıldı.');
+                    showToast('⚠️', 'PDF motoru yükleniyor, birkaç saniye sonra tekrar deneyiniz.');
                 }
             } catch (err) {
                 console.error('PDF oluşturma hatası:', err);
@@ -1405,6 +1548,4 @@
                 fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_7.pdf',
                 questions: [
                     { no: 1, code: 'T.8.3.7.', pts: 15, text: 'Ağlamakla gülmek yan yana yürür bu hayatta; bazen bir damla gözyaşı koca bir okyanusa dönüşür.\nSoru: Cümlede kullanılan iki söz sanatını adlarıyla ve gerekçeleriyle yazınız.', answer: 'Tezat / Karşıtlık: Ağlamak - gülmek (8 p). Abartma / Mübalağa: Bir damla gözyaşının okyanusa dönüşmesi (7 p).' },
-                    { no: 2, code: 'T.8.3.14.', pts: 15, text: 'Sualtı arkeolojisi, deniz ve göl tabanlarında kalmış batık gemileri ve antik liman kalıntılarını inceleyen bilim dalıdır. Türkiye\'nin Bodrum ilçesinde bulunan Sualtı Arkeoloji Müzesi dünyanın en önemli müzelerindendir.\nSoru: Sualtı arkeolojisi neleri inceler ve ülkemizdeki önemli müze nerededir?', answer: 'Deniz ve göl tabanlarındaki batık gemileri ve antik liman kalıntılarını inceler (8 p). Önemli müze Bodrum\'dadır (7 p).' },
-                    { no: 3, code: 'T.8.3.25.', pts: 15, text: 'Aynı ormanlık alanda yırtıcı kuş sayısının azaldığı yıllarda tarım alanlarına zarar veren kemirgen nüfusunun hızla arttığı tespit edilmiştir.\nSoru: Ekosistemdeki denge hakkında nasıl bir çıkarım yapılabilir?', answer: 'Doğadaki tüm canlı türleri besin zinciriyle birbirine bağlıdır; bir türün azalması tüm ekosistem dengesini olumsuz etkiler (15 p).' },
-                    { no: 4, code: 'T.8.3.26.', pts: 10, text: '24 Kasım 2026 — Bugün okulumuzda çok anlamlı bir Öğretmenler Günü töreni yaptık. İlk kez sahneye çıkıp kendi yazdığım şiiri okudum.\nSoru: Bu metnin türü nedir? İki belirgin özelliğini yazınız.', answer: 'Tür: Günlük / Günce (4 p). Özellikler: Tarih atılması, olayın yaşandığı gün birinci kişi ağzından samimi biçimde yazılması (6 p).' },
+                    { no: 2, code: 'T.8.3.14.', pts: 15, text: 'Sualtı arkeolojisi, deniz ve göl tabanlarında kalmış batık gemileri ve antik liman kalıntılarını inceleyen bilim dalıdır. Türkiye\'nin Bodrum ilçesinde bulunan Sualtı Arkeoloji Müzesi dünyanın en önemli müzelerindendir.\nSoru: Sualtı arkeolojisi neleri inceler ve ülkemizdeki önemli müze nerededir?', answer: 'Deniz ve göl ta
