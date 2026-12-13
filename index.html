@@ -1223,10 +1223,27 @@
             showToast('⏳', toastTitle + ' PDF hazırlanıyor...');
 
             try {
-                if (typeof pdfMake !== 'undefined') {
+                if (typeof pdfMake !== 'undefined' && typeof pdfMake.createPdf === 'function') {
                     const docDefinition = buildPdfMakeDefinition(exam);
-                    pdfMake.createPdf(docDefinition).download(exam.fileName);
-                    showToast('✅', exam.fileName + ' indirildi!');
+                    const pdfDoc = pdfMake.createPdf(docDefinition);
+                    pdfDoc.getBlob(function (blob) {
+                        try {
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = exam.fileName;
+                            link.target = '_blank';
+                            link.rel = 'noopener';
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+                            showToast('✅', exam.fileName + ' indirildi!');
+                        } catch (blobErr) {
+                            pdfDoc.download(exam.fileName);
+                            showToast('✅', exam.fileName + ' indirildi!');
+                        }
+                    });
                 } else {
                     showToast('⚠️', 'PDF motoru yükleniyor, birkaç saniye sonra tekrar deneyiniz.');
                 }
@@ -1689,3 +1706,40 @@
                 fileName: 'Turkce_Konusma_Becerisi_Degerlendirme_Olcegi.pdf',
                 rubricPages: [
                     {
+                        count: 20,
+                        label: '20 KİŞİLİK SINIF',
+                        criteria: [
+                            'Konuya hakimdir ve fikirlerini örneklerle destekler.',
+                            'Akıcı konuşur; sözcükleri yerinde ve çeşitli kullanır.',
+                            'Sözcükleri doğru telaffuz eder, ses tonunu etkili kullanır.',
+                            'Göz teması kurar; jest ve mimikleriyle konuşmasını destekler.',
+                            'Giriş, gelişme, sonuç düzenine uyar ve süreyi iyi kullanır.'
+                        ]
+                    },
+                    {
+                        count: 30,
+                        label: '30 KİŞİLİK SINIF',
+                        criteria: [
+                            'Konuya uygun, açık ve anlaşılır konuşur.',
+                            'Cümleleri Türkçenin kurallarına uygun kurar.',
+                            'Vurgu, tonlama ve konuşma hızını yerinde kullanır.',
+                            'Kendinden emin görünür; göz teması ve jestleri doğaldır.',
+                            'Verilen 2 dakikayı dengeli ve eksiksiz kullanır.'
+                        ]
+                    },
+                    {
+                        count: 40,
+                        label: '40 KİŞİLİK SINIF',
+                        criteria: [
+                            'Arkadaşını dinler, sözünü kesmeden sırasını bekler.',
+                            'Düşüncelerini konuya uygun ve anlaşılır biçimde söyler.',
+                            'Sözcükleri doğru telaffuz eder, sesini ortama uygun kullanır.',
+                            'Eşiyle göz teması kurar; jest ve mimikleriyle diyaloğu destekler.',
+                            'Eşiyle uyumlu çalışır, saygılı ve nazik bir dil kullanır.'
+                        ]
+                    }
+                ]
+            }
+        ]);
+    </script>
+</body>
