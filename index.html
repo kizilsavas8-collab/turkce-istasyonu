@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
@@ -483,7 +482,7 @@
                         <span class="block font-black text-sm sm:text-base tracking-tight leading-none">
                             Türkçe <span class="text-amber-500 dark:text-amber-400">İstasyonu</span>
                         </span>
-                        <span class="block text-[10px] font-semibold tracking-wider uppercase opacity-70 mt-0.5">
+                        <span class="block text-[9.5px] sm:text-[10px] font-semibold tracking-normal sm:tracking-wider uppercase opacity-70 mt-0.5">
                             5 • 6 • 7 • 8. Sınıf Kaynak Merkezi
                         </span>
                     </div>
@@ -596,17 +595,449 @@
     <!-- Görünmez PDF Üretim Alanı -->
     <div id="pdfRenderHost" aria-hidden="true"></div>
 
+    <!-- 1. ÇEKİRDEK ARAYÜZ VE PDF MOTORU (Menü ve butonlar her koşulda anında çalışır) -->
     <script>
-        /* =====================================================
-           1. YÜKLÜ PDF YAZILI VERİTABANI (5, 6, 7 VE 8. SINIF)
-           ===================================================== */
-        const EXAMS = [
-            /* 5. SINIF (SENARYO 1 - 7) */
+        window.EXAMS = window.EXAMS || [];
+
+        const BASE_CATEGORIES = [
+            { id: 'yazili', label: 'Örnek Yazılı Sınavlar', icon: '📝' },
+            { id: 'dinleme', label: 'Dinleme Sınavları', icon: '🎧' },
+            { id: 'konusma', label: 'Konuşma Ölçeği', icon: '🎙️' },
+            { id: 'test', label: 'Yaprak Testler', icon: '📄' },
+            { id: 'sorubankasi', label: 'Soru Bankası', icon: '📚' }
+        ];
+
+        const GRADE_8_EXTRA = [
+            { id: 'lgs', label: 'LGS Denemeleri & Hazırlık', icon: '🎯', special: true }
+        ];
+
+        const CATEGORY_LABELS = {
+            all: 'Tüm Kaynaklar',
+            yazili: 'Örnek Yazılı Sınavlar',
+            dinleme: 'Dinleme Sınavları',
+            konusma: 'Konuşma Ölçeği',
+            test: 'Yaprak Testler',
+            sorubankasi: 'Soru Bankası',
+            lgs: 'LGS Denemeleri & Hazırlık'
+        };
+
+        const GRADE_BADGE_STYLES = {
+            5: 'from-amber-400 to-amber-600',
+            6: 'from-yellow-400 to-amber-500',
+            7: 'from-orange-400 to-amber-600',
+            8: 'from-amber-500 to-yellow-600'
+        };
+
+        let activeGrade = 'all';
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let toastTimer = null;
+
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function countExams(grade, categoryId) {
+            return window.EXAMS.filter(function (item) {
+                const itemCat = item.category || 'yazili';
+                const matchGrade = grade === 'all' || String(item.grade) === String(grade);
+                const matchCat = categoryId === 'all' || itemCat === categoryId;
+                return matchGrade && matchCat;
+            }).length;
+        }
+
+        function openDrawer() {
+            const overlay = document.getElementById('drawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            buildDrawerMenu();
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            drawer.classList.remove('-translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            const overlay = document.getElementById('drawerOverlay');
+            const drawer = document.getElementById('sideDrawer');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            drawer.classList.add('-translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function toggleAccordion(grade) {
+            document.querySelectorAll('.accordion-item').forEach(function (el) {
+                if (el.dataset.drawerGrade === String(grade)) {
+                    el.classList.toggle('open');
+                } else {
+                    el.classList.remove('open');
+                }
+            });
+        }
+
+        function buildDrawerMenu() {
+            const container = document.getElementById('drawerAccordionList');
+            if (!container) return;
+
+            const grades = [5, 6, 7, 8];
+            container.innerHTML = grades.map(function (g) {
+                const cats = g === 8 ? BASE_CATEGORIES.concat(GRADE_8_EXTRA) : BASE_CATEGORIES;
+                const totalInGrade = countExams(g, 'all');
+                const isOpen = String(activeGrade) === String(g);
+
+                const subItemsHtml = cats.map(function (c) {
+                    const count = countExams(g, c.id);
+                    const isSelected = String(activeGrade) === String(g) && activeCategory === c.id;
+                    return '<button type="button" onclick="selectDrawerCategory(' + g + ', \'' + c.id + '\')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition hover:bg-amber-400/15 active:scale-[0.98] ' + (isSelected ? 'bg-amber-400/25 border border-amber-400/50 text-amber-600 dark:text-amber-200' : (c.special ? 'bg-amber-500/10 border border-amber-400/30 text-amber-600 dark:text-amber-300' : '')) + '">' +
+                        '<span class="flex items-center gap-2.5 truncate"><span>' + c.icon + '</span><span class="truncate">' + esc(c.label) + '</span></span>' +
+                        '<span class="flex items-center gap-1.5 shrink-0">' +
+                        (count > 0 ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 border border-amber-400/35">' + count + ' PDF</span>' : '') +
+                        (c.special ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950">ÖZEL</span>' : '') +
+                        '</span></button>';
+                }).join('');
+
+                return '<div class="accordion-item liquid-glass rounded-2xl overflow-hidden ' + (isOpen ? 'open' : '') + '" data-drawer-grade="' + g + '">' +
+                    '<button type="button" onclick="toggleAccordion(' + g + ')" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 font-extrabold text-sm sm:text-base hover:bg-amber-400/10 transition">' +
+                    '<span class="flex items-center gap-2.5">' +
+                    '<span class="w-7 h-7 rounded-xl bg-gradient-to-br ' + GRADE_BADGE_STYLES[g] + ' text-amber-950 text-xs font-black flex items-center justify-center shadow">' + g + '</span>' +
+                    '<span>' + g + '. Sınıf</span>' +
+                    (totalInGrade > 0 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-600 dark:text-amber-300">' + totalInGrade + ' PDF</span>' : '') +
+                    '</span>' +
+                    '<svg class="accordion-chevron w-4 h-4 opacity-70 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>' +
+                    '</button>' +
+                    '<div class="accordion-content"><div class="px-2.5 pb-3 pt-1.5 space-y-1 border-t border-amber-400/15">' + subItemsHtml + '</div></div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function selectDrawerCategory(grade, categoryId) {
+            activeGrade = String(grade);
+            activeCategory = categoryId;
+            refreshUI();
+            closeDrawer();
+            setTimeout(function () {
+                const headingEl = document.getElementById('sectionHeading');
+                if (headingEl) headingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        function syncGradeButtons() {
+            document.querySelectorAll('.grade-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.grade === String(activeGrade));
+            });
+        }
+
+        function setGrade(grade) {
+            activeGrade = String(grade);
+            if (activeCategory === 'lgs' && activeGrade !== '8' && activeGrade !== 'all') {
+                activeCategory = 'all';
+            }
+            refreshUI();
+        }
+
+        function selectCategory(categoryId) {
+            activeCategory = categoryId;
+            refreshUI();
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryFilters');
+            if (!container) return;
+
+            const showLgs = activeGrade === 'all' || activeGrade === '8';
+            const cats = [{ id: 'all', label: 'Tümü', icon: '✨' }]
+                .concat(BASE_CATEGORIES)
+                .concat(showLgs ? GRADE_8_EXTRA : []);
+
+            container.innerHTML = cats.map(function (c) {
+                const count = countExams(activeGrade, c.id);
+                const isActive = activeCategory === c.id;
+                return '<button type="button" onclick="selectCategory(\'' + c.id + '\')" class="glass-pill ' + (isActive ? 'active' : '') + ' rounded-full px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 shrink-0 whitespace-nowrap">' +
+                    '<span>' + c.icon + '</span><span>' + esc(c.label) + '</span>' +
+                    (count > 0 ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ' + (isActive ? 'bg-amber-950/20 text-amber-950' : 'bg-amber-400/20 text-amber-600 dark:text-amber-300') + '">' + count + '</span>' : '') +
+                    '</button>';
+            }).join('');
+        }
+
+        function resetAllFilters() {
+            activeGrade = 'all';
+            activeCategory = 'all';
+            searchQuery = '';
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            refreshUI();
+            closeDrawer();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderMaterials();
+        }
+
+        function renderMaterials() {
+            const grid = document.getElementById('materialsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const heading = document.getElementById('sectionHeading');
+            const resultCount = document.getElementById('resultCount');
+            if (!grid) return;
+
+            const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
+
+            const filtered = window.EXAMS.filter(function (item) {
+                const itemCat = item.category || 'yazili';
+                const matchGrade = activeGrade === 'all' || String(item.grade) === String(activeGrade);
+                const matchCat = activeCategory === 'all' || itemCat === activeCategory;
+                if (!matchGrade || !matchCat) return false;
+                if (!q) return true;
+
+                const haystack = (item.grade + '. sınıf ' + item.title + ' ' + item.subtitle + ' ' + item.scenario + ' ' + (item.tags || []).join(' ') + ' ' + (CATEGORY_LABELS[itemCat] || '')).toLocaleLowerCase('tr-TR');
+                return haystack.includes(q);
+            });
+
+            if (activeGrade === 'all' && activeCategory === 'all') {
+                heading.textContent = 'Tüm Türkçe Ortak Yazılı Senaryoları';
+            } else if (activeGrade === 'all') {
+                heading.textContent = 'Tüm Sınıflar • ' + (CATEGORY_LABELS[activeCategory] || 'Kaynaklar');
+            } else if (activeCategory === 'all') {
+                heading.textContent = activeGrade + '. Sınıf Türkçe Kaynakları';
+            } else {
+                heading.textContent = activeGrade + '. Sınıf • ' + (CATEGORY_LABELS[activeCategory] || 'Kaynaklar');
+            }
+            resultCount.textContent = filtered.length + ' PDF Dosyası';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                const emptyTitle = document.getElementById('emptyStateTitle');
+                if (emptyTitle) {
+                    emptyTitle.textContent = q
+                        ? '"' + searchQuery + '" araması için PDF bulunamadı'
+                        : heading.textContent + ' başlığında henüz PDF yüklenmedi';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(function (item) {
+                const tagsHtml = (item.tags || []).slice(0, 4).map(function (t) {
+                    return '<span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/20 opacity-85">' + esc(t) + '</span>';
+                }).join('');
+
+                return '<article onclick="downloadExamPDF(\'' + item.id + '\')" role="button" tabindex="0" class="exam-card rounded-[26px] p-5 flex flex-col justify-between gap-4 group">' +
+                    '<div>' +
+                    '<div class="flex items-center justify-between gap-2 mb-3.5">' +
+                    '<span class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1 rounded-full bg-gradient-to-r ' + GRADE_BADGE_STYLES[item.grade] + ' text-amber-950 shadow-sm">' + item.grade + '. SINIF</span>' +
+                    '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-600 dark:text-amber-300 border border-amber-400/30">' + esc(item.scenario) + '</span>' +
+                    '</div>' +
+                    '<h3 class="font-extrabold text-base leading-snug mb-1.5 group-hover:text-amber-500 dark:group-hover:text-amber-300 transition">' + esc(item.title) + '</h3>' +
+                    '<p class="text-xs opacity-75 mb-3.5">' + esc(item.subtitle) + '</p>' +
+                    '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+                    '</div>' +
+                    '<div class="pt-3 border-t border-amber-400/15">' +
+                    '<div class="liquid-cta w-full py-2.5 px-4 rounded-2xl text-amber-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">' +
+                    '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>' +
+                    '<span>PDF İndir</span>' +
+                    '</div></div></article>';
+            }).join('');
+
+            grid.querySelectorAll('.exam-card').forEach(function (card) {
+                card.addEventListener('pointermove', function (e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--mx', x.toFixed(1) + '%');
+                    card.style.setProperty('--my', y.toFixed(1) + '%');
+                });
+            });
+        }
+
+        function refreshUI() {
+            syncGradeButtons();
+            renderCategoryPills();
+            buildDrawerMenu();
+            renderMaterials();
+        }
+
+        function registerExams(list) {
+            if (!Array.isArray(list)) return;
+            list.forEach(function (item) {
+                if (!window.EXAMS.some(function (e) { return e.id === item.id; })) {
+                    window.EXAMS.push(item);
+                }
+            });
+            refreshUI();
+        }
+
+        function showToast(icon, msg) {
+            const box = document.getElementById('toastBox');
+            const iconEl = document.getElementById('toastIcon');
+            const msgEl = document.getElementById('toastMsg');
+            if (!box) return;
+
+            iconEl.textContent = icon;
+            msgEl.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        function buildPrintableExamHTML(exam) {
+            const questionsHtml = exam.questions.map(function (q) {
+                return '<div style="margin-bottom:14px; padding:10px 12px; border:1px solid #e5e7eb; border-radius:8px; page-break-inside:avoid;">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:12px;">' +
+                    '<strong style="color:#b45309;">Soru ' + q.no + ' <span style="color:#6b7280; font-weight:600;">(' + esc(q.code) + ')</span></strong>' +
+                    '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px;">' + q.pts + ' Puan</span>' +
+                    '</div>' +
+                    '<div style="font-size:12.5px; line-height:1.55; color:#111827; white-space:pre-line;">' + esc(q.text) + '</div>' +
+                    '<div style="margin-top:16px; border-bottom:1px dashed #d1d5db; height:18px;"></div>' +
+                    '<div style="border-bottom:1px dashed #d1d5db; height:20px;"></div>' +
+                    '</div>';
+            }).join('');
+
+            const answersHtml = exam.questions.map(function (q) {
+                return '<tr>' +
+                    '<td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:700;">' + q.no + '</td>' +
+                    '<td style="border:1px solid #d1d5db; padding:7px; font-size:11px; color:#4b5563;">' + esc(q.code) + '</td>' +
+                    '<td style="border:1px solid #d1d5db; padding:7px; font-size:11.5px; line-height:1.45;">' + esc(q.answer) + '</td>' +
+                    '<td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:700;">' + q.pts + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            return '<div style="font-family: Inter, Arial, sans-serif; padding:24px; color:#111827; background:#ffffff;">' +
+                '<div style="text-align:center; border-bottom:2px solid #d97706; padding-bottom:10px; margin-bottom:14px;">' +
+                '<div style="font-size:11px; font-weight:700; color:#4b5563;">T.C. MİLLÎ EĞİTİM BAKANLIĞI • TÜRKÇE İSTASYONU</div>' +
+                '<div style="font-size:15px; font-weight:800; margin-top:4px; color:#111827;">2026-2027 EĞİTİM ÖĞRETİM YILI ' + exam.grade + '. SINIF TÜRKÇE DERSİ<br>1. DÖNEM 2. ORTAK YAZILI SINAVI (' + esc(exam.scenario.toUpperCase()) + ')</div>' +
+                '</div>' +
+                '<table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12px;"><tr>' +
+                '<td style="border:1px solid #d1d5db; padding:6px;"><strong>Adı Soyadı:</strong></td>' +
+                '<td style="border:1px solid #d1d5db; padding:6px; width:28%;"><strong>Sınıf / No:</strong></td>' +
+                '<td style="border:1px solid #d1d5db; padding:6px; width:20%;"><strong>Puan:</strong> ..... / 100</td>' +
+                '</tr></table>' +
+                '<p style="font-size:11px; color:#4b5563; margin-bottom:12px;"><strong>Sınav Yönergesi:</strong> Sınav süresi 40 dakikadır. Toplam ' + exam.questions.length + ' açık uçlu soru vardır. Cevaplarınızı ayrılan boşluklara okunaklı biçimde yazınız.</p>' +
+                questionsHtml +
+                '<div style="page-break-before:always; padding-top:10px;">' +
+                '<div style="text-align:center; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:14px;">' +
+                '<div style="font-size:14px; font-weight:800; color:#b45309;">' + exam.grade + '. SINIF TÜRKÇE 1. DÖNEM 2. ORTAK YAZILI — CEVAP ANAHTARI (' + esc(exam.scenario.toUpperCase()) + ')</div>' +
+                '</div>' +
+                '<table style="width:100%; border-collapse:collapse; font-size:12px;"><thead><tr style="background:#fef3c7;">' +
+                '<th style="border:1px solid #d1d5db; padding:7px; width:45px;">Soru</th>' +
+                '<th style="border:1px solid #d1d5db; padding:7px; width:85px;">Kazanım</th>' +
+                '<th style="border:1px solid #d1d5db; padding:7px; text-align:left;">Örnek Cevap ve Değerlendirme Ölçütleri</th>' +
+                '<th style="border:1px solid #d1d5db; padding:7px; width:55px;">Puan</th>' +
+                '</tr></thead><tbody>' + answersHtml +
+                '<tr style="background:#fffbeb;"><td colspan="3" style="border:1px solid #d1d5db; padding:7px; text-align:right; font-weight:800;">TOPLAM PUAN</td><td style="border:1px solid #d1d5db; padding:7px; text-align:center; font-weight:800;">100</td></tr>' +
+                '</tbody></table>' +
+                '<p style="font-size:10.5px; color:#6b7280; margin-top:12px;">Türkçe İstasyonu • Açık uçlu sorularda öğrencinin kendi ifadeleriyle doğru anlamı ve gerekçeyi yansıtan cevapları tam puanla değerlendirilir.</p>' +
+                '</div></div>';
+        }
+
+        async function downloadExamPDF(examId) {
+            const exam = window.EXAMS.find(function (e) { return e.id === examId; });
+            if (!exam) return;
+
+            showToast('⏳', exam.grade + '. Sınıf ' + exam.scenario + ' PDF indiriliyor...');
+
+            try {
+                const host = document.getElementById('pdfRenderHost');
+                host.innerHTML = buildPrintableExamHTML(exam);
+
+                if (typeof html2pdf !== 'undefined') {
+                    const opt = {
+                        margin: [8, 8, 8, 8],
+                        filename: exam.fileName,
+                        image: { type: 'jpeg', quality: 0.96 },
+                        html2canvas: { scale: 2, useCORS: true, logging: false },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                    };
+                    await html2pdf().set(opt).from(host.firstElementChild).save();
+                    showToast('✅', exam.fileName + ' indirildi!');
+                } else {
+                    const w = window.open('', '_blank');
+                    if (w) {
+                        w.document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>' + esc(exam.title) + '</title></head><body>' + host.innerHTML + '</body></html>');
+                        w.document.close();
+                        setTimeout(function () { try { w.print(); } catch (e) {} }, 400);
+                    }
+                    showToast('🖨️', 'Yazdır / PDF Kaydet penceresi açıldı.');
+                }
+            } catch (err) {
+                console.error('PDF oluşturma hatası:', err);
+                showToast('⚠️', 'PDF oluşturulurken bir sorun oluştu, tekrar deneyiniz.');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const metaScheme = document.querySelector('meta[name="color-scheme"]');
+            if (metaScheme) metaScheme.setAttribute('content', isDark ? 'dark' : 'light');
+            try { localStorage.setItem('ti_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        function initApp() {
+            try {
+                try {
+                    if (localStorage.getItem('ti_theme') === 'dark') {
+                        document.documentElement.classList.add('dark');
+                        const metaScheme = document.querySelector('meta[name="color-scheme"]');
+                        if (metaScheme) metaScheme.setAttribute('content', 'dark');
+                    }
+                } catch (e) {}
+
+                const searchInput = document.getElementById('searchInput');
+                const clearBtn = document.getElementById('clearSearchBtn');
+                if (searchInput && !searchInput.dataset.bound) {
+                    searchInput.dataset.bound = '1';
+                    searchInput.addEventListener('input', function (e) {
+                        searchQuery = e.target.value;
+                        if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery.trim());
+                        renderMaterials();
+                    });
+                }
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeDrawer();
+                });
+
+                refreshUI();
+            } catch (err) {
+                console.error('Başlatma hatası:', err);
+            }
+        }
+
+        window.openDrawer = openDrawer;
+        window.closeDrawer = closeDrawer;
+        window.toggleAccordion = toggleAccordion;
+        window.selectDrawerCategory = selectDrawerCategory;
+        window.setGrade = setGrade;
+        window.selectCategory = selectCategory;
+        window.resetAllFilters = resetAllFilters;
+        window.clearSearch = clearSearch;
+        window.renderMaterials = renderMaterials;
+        window.downloadExamPDF = downloadExamPDF;
+        window.toggleTheme = toggleTheme;
+        window.registerExams = registerExams;
+
+        initApp();
+    </script>
+
+    <!-- 2. SINIF VERİ PAKETLERİ (Bağımsız modüller halinde yüklenir) -->
+    <script>
+        registerExams([
             {
-                id: '5-s1',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 1',
+                id: '5-s1', grade: 5, category: 'yazili', scenario: 'Senaryo 1',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
                 subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Yüzey Anlam', 'Hikâye Unsurları', 'Anahtar Kelime', 'Söz Sanatları', 'Deyimler', 'Yaratıcı Yazı'],
@@ -621,10 +1052,7 @@
                 ]
             },
             {
-                id: '5-s2',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 2',
+                id: '5-s2', grade: 5, category: 'yazili', scenario: 'Senaryo 2',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Yüzey Anlam', 'Hikâye Unsurları', 'Söz Sanatları', 'Bağlantı İfadeleri', 'Yazım-Noktalama'],
@@ -640,10 +1068,7 @@
                 ]
             },
             {
-                id: '5-s3',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 3',
+                id: '5-s3', grade: 5, category: 'yazili', scenario: 'Senaryo 3',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Şiir Biçim Özellikleri', 'Düşünceyi Geliştirme', 'Söz Sanatları', 'Yaratıcı Yazı'],
@@ -659,10 +1084,7 @@
                 ]
             },
             {
-                id: '5-s4',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 4',
+                id: '5-s4', grade: 5, category: 'yazili', scenario: 'Senaryo 4',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Görsel Okuma', 'Şiir Çözümleme', 'Karşılaştırma', 'Atasözleri', 'Bağlantı İfadeleri', 'Noktalama'],
@@ -678,10 +1100,7 @@
                 ]
             },
             {
-                id: '5-s5',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 5',
+                id: '5-s5', grade: 5, category: 'yazili', scenario: 'Senaryo 5',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Sınıflandırma', 'Hikâye Unsurları', 'Şiir Çözümleme', 'Benzetme', 'Yaratıcı Yazı'],
@@ -698,10 +1117,7 @@
                 ]
             },
             {
-                id: '5-s6',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 6',
+                id: '5-s6', grade: 5, category: 'yazili', scenario: 'Senaryo 6',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 6)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Görsel Okuma', 'Sınıflandırma', 'Örneklendirme', 'Abartma', 'Deyim ve Atasözü'],
@@ -718,10 +1134,7 @@
                 ]
             },
             {
-                id: '5-s7',
-                grade: 5,
-                category: 'yazili',
-                scenario: 'Senaryo 7',
+                id: '5-s7', grade: 5, category: 'yazili', scenario: 'Senaryo 7',
                 title: '5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 7)',
                 subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Sınıflandırma', 'Şiir Çözümleme', 'Konuşturma', 'Yazım-Noktalama'],
@@ -737,14 +1150,14 @@
                     { no: 8, code: 'T.Y.5.15.', pts: 10, text: 'Boşlukları uygun bağlantı ifadeleriyle (fakat, çünkü, kısacası) doldurunuz:\n1. Yağmurda şemsiyesiz yürüdüm ........... eve gelince hemen üstümü değiştirdim.\n2. Yarışmaya katılamadım ........... o gün hastalanmıştım.', answer: '1. fakat (5 p). 2. çünkü (5 p).' },
                     { no: 9, code: 'T.Y.5.16.', pts: 15, text: '29 ekim cumhuriyet bayramını coşkuyla kutladık( ) Okul bahçesinde şiirler okuduk( ) şarkılar söyledik( )\nSoru: Yazım yanlışlarını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', answer: '29 Ekim Cumhuriyet Bayramı\'nı coşkuyla kutladık. Okul bahçesinde şiirler okuduk, şarkılar söyledik. (Yazım: 9 p, Noktalama: 6 p.)' }
                 ]
-            },
+            }
+        ]);
+    </script>
 
-            /* 6. SINIF (SENARYO 1 - 7) */
+    <script>
+        registerExams([
             {
-                id: '6-s1',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 1',
+                id: '6-s1', grade: 6, category: 'yazili', scenario: 'Senaryo 1',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
                 subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Metin İçi Karşılaştırma', 'Anahtar Kelime', 'Yaratıcı Yazı', 'Yazım-Noktalama'],
@@ -759,10 +1172,7 @@
                 ]
             },
             {
-                id: '6-s2',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 2',
+                id: '6-s2', grade: 6, category: 'yazili', scenario: 'Senaryo 2',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Görsel Okuma', 'Derin Anlam', 'Metinler Arası Karşılaştırma', 'Kafiye Düzeni', 'Yazım Kuralları'],
@@ -778,10 +1188,7 @@
                 ]
             },
             {
-                id: '6-s3',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 3',
+                id: '6-s3', grade: 6, category: 'yazili', scenario: 'Senaryo 3',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Yüzey Anlam', 'Derin Anlam', 'Sınıflandırma', 'Deyimler', 'Yorum Yazma'],
@@ -797,10 +1204,7 @@
                 ]
             },
             {
-                id: '6-s4',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 4',
+                id: '6-s4', grade: 6, category: 'yazili', scenario: 'Senaryo 4',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
                 subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Sıfır Atık Görseli', 'Üst Düzey Çıkarım', 'Şiir Çözümleme', 'Karşılaştırma', 'Sınıflandırma'],
@@ -816,10 +1220,7 @@
                 ]
             },
             {
-                id: '6-s5',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 5',
+                id: '6-s5', grade: 6, category: 'yazili', scenario: 'Senaryo 5',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Göbeklitepe', 'Orman Yangını Afişi', 'Üst Düzey Çıkarım', 'Tanık Gösterme', 'Noktalama'],
@@ -836,10 +1237,7 @@
                 ]
             },
             {
-                id: '6-s6',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 6',
+                id: '6-s6', grade: 6, category: 'yazili', scenario: 'Senaryo 6',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 6)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Ebru Sanatı', 'Karbon Salımı Grafiği', 'Sınıflandırma', 'Deyimler', 'Düşünceyi Geliştirme'],
@@ -856,10 +1254,7 @@
                 ]
             },
             {
-                id: '6-s7',
-                grade: 6,
-                category: 'yazili',
-                scenario: 'Senaryo 7',
+                id: '6-s7', grade: 6, category: 'yazili', scenario: 'Senaryo 7',
                 title: '6. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 7)',
                 subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Derin Anlam', 'Karşılaştırma', 'Sayısal Veriler', 'Yazım-Noktalama'],
@@ -875,14 +1270,14 @@
                     { no: 8, code: 'T.Y.6.17.', pts: 10, text: 'Karşılaştırma veya örneklendirme yöntemlerinden birini kullanarak "zaman yönetimi" hakkında en az 2 cümlelik kısa bir yazı yazınız.', answer: 'İstenen düşünceyi geliştirme yolunu doğru kullanma (6 p), konuya uygunluk ve yazım-noktalama (4 p).' },
                     { no: 9, code: 'T.Y.6.21.', pts: 15, text: 'istanbulda yaşayan dayım pazardan taze meyveler aldı( ) elma( ) üzüm( ) şeftali( )\nSoru: Yazım yanlışını düzelterek ve uygun noktalama işaretlerini koyarak yeniden yazınız.', answer: 'İstanbul\'da yaşayan dayım pazardan taze meyveler aldı: elma, üzüm, şeftali. (Yazım: 3 p, 4 noktalama işareti: 12 p.)' }
                 ]
-            },
+            }
+        ]);
+    </script>
 
-            /* 7. SINIF (ÖRNEK SENARYO 1) */
+    <script>
+        registerExams([
             {
-                id: '7-s1',
-                grade: 7,
-                category: 'yazili',
-                scenario: 'Senaryo 1',
+                id: '7-s1', grade: 7, category: 'yazili', scenario: 'Senaryo 1',
                 title: '7. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Örnek Senaryo)',
                 subtitle: '6 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Fiillerde Kip ve Kişi', 'Anlam Kayması', 'Metnin Ana Fikri', 'Söz Sanatları', 'Zarflar'],
@@ -896,13 +1291,8 @@
                     { no: 6, code: 'T.7.4.3.', pts: 20, text: 'Teknolojinin bilinçli kullanımı konulu, giriş-gelişme-sonuç bütünlüğüne sahip en az 6 cümlelik kısa bir bilgilendirici metin yazınız.', answer: 'Konuya uygunluk ve başlık (5 p), plan ve anlam bütünlüğü (8 p), yazım ve noktalama kuralları (7 p).' }
                 ]
             },
-
-            /* 8. SINIF (SENARYO 1 - 7) */
             {
-                id: '8-s1',
-                grade: 8,
-                category: 'yazili',
-                scenario: 'Senaryo 1',
+                id: '8-s1', grade: 8, category: 'yazili', scenario: 'Senaryo 1',
                 title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 1)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Anlam Tahmini', 'Söz Sanatları', 'Konu ve Ana Fikir', 'Yazma Stratejileri', 'Cümlenin Ögeleri'],
@@ -919,10 +1309,7 @@
                 ]
             },
             {
-                id: '8-s2',
-                grade: 8,
-                category: 'yazili',
-                scenario: 'Senaryo 2',
+                id: '8-s2', grade: 8, category: 'yazili', scenario: 'Senaryo 2',
                 title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 2)',
                 subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Tezat ve Abartma', 'Ana Duygu', 'Yardımcı Fikir', 'Hikâye Unsurları', 'Şiir Yazma', 'Cümlenin Ögeleri'],
@@ -940,10 +1327,7 @@
                 ]
             },
             {
-                id: '8-s3',
-                grade: 8,
-                category: 'yazili',
-                scenario: 'Senaryo 3',
+                id: '8-s3', grade: 8, category: 'yazili', scenario: 'Senaryo 3',
                 title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 3)',
                 subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Biyomimikri', 'Konuşturma', 'Gerçek ve Kurgusal', 'Hikâye Yazma', 'Betimleme'],
@@ -960,10 +1344,7 @@
                 ]
             },
             {
-                id: '8-s4',
-                grade: 8,
-                category: 'yazili',
-                scenario: 'Senaryo 4',
+                id: '8-s4', grade: 8, category: 'yazili', scenario: 'Senaryo 4',
                 title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 4)',
                 subtitle: '10 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
                 tags: ['Fiilimsiler', 'Tartışmacı Anlatım', 'Sorunlara Çözüm', 'Cümlenin Ögeleri', 'Cümle Türleri'],
@@ -982,8 +1363,48 @@
                 ]
             },
             {
-                id: '8-s5',
-                grade: 8,
-                category: 'yazili',
-                scenario: 'Senaryo 5',
-                title: '8. Sınıf Türkçe 
+                id: '8-s5', grade: 8, category: 'yazili', scenario: 'Senaryo 5',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 5)',
+                subtitle: '9 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Özdeyişler', 'İmece Geleneği', 'Deneme Türü', 'Yazma Planı', 'Cümlenin Ögeleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_5.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Kaptan, fırtına yaklaşırken mürettebata "metanetli" olmalarını söyledi ve gemiyi güvenli bir "koya" yönlendirdi.\nSoru: "Metanetli" ve "koy" kelimelerinin anlamlarını tahmin ediniz.', answer: 'Metanetli: Dayanıklı, soğukkanlı, metin (5 p). Koy: Denizin karaya doğru sokulduğu küçük girinti (5 p).' },
+                    { no: 2, code: 'T.8.3.6.', pts: 10, text: 'Atatürk\'ün "Hayatta en hakiki mürşit ilimdir." özdeyişi, toplumların ilerlemesinde bilimin yol göstericiliğini en özlü biçimde ortaya koyar.\nSoru: Bu özdeyişin metne kattığı anlamı açıklayınız.', answer: 'İnsan ve toplum yaşamında en gerçek rehberin bilim olduğu düşüncesini güçlendirip metne inandırıcılık katmıştır (10 p).' },
+                    { no: 3, code: 'T.8.3.7.', pts: 10, text: 'Buz gibi esen rüzgâr, yalnız kalmış sonbahar yapraklarını kovalıyordu.\nSoru: Cümlede kullanılan iki söz sanatını adlarıyla yazınız.', answer: 'Benzetme (buz gibi rüzgâr: 5 p) ve Kişileştirme (rüzgârın kovalaması / yaprakların yalnız kalması: 5 p).' },
+                    { no: 4, code: 'T.8.3.14.', pts: 10, text: 'İmece geleneğinde köylüler bir araya gelerek işleri el birliğiyle tamamlar; böylece hem işler kısa sürede biter hem de komşuluk bağları güçlenir.\nSoru: İmece geleneğinin sağladığı iki yarar nedir?', answer: '1. İşlerin kısa sürede tamamlanması (5 p). 2. Komşuluk ve dayanışma bağlarının güçlenmesi (5 p).' },
+                    { no: 5, code: 'T.8.3.20.', pts: 15, text: 'Bahar tatilinde Safranbolu\'ya giden İrem, tarihî bir konağın avlusunda fotoğraf çekerken konağın sahibi Mehmet Bey\'le sohbet etti ve evin yüz yıllık öyküsünü dinledi.\nSoru: Metnin hikâye unsurlarını yazınız.', answer: 'Olay: İrem\'in Mehmet Bey\'den konağın öyküsünü dinlemesi (4 p). Yer: Safranbolu / tarihî konak avlusu (4 p). Zaman: Bahar tatili (3 p). Kişiler: İrem ve Mehmet Bey (4 p).' },
+                    { no: 6, code: 'T.8.3.24.', pts: 10, text: 'Ahmet kütüphaneden aldığı tarih kitabını açtığı anda sayfalardaki gemiler canlandı ve onu yüzyıllar öncesinin limanına götürdü.\nSoru: Gerçek ve kurgusal ifadeleri ayırt ediniz.', answer: 'Gerçek: Kütüphaneden tarih kitabı alıp açması (5 p). Kurgusal: Gemilerin canlanıp onu geçmişe götürmesi (5 p).' },
+                    { no: 7, code: 'T.8.3.26.', pts: 10, text: 'Bana göre yolculuk, yeni yerler görmekten çok insanın kendi içine yaptığı bir keşiftir. Kanıtlama kaygım yok; sadece hissettiklerimi paylaşıyorum.\nSoru: Bu parçanın metin türü nedir? Belirleyici bir özelliğini yazınız.', answer: 'Tür: Deneme (5 p). Özellik: Kişisel görüşlerin kanıtlama amacı güdülmeden samimi bir üslupla anlatılması (5 p).' },
+                    { no: 8, code: 'T.8.4.4.', pts: 15, text: '"Sıfır Atık Bilinci" konulu bir konuşma metni için hedef kitlenizi, yazma amacınızı ve iki temel argümanınızı planlayınız.', answer: 'Hedef kitle (4 p), yazma amacı (4 p), iki mantıklı argüman/gerekçe (7 p).' },
+                    { no: 9, code: 'T.8.4.18.', pts: 10, text: 'Öğrenciler, hazırladıkları projeleri dün sabah jüriye başarıyla sundu.\nSoru: Yukarıdaki cümleyi ögelerine ayırınız.', answer: 'Öğrenciler (Özne) / hazırladıkları projeleri (Belirtili Nesne) / dün sabah (Zarf Tamlayıcısı) / jüriye (Yer Tamlayıcısı) / başarıyla (Zarf Tamlayıcısı) / sundu (Yüklem) (10 p).' }
+                ]
+            },
+            {
+                id: '8-s6', grade: 8, category: 'yazili', scenario: 'Senaryo 6',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 6)',
+                subtitle: '8 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Türk Kahvesi', 'Biyografi', 'İşlem Basamakları', 'Bilgilendirici Metin', 'Cümle Türleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_6.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.5.', pts: 10, text: 'Araştırmacı, deney sırasında elde ettiği verilerin "tutarlı" olduğunu görünce raporunu "objektif" bir dille kaleme aldı.\nSoru: "Tutarlı" ve "objektif" sözcüklerinin anlamlarını tahmin ediniz.', answer: 'Tutarlı: Çelişkisiz, birbiriyle uyumlu (5 p). Objektif: Tarafsız, nesnel (5 p).' },
+                    { no: 2, code: 'T.8.3.14.', pts: 15, text: 'Türk kahvesi 2013 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Listesi\'ne alınmıştır. Misafirperverliğin ve dostluğun simgesi sayılır.\nSoru: Türk kahvesi ne zaman UNESCO listesine alınmıştır ve nelerin simgesi sayılır?', answer: '2013 yılında alınmıştır (7 p). Misafirperverliğin ve dostluğun simgesi sayılır (8 p).' },
+                    { no: 3, code: 'T.8.3.22.', pts: 15, text: 'Büyük kentlerde mesai saatlerinde yaşanan trafik yoğunluğu zaman kaybına ve hava kirliliğine yol açmaktadır.\nSoru: Bu sorunun azaltılması için iki farklı çözüm önerisi yazınız.', answer: 'Örnek: Raylı sistem ve toplu taşımayı yaygınlaştırmak, bisiklet yollarını artırmak, esnek mesai/ortak araç kullanımı (15 p).' },
+                    { no: 4, code: 'T.8.3.25.', pts: 10, text: 'Eski bir atasözü "Ağaç yaşken eğilir." der. Çocukluk çağında kazanılan kitap okuma ve düzenli çalışma alışkanlıkları yetişkinlikte de kalıcı olur.\nSoru: Eğitim ve alışkanlık kazanma süreciyle ilgili hangi çıkarıma ulaşılabilir?', answer: 'Olumlu alışkanlıkların ve temel eğitimin küçük yaşlarda kazandırılması çok daha kolay ve kalıcıdır (10 p).' },
+                    { no: 5, code: 'T.8.3.26.', pts: 10, text: 'Cahit Arf, 1910 yılında Selanik\'te doğdu. Yükseköğrenimini Fransa\'da tamamladıktan sonra Türkiye\'ye dönerek "Arf Sabiti" ve "Arf Halkaları" teoremlerini geliştirdi.\nSoru: Bu metnin türü nedir? Gerekçesiyle yazınız.', answer: 'Tür: Biyografi / Yaşam Öyküsü (5 p). Gerekçe: Ünlü bir bilim insanının hayatı üçüncü kişi ağzından nesnel anlatılmıştır (5 p).' },
+                    { no: 6, code: 'T.8.3.35.', pts: 10, text: 'Doğal kompost hazırlamak için önce gölge alan seçilir. Ardından meyve-sebze kabukları ve kuru yapraklar katmanlar hâlinde yerleştirilir. Karışım haftada bir karıştırılarak havalandırılır.\nSoru: Kompost hazırlamanın ikinci ve üçüncü aşamaları nelerdir?', answer: '2. aşama: Kabukların ve kuru yaprakların katmanlar hâlinde yerleştirilmesi (5 p). 3. aşama: Karışımın haftada bir karıştırılıp havalandırılması (5 p).' },
+                    { no: 7, code: 'T.8.4.2.', pts: 15, text: '"Sağlıklı Beslenmenin Önemi" konusunda nesnel ve açıklayıcı ifadelerle en az 4 cümlelik kısa bir bilgilendirici metin yazınız.', answer: 'Bilgilendirici üslup ve konuya uygunluk (7 p), bilgi doğruluğu ve akıcılık (4 p), yazım-noktalama (4 p).' },
+                    { no: 8, code: 'T.8.4.19.', pts: 15, text: 'Sınavdan önce notlarını tekrar edip erken uyudu.\nSoru: Cümleyi yüklemin türüne, yerine, anlamına ve yapısına göre belirleyiniz.', answer: 'Yüklemin türü: Fiil cümlesi (4 p) | Yeri: Kurallı (3 p) | Anlamı: Olumlu (4 p) | Yapısı: Fiilimsi bulunan / Birleşik cümle ("edip") (4 p).' }
+                ]
+            },
+            {
+                id: '8-s7', grade: 8, category: 'yazili', scenario: 'Senaryo 7',
+                title: '8. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı (Senaryo 7)',
+                subtitle: '7 Açık Uçlu Soru • 100 Puan • Cevap Anahtarlı',
+                tags: ['Söz Sanatları', 'Sualtı Arkeolojisi', 'Günlük Türü', 'Tartışmacı Anlatım', 'Cümle Türleri'],
+                fileName: '8_Sinif_Turkce_1_Donem_2_Yazili_Senaryo_7.pdf',
+                questions: [
+                    { no: 1, code: 'T.8.3.7.', pts: 15, text: 'Ağlamakla gülmek yan yana yürür bu hayatta; bazen bir damla gözyaşı koca bir okyanusa dönüşür.\nSoru: Cümlede kullanılan iki söz sanatını adlarıyla ve gerekçeleriyle yazınız.', answer: 'Tezat / Karşıtlık: Ağlamak - gülmek (8 p). Abartma / Mübalağa: Bir damla gözyaşının okyanusa dönüşmesi (7 p).' },
+                    { no: 2, code: 'T.8.3.14.', pts: 15, text: 'Sualtı arkeolojisi, deniz ve göl tabanlarında kalmış batık gemileri ve antik liman kalıntılarını inceleyen bilim dalıdır. Türkiye\'nin Bodrum ilçesinde bulunan Sualtı Arkeoloji Müzesi dünyanın en önemli müzelerindendir.\nSoru: Sualtı arkeolojisi neleri inceler ve ülkemizdeki önemli müze nerededir?', answer: 'Deniz ve göl tabanlarındaki batık gemileri ve antik liman kalıntılarını inceler (8 p). Önemli müze Bodrum\'dadır (7 p).' },
+                    { no: 3, code: 'T.8.3.25.', pts: 15, text: 'Aynı ormanlık alanda yırtıcı kuş sayısının azaldığı yıllarda tarım alanlarına zarar veren kemirgen nüfusunun hızla arttığı tespit edilmiştir.\nSoru: Ekosistemdeki denge hakkında nasıl bir çıkarım yapılabilir?', answer: 'Doğadaki tüm canlı türleri besin zinciriyle birbirine bağlıdır; bir türün azalması tüm ekosistem dengesini olumsuz etkiler (15 p).' },
+                    { no: 4, code: 'T.8.3.26.', pts: 10, text: '24 Kasım 2026 — Bugün okulumuzda çok anlamlı bir Öğretmenler Günü töreni yaptık. İlk kez sahneye çıkıp kendi yazdığım şiiri okudum.\nSoru: Bu metnin türü nedir? İki belirgin özelliğini yazınız.', answer: 'Tür: Günlük / Günce (4 p). Özellikler: Tarih atılması, olayın yaşandığı gün birinci kişi ağzından samimi biçimde yazılması (6 p).' },
