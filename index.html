@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -856,6 +856,43 @@ DOCTYPE html>
                     '<span>PDF İndir</span>' +
                     '</div></div></article>';
             }).join('');
+        }
+
+        function refreshUI() {
+            syncGradeButtons();
+            renderCategoryPills();
+            renderMaterials();
+            buildDrawerMenu();
+        }
+
+        function registerExams(list) {
+            if (!Array.isArray(list)) return;
+            list.forEach(function (item) {
+                if (!window.EXAMS.some(function (e) { return e.id === item.id; })) {
+                    window.EXAMS.push(item);
+                }
+            });
+            refreshUI();
+        }
+
+        function showToast(icon, msg) {
+            const box = document.getElementById('toastBox');
+            const iconEl = document.getElementById('toastIcon');
+            const msgEl = document.getElementById('toastMsg');
+            if (!box || !iconEl || !msgEl) return;
+
+            iconEl.textContent = icon || '📄';
+            msgEl.textContent = msg || '';
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
         function buildSpeakingRubricPdfDefinition(exam) {
             const content = [];
 
@@ -1652,23 +1689,3 @@ DOCTYPE html>
                 fileName: 'Turkce_Konusma_Becerisi_Degerlendirme_Olcegi.pdf',
                 rubricPages: [
                     {
-                        count: 20,
-                        label: '20 KİŞİLİK SINIF',
-                        criteria: [
-                            'Konuya hakimdir ve fikirlerini örneklerle destekler.',
-                            'Akıcı konuşur; sözcükleri yerinde ve çeşitli kullanır.',
-                            'Sözcükleri doğru telaffuz eder, ses tonunu etkili kullanır.',
-                            'Göz teması kurar; jest ve mimikleriyle konuşmasını destekler.',
-                            'Giriş, gelişme, sonuç düzenine uyar ve süreyi iyi kullanır.'
-                        ]
-                    },
-                    {
-                        count: 30,
-                        label: '30 KİŞİLİK SINIF',
-                        criteria: [
-                            'Konuya uygun, açık ve anlaşılır konuşur.',
-                            'Cümleleri Türkçenin kurallarına uygun kurar.',
-                            'Vurgu, tonlama ve konuşma hızını yerinde kullanır.',
-                            'Kendinden emin görünür; göz teması ve jestleri doğaldır.',
-                            'Verilen 2 dakikayı dengeli ve eksiksiz kullanır.'
-                        ]
